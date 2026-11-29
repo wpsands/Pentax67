@@ -76,10 +76,9 @@ const jsonLd = [
     publisher: { '@id': authorId },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/` },
     about: {
-      '@type': 'Product',
+      '@type': 'Thing',
       name: 'Pentax 67',
-      brand: { '@type': 'Brand', name: 'Pentax' },
-      category: 'Medium Format Film Camera',
+      sameAs: 'https://en.wikipedia.org/wiki/Pentax_67',
       description: 'The Pentax 67 is a medium format SLR camera system produced from 1969 to 2009. It shoots 6x7cm frames on 120 film and is known for its 35mm SLR-like handling and extensive lens lineup.',
     },
     speakable: {
