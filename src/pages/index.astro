@@ -19,6 +19,7 @@ const sections = [
   { id: 'comparisons', label: 'Pentax 67 vs Others' },
   { id: 'key-terms', label: 'Key Terms' },
   { id: 'sample-images', label: 'Sample Images' },
+  { id: 'about-the-author', label: 'About the Author' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -42,22 +43,37 @@ const faqEntries = [
   { q: 'How do you load film in a Pentax 67?', a: 'Open the film back via the latch on the left side. Place the fresh roll on the left spool, thread the backing paper leader into the take-up spool on the right. Align the arrow on the backing paper with the red dot on the body. Close the back and wind the advance lever until the counter reaches 1.' },
 ];
 
+const authorId = `${siteUrl}/#page-sands`;
+const ogImage = '/images/og-pentax-67-guide.jpg';
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': authorId,
+    name: 'Page Sands',
+    url: 'https://pagesands.com',
+    jobTitle: 'Photographer & GTM Strategist',
+    homeLocation: { '@type': 'Place', name: 'Charleston, SC' },
+    knowsAbout: ['Pentax 67', 'Medium format film photography', '120 film', 'Film camera repair and CLA'],
+    sameAs: ['https://pagesands.com', 'https://www.flickr.com/photos/page/', 'https://www.instagram.com/pagesands/', 'https://www.linkedin.com/in/wpsands/'],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${siteUrl}/#article`,
     headline: title,
     description,
-    author: {
-      '@type': 'Person',
-      name: 'Page Sands',
-      url: 'https://pagesands.com',
-      jobTitle: 'Photographer & GTM Strategist',
-      sameAs: ['https://www.linkedin.com/in/wpsands/', 'https://www.instagram.com/pagesands/'],
-    },
+    inLanguage: 'en-US',
+    image: [
+      `${siteUrl}${ogImage}`,
+      `${siteUrl}/images/pentax-67-sample-image-1.jpg`,
+      `${siteUrl}/images/pentax-67-sample-image-4.jpg`,
+    ],
+    author: { '@id': authorId },
     datePublished: '2026-02-08',
-    dateModified: '2026-02-08',
-    publisher: { '@type': 'Person', name: 'Page Sands' },
+    dateModified: '2026-11-29',
+    publisher: { '@id': authorId },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/` },
     about: {
       '@type': 'Product',
@@ -70,7 +86,7 @@ const jsonLd = [
       '@type': 'SpeakableSpecification',
       cssSelector: ['#versions', '#which-to-buy', '#faq'],
     },
-    wordCount: 8500,
+    wordCount: 8000,
     keywords: 'pentax 67, pentax 6x7, pentax 67ii, pentax 67 lenses, medium format film camera, 105mm f/2.4, pentax 67 review, pentax 67 guide, pentax 67 repair, pentax 67 CLA, pentaxs.com',
   },
   {
@@ -112,11 +128,13 @@ const jsonLd = [
     '@type': 'WebSite',
     name: 'Pentax 67 Resources',
     url: `${siteUrl}/`,
+    inLanguage: 'en-US',
+    publisher: { '@id': authorId },
   },
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd} type="article">
+<BaseLayout title={title} description={description} jsonLd={jsonLd} type="article" image={ogImage}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
     <div class="flex gap-12">
       <TableOfContents sections={sections} />
@@ -934,6 +952,35 @@ const jsonLd = [
               <img src="/images/pentax-67-sample-image-7.jpg" alt="Resort pool with palmetto palms in black and white — 135mm f/4 Macro, HP5 Plus 400" class="w-full rounded-lg" loading="lazy" />
               <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Poolside — 135mm f/4 Macro, HP5 Plus 400.</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ABOUT THE AUTHOR -->
+        <!-- ============================================================ -->
+        <section id="about-the-author" class="scroll-mt-20 mb-20">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-8 border-b border-warm/20 pb-4">About the Author</h2>
+          <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
+            <!-- Swap this block for <img src="/images/page-sands.jpg" ...> once a headshot is added to public/images/ -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full bg-dark-800 border border-warm/30 flex items-center justify-center font-serif text-3xl text-warm" role="img" aria-label="Page Sands">
+              PS
+            </div>
+            <div>
+              <p class="text-xl font-serif font-bold text-slate-100">Page Sands</p>
+              <p class="text-sm font-sans text-slate-500 mb-4">Photographer · Charleston, SC</p>
+              <p class="text-base leading-relaxed mb-4">
+                I shoot a Pentax 6x7 in and around Charleston and the South Carolina Lowcountry. Every sample image in this guide came off my own camera, on the lenses and film stocks named in the captions. I wrote this guide because the information I needed when I started was spread across old forum threads and out-of-print manuals.
+              </p>
+              <p class="text-base leading-relaxed mb-6">
+                Outside of photography, I run SandsDX, a go-to-market consultancy for B2B software companies.
+              </p>
+              <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-sans">
+                <li><a href="https://pagesands.com" class="text-warm hover:underline" rel="author">pagesands.com</a></li>
+                <li><a href="https://www.flickr.com/photos/page/" class="text-warm hover:underline" rel="me noopener" target="_blank">Flickr</a></li>
+                <li><a href="https://www.instagram.com/pagesands/" class="text-warm hover:underline" rel="me noopener" target="_blank">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/in/wpsands/" class="text-warm hover:underline" rel="me noopener" target="_blank">LinkedIn</a></li>
+              </ul>
+            </div>
           </div>
         </section>
 

@@ -39,6 +39,10 @@ const ogImage = image ? `${siteUrl}${base}${image}` : undefined;
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:locale" content="en_US" />
 {ogImage && <meta property="og:image" content={ogImage} />}
+{ogImage && <meta property="og:image:width" content="1200" />}
+{ogImage && <meta property="og:image:height" content="630" />}
+{ogImage && <meta property="og:image:alt" content="Lowcountry waterway at dawn, shot on a Pentax 67 with the 105mm f/2.4" />}
+<meta property="article:author" content="https://pagesands.com" />
 <meta property="og:site_name" content="Pentax 67 Resources" />
 
 <!-- Twitter Card -->
