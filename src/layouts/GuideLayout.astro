@@ -102,7 +102,7 @@ const fmt = (d: string) =>
     <div class="lg:flex gap-12">
       <TableOfContents sections={allSections} />
 
-      <article class="guide flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0">
+      <article class="guide flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0" data-track="article">
         <nav aria-label="Breadcrumb" class:list={['text-xs font-sans text-slate-500 mb-6', { hidden: isHome }]} data-track="breadcrumb">
           <ol class="flex flex-wrap gap-x-2">
             {breadcrumb.slice(0, -1).map((c) => (
@@ -120,7 +120,7 @@ const fmt = (d: string) =>
         </header>
 
         {Astro.slots.has('answer') && (
-          <div class="quick-answer" role="note" aria-label="Quick answer">
+          <div class="quick-answer" role="note" aria-label="Quick answer" data-track="quick-answer">
             <p class="!text-xs font-sans font-semibold uppercase tracking-wider !text-warm !mb-2">Quick answer</p>
             <slot name="answer" />
           </div>

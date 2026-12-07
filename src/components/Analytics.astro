@@ -20,10 +20,14 @@
     capture_pageview: true,
     capture_pageleave: true,
     capture_performance: { web_vitals: true },
-  });
-  posthog.register({
-    page_type: document.body ? document.body.dataset.pageType : undefined,
-    guide_slug: document.body ? document.body.dataset.guide : undefined,
+    // Tag every event (including the first pageview) with the page's content group.
+    before_send: function (e) {
+      if (e && e.properties && document.body) {
+        e.properties.page_type = document.body.dataset.pageType;
+        e.properties.guide_slug = document.body.dataset.guide;
+      }
+      return e;
+    },
   });
 </script>
 
@@ -91,4 +95,24 @@
       track('nav_link_clicked', { href, link_text: text, location: loc });
     }
   });
+
+  // FAQ questions people open.
+  document.querySelectorAll<HTMLDetailsElement>('details').forEach((d) =>
+    d.addEventListener('toggle', () => {
+      if (d.open) track('faq_opened', { question: d.querySelector('summary')?.textContent?.trim().slice(0, 120) });
+    }),
+  );
+
+  // Menus opened (site menu and mobile "On this page").
+  [['menu-toggle', 'site_menu_mobile'], ['menu-toggle-desktop', 'site_menu_desktop'], ['toc-mobile-toggle', 'toc_mobile']].forEach(
+    ([id, menu]) =>
+      document.getElementById(id)?.addEventListener('click', (e) => {
+        if ((e.currentTarget as HTMLElement).getAttribute('aria-expanded') === 'true') track('menu_opened', { menu });
+      }),
+  );
+
+  // Missing pages (404.html sets data-page-type="not-found").
+  if (document.body.dataset.pageType === 'not-found') {
+    track('page_not_found', { referrer: document.referrer || null });
+  }
 </script>

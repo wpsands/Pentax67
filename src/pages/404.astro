@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { guides } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | Pentax 67 Guide"
+  description="That page does not exist. Find what you need in the Pentax 67 guide."
+  pageType="not-found"
+  guide="404"
+>
+  <main class="guide max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <h1 class="text-4xl font-bold">Page not found</h1>
+    <p class="mt-4">That page does not exist or has moved. The guide is now split into separate pages, so try one of these:</p>
+    <ul class="dash mt-6" data-track="not-found">
+      <li><a href="/">Pentax 67 Guide home</a></li>
+      {guides.map((g) => <li><a href={`/${g.slug}/`}>{g.title}</a></li>)}
+    </ul>
+  </main>
+</BaseLayout>
