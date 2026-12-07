@@ -1,0 +1,107 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'handling', label: 'Size and handling' },
+  { id: 'lenses', label: 'Lenses' },
+  { id: 'flash', label: 'Flash and shutter' },
+  { id: 'reliability', label: 'Reliability and repair' },
+  { id: 'price', label: 'Price' },
+  { id: 'verdict', label: 'Which to buy' },
+];
+
+const faq = [
+  { q: 'Pentax 67 vs Mamiya 7: which is better?', a: 'For travel and landscapes, the Mamiya 7: it weighs about 1.2 kg with the 80mm, half as much as a Pentax 67 with prism and 105mm. For portraits, close-ups, long telephoto, and precise framing, the Pentax 67: it is an SLR with a much larger lens range, and it costs a fraction as much.' },
+  { q: 'Do the Pentax 67 and Mamiya 7 shoot the same negative size?', a: 'Nearly. Both shoot 6x7 frames, about 56 × 70mm, and get 10 frames on a roll of 120.' },
+  { q: 'Why is the Mamiya 7 so expensive?', a: 'It is light, its lenses are very sharp, and it was made in much smaller numbers. In late 2026 dealers ask roughly $2,400–3,100 for a Mamiya 7 body alone and $1,600–2,100 for the 80mm f/4.' },
+  { q: 'Can the Mamiya 7 focus close?', a: 'Not very. The 43, 50, 65, and 80mm lenses focus to 1 m and the 150mm to 1.8 m. The Pentax 67 105mm also focuses to about 1 m, but as an SLR it can take the 135mm macro, extension tubes, and close-up lenses.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 vs Mamiya 7: Weight, Lenses, Price, Which to Buy"
+  description="Pentax 67 vs Mamiya 7: SLR vs rangefinder, weight (2.4 kg vs 1.2 kg), lenses, flash sync, close focus, reliability, and 2026 used prices, with a verdict for each kind of shooter."
+  h1="Pentax 67 vs Mamiya 7"
+  sections={sections}
+  faq={faq}
+  crumbs={[{ name: 'Comparisons', path: '/compare/' }]}
+  related={['compare', 'compare/mamiya-rb67', 'versions', 'buying-guide']}
+  guide="compare-mamiya-7"
+>
+  <Fragment slot="answer">
+    <p>Both shoot 6x7 negatives. The <strong>Mamiya 7</strong> is a rangefinder that weighs about half as much, with leaf shutters that sync flash at every speed. It is the better travel and landscape camera. The <strong>Pentax 67</strong> is an SLR with exact through-the-lens framing, close focusing, and many more lenses, at a fraction of the price. Pick the Mamiya for light kits and the Pentax for portraits, close-ups, and telephoto.</p>
+  </Fragment>
+
+  <section id="at-a-glance">
+    <h2>At a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Pentax 67</th><th>Mamiya 7 / 7II</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Type</td><td>SLR, focal-plane shutter</td><td>Rangefinder, leaf shutter in each lens</td></tr>
+          <tr><td class="font-semibold text-slate-200">Made</td><td>1969–2009 (all versions)</td><td>1995 to about 2014</td></tr>
+          <tr><td class="font-semibold text-slate-200">Frame</td><td>About 56 × 70mm, 10 on 120</td><td>56 × 69.5mm, 10 on 120, 20 on 220</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight with standard lens</td><td>About 2.4 kg (prism + 105mm)</td><td>About 1.2 kg (80mm)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Shutter</td><td>1s–1/1000s</td><td>4s–1/500s</td></tr>
+          <tr><td class="font-semibold text-slate-200">Flash sync</td><td>1/30s (1/500s with LS lenses)</td><td>All speeds</td></tr>
+          <tr><td class="font-semibold text-slate-200">Metering</td><td>TTL prism (optional)</td><td>Built in, aperture-priority auto</td></tr>
+          <tr><td class="font-semibold text-slate-200">Battery</td><td>6V 4SR44, needed to fire</td><td>6V 4SR44 or similar, needed to fire</td></tr>
+          <tr><td class="font-semibold text-slate-200">Lenses</td><td>Dozens, 35mm fisheye to 1000mm</td><td>Six: 43, 50, 65, 80, 150, 210mm</td></tr>
+          <tr><td class="font-semibold text-slate-200">Close focus (normal lens)</td><td>About 1 m (105mm); macro lenses available</td><td>1 m (80mm)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="handling">
+    <h2>Size and Handling</h2>
+    <p>The weight difference is the main reason people choose the Mamiya 7. The body weighs 920 g and about 1.2 kg with the 80mm. A Pentax 67 with a prism and the 105mm is about 2.4 kg. On a long hike, that difference is large.</p>
+    <p>The Mamiya has no mirror, so there is no mirror slap and it is easy to hand-hold at slow speeds. The trade-off is rangefinder viewing. The finder shows frame lines for the 65, 80, and 150mm with automatic parallax correction, but framing is less exact than an SLR, especially up close. The 43mm and 50mm need a separate shoe-mounted finder. The 210mm is not coupled to the rangefinder: you focus it by scale.</p>
+    <p>The Pentax shows you exactly what the lens sees, focus and depth of field included. That matters for portraits, close-ups, and anything where precise framing counts.</p>
+  </section>
+
+  <section id="lenses">
+    <h2>Lenses</h2>
+    <p>The Mamiya 7 has six lenses: 43mm f/4.5, 50mm f/4.5, 65mm f/4, 80mm f/4, 150mm f/4.5, and 210mm f/8. They are known for their sharpness and are small, because a rangefinder lens does not have to clear a mirror. The longest practical lens is the 150mm, which focuses to 1.8 m.</p>
+    <p>The Pentax 67 has far more choice: faster lenses such as the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> and <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> for shallow depth of field, a <a href="/lenses/135mm-f4-macro/">135mm macro</a>, a <a href="/lenses/35mm-fisheye/">fisheye</a>, shift and <a href="/lenses/120mm-f3-5-soft/">soft-focus</a> lenses, and telephotos to 1000mm. Most are also much cheaper. See <a href="/lenses/">all Pentax 67 lenses</a>.</p>
+  </section>
+
+  <section id="flash">
+    <h2>Flash and Shutter</h2>
+    <p>Every Mamiya 7 lens has an electronic leaf shutter, so flash syncs at all speeds up to 1/500s. That makes daylight fill flash easy. The Pentax 67 syncs at 1/30s, unless you use one of its two leaf-shutter lenses, the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> or the <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a>.</p>
+    <p>The Pentax has a faster top shutter speed, 1/1000s against 1/500s, which helps with fast lenses in bright light.</p>
+  </section>
+
+  <section id="reliability">
+    <h2>Reliability and Repair</h2>
+    <p>Both cameras need a battery to fire. The best-known Mamiya 7 fault is a broken flex cable inside a lens, most often the 65mm, which shows up as a blinking over-exposure light and a dead meter. Rangefinder alignment can also drift, and some parts are no longer made.</p>
+    <p>The Pentax 67 is mechanically simpler in the lenses and widely serviced. Common problems are covered in <a href="/troubleshooting/">troubleshooting</a>, and a full service costs about $250–400. See <a href="/repair/">CLA and repair</a>.</p>
+  </section>
+
+  <section id="price">
+    <h2>Price</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kit</th><th>Typical used price</th></tr></thead>
+        <tbody>
+          <tr><td>Pentax 6x7 MLU or 67 body + 105mm f/2.4</td><td>About $750–1,500</td></tr>
+          <tr><td>Mamiya 7 body (dealer asking price)</td><td>About $2,400–3,100</td></tr>
+          <tr><td>Mamiya 80mm f/4 (dealer asking price)</td><td>About $1,600–2,100</td></tr>
+          <tr><td>Mamiya 7II with 80mm (eBay asking prices)</td><td>About $4,000–5,250</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mamiya prices are dealer and eBay asking prices in December 2026 and vary with condition. A Pentax kit costs roughly a quarter to a third as much.</p>
+  </section>
+
+  <section id="verdict">
+    <h2>Which to Buy</h2>
+    <ul class="dash">
+      <li><strong>Choose the Mamiya 7</strong> for backpacking, travel, and landscapes, if you can afford it and mostly shoot at 65–150mm.</li>
+      <li><strong>Choose the Pentax 67</strong> for portraits, close-ups, telephoto, and exact framing, or if budget matters.</li>
+      <li>The 7II adds a multiple-exposure lever and a brighter finder with less glare. Either version takes the same lenses.</li>
+    </ul>
+    <p>Comparing with Mamiya's studio camera instead? See <a href="/compare/mamiya-rb67/">Pentax 67 vs Mamiya RB67</a>.</p>
+  </section>
+</GuideLayout>

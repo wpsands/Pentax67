@@ -1,0 +1,106 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'design', label: 'Design and handling' },
+  { id: 'features', label: 'Rotating back and bellows' },
+  { id: 'flash', label: 'Flash and shutter' },
+  { id: 'lenses', label: 'Lenses' },
+  { id: 'versions', label: 'RB67 versions and the RZ67' },
+  { id: 'price', label: 'Price' },
+  { id: 'verdict', label: 'Which to buy' },
+];
+
+const faq = [
+  { q: 'Pentax 67 vs Mamiya RB67: which is better?', a: 'The RB67 is better on a tripod and in the studio: it has a rotating back, bellows close focusing, interchangeable film backs, flash sync at every speed, and no battery. The Pentax 67 is better handheld and in the field, because it handles like a large 35mm SLR.' },
+  { q: 'Does the Mamiya RB67 need a battery?', a: 'No. The body and lens shutters are fully mechanical. Only metering finders and motor backs use batteries. The Pentax 67 needs its 6V battery to fire.' },
+  { q: 'Is the Mamiya RB67 heavier than the Pentax 67?', a: 'Yes. Mamiya lists an RB67 Pro-SD with the 127mm lens and a 120 back at about 2.65 kg for the body, 127mm lens, and 120 back. A Pentax 67 with a prism and the 105mm is about 2.4 kg, and its shape is far easier to hand-hold.' },
+  { q: 'Which RB67 lenses fit which bodies?', a: 'The Pro and Pro-S take the original and C lenses, and the later K/L lenses. The Pro-SD has a wider mount for K/L lenses and needs an adapter for older ones. A few L lenses fit only the Pro-SD.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 vs Mamiya RB67: Field SLR vs Studio System"
+  description="Pentax 67 vs Mamiya RB67 compared: handling, rotating back, bellows close focus, flash sync, battery, lenses, RB67 Pro/Pro-S/Pro-SD versions, the RZ67, and used kit prices."
+  h1="Pentax 67 vs Mamiya RB67"
+  sections={sections}
+  faq={faq}
+  crumbs={[{ name: 'Comparisons', path: '/compare/' }]}
+  related={['compare', 'compare/mamiya-7', 'versions', 'buying-guide']}
+  guide="compare-mamiya-rb67"
+>
+  <Fragment slot="answer">
+    <p>Both are 6x7 SLRs. The <strong>Mamiya RB67</strong> is a modular, fully mechanical studio camera. It has a rotating back, bellows focusing for close-ups, interchangeable film backs, and leaf shutters that sync flash at every speed. A working kit costs about $600–1,000. The <strong>Pentax 67</strong> handles like a big 35mm SLR, which makes it far better handheld and in the field. Choose the RB67 for tripod, studio, and close-up work, and the Pentax for everything you carry.</p>
+  </Fragment>
+
+  <section id="at-a-glance">
+    <h2>At a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Pentax 67</th><th>Mamiya RB67</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Made</td><td>1969–2009</td><td>1970–2010 (Pro, Pro-S, Pro-SD)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Shape</td><td>35mm-style SLR</td><td>Modular box SLR</td></tr>
+          <tr><td class="font-semibold text-slate-200">Shutter</td><td>Focal-plane, 1s–1/1000s</td><td>Leaf shutter in each lens, 1s–1/400s</td></tr>
+          <tr><td class="font-semibold text-slate-200">Flash sync</td><td>1/30s (1/500s with LS lenses)</td><td>All speeds</td></tr>
+          <tr><td class="font-semibold text-slate-200">Battery</td><td>Needed to fire</td><td>None needed (mechanical)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Focusing</td><td>Helical, in the lens</td><td>Bellows on the body</td></tr>
+          <tr><td class="font-semibold text-slate-200">Film backs</td><td>Fixed</td><td>Interchangeable, rotating</td></tr>
+          <tr><td class="font-semibold text-slate-200">Standard finder</td><td>Prism or waist-level</td><td>Waist-level (prisms available)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight with normal lens</td><td>About 2.4 kg (prism + 105mm)</td><td>About 2.65 kg (body, 127mm, 120 back, per Mamiya)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Kit price (used)</td><td>About $750–1,500</td><td>About $600–1,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="design">
+    <h2>Design and Handling</h2>
+    <p>The Pentax 67 is shaped like a 35mm SLR: right hand on the release, left hand under the lens, eye to the prism. You can shoot it handheld at 1/125s and walk all day with it.</p>
+    <p>The RB67 is a box built for a tripod. You usually look down into a waist-level finder, cock the shutter and mirror with one lever, and wind film on the back. It can be shot handheld, but it is front-heavy and slow. In return it is extremely modular: lenses, finders, focusing screens, and film backs all interchange.</p>
+  </section>
+
+  <section id="features">
+    <h2>Rotating Back and Bellows</h2>
+    <p>The RB67's back turns 90° for vertical frames, so the camera stays level on the tripod. With the Pentax you turn the whole camera on its side, which is awkward on a tripod.</p>
+    <p>The RB67 focuses with a built-in bellows that gives 46mm of extension. That lets every lens focus much closer than its helical would allow. With the 127mm it reaches roughly 1:3 at full extension (our estimate from the bellows travel). For close-ups on the Pentax you need the <a href="/lenses/135mm-f4-macro/">135mm macro</a>, extension tubes, or close-up lenses.</p>
+    <p>Interchangeable backs let you swap between color and black and white mid-roll, or use 6x4.5, 6x8 (Pro-SD), and instant film backs.</p>
+  </section>
+
+  <section id="flash">
+    <h2>Flash and Shutter</h2>
+    <p>Every RB67 lens has a mechanical Seiko leaf shutter that syncs flash at every speed up to 1/400s. That is why it was a studio standard. The Pentax syncs at 1/30s, unless you use the <a href="/lenses/90mm-f2-8/#ls">90mm LS</a> or <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a>.</p>
+    <p>The RB67 is fully mechanical and needs no battery. The Pentax needs a 6V battery to fire, and a weak battery is the most common reason one seems dead (see <a href="/troubleshooting/#mirror-stuck-up">mirror stuck up</a>).</p>
+  </section>
+
+  <section id="lenses">
+    <h2>Lenses</h2>
+    <p>The RB67 lineup covers 50mm to 500mm, including the 50mm f/4.5, 65mm, 90mm, 127mm, 180mm, and 250mm, in original, C, and later K/L versions. Most take 77mm filters. The lenses are larger because each contains its own shutter.</p>
+    <p>The Pentax has faster lenses such as the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> and <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, which give shallower depth of field than any RB67 lens, plus a fisheye and longer telephotos.</p>
+  </section>
+
+  <section id="versions">
+    <h2>RB67 Versions and the RZ67</h2>
+    <ul class="dash">
+      <li><strong>RB67 Pro (1970):</strong> the original.</li>
+      <li><strong>Pro-S (1974):</strong> adds double-exposure interlocks, a multi-exposure lever, an orientation indicator in the finder, and a focus lock. This is the common, good-value choice.</li>
+      <li><strong>Pro-SD (1990):</strong> a wider lens mount for the K/L lenses (older lenses need an adapter), 6x8 back support, and a dark slide that goes in from either side.</li>
+      <li><strong>RZ67 (from 1982):</strong> an electronic successor with electronically controlled shutters from 8s to 1/400s. It keeps the bellows and rotating back but depends on batteries.</li>
+    </ul>
+  </section>
+
+  <section id="price">
+    <h2>Price</h2>
+    <p>Dealer asking prices in December 2026 start around $315 for an RB67 Pro-S body with waist-level finder and about $470 for a Pro-SD body. C lenses such as the 90mm run about $100–250. A working kit with body, finder, a 90mm or 127mm lens, and a 120 back costs roughly $600–1,000 (our estimate). A Pentax 6x7 MLU or 67 with the 105mm f/2.4 runs about $750–1,500.</p>
+  </section>
+
+  <section id="verdict">
+    <h2>Which to Buy</h2>
+    <ul class="dash">
+      <li><strong>Choose the RB67</strong> for studio portraits with strobes, tripod landscapes, close-up work, or if you want a camera that never needs a battery.</li>
+      <li><strong>Choose the Pentax 67</strong> for handheld shooting, travel, street, and environmental portraits, and for the fast 105mm and 165mm lenses.</li>
+    </ul>
+    <p>Looking for something lighter than both? See <a href="/compare/mamiya-7/">Pentax 67 vs Mamiya 7</a>.</p>
+  </section>
+</GuideLayout>

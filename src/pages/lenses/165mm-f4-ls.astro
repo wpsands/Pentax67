@@ -1,0 +1,73 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'how-to-use', label: 'How to use leaf-shutter mode' },
+  { id: 'cautions', label: 'Cautions' },
+  { id: 'vs-165-f2-8', label: 'vs the 165mm f/2.8' },
+];
+
+const faq = [
+  { q: 'What shutter speeds does the Pentax 67 165mm f/4 LS have?', a: 'Its leaf shutter runs from 1/60 to 1/500s and syncs with electronic flash at all of those speeds. Pentax says it is not suitable for flash bulbs; use the body shutter for those.' },
+  { q: 'How do you use the Pentax 67 165mm LS?', a: 'Set the body to 1/8s or slower, switch the lens to leaf-shutter mode, set the speed on the lens, and connect the flash to the lens. Meter with a handheld or flash meter, or take a TTL reading in normal mode and transfer it.' },
+  { q: 'Can you use mirror lockup with the 165mm LS?', a: 'Not in leaf-shutter mode. It can jam the camera. In normal mode, using the body shutter, mirror lockup is fine.' },
+  { q: 'Do teleconverters work with the 165mm f/4 LS?', a: 'The 1.4× rear converter does not fit it. The 2× fits, but the leaf shutter does not work with it attached.' },
+];
+---
+
+<LensLayout
+  slug="165mm-f4-ls"
+  title="Pentax 67 165mm f/4 LS Review: Leaf Shutter for Flash"
+  description="Pentax 67 165mm f/4 LS leaf-shutter lens review: flash sync up to 1/500s, how to set the body and lens, mirror lockup and converter cautions, specs, and used prices."
+  h1="Pentax 67 165mm f/4 LS Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4 (closes to f/32)'], ['Construction', '5 elements in 4 groups'], ['Angle of view', '30°'], ['Minimum focus', '1.6 m'], ['Filter', '77mm screw-in (no bayonet filters)'], ['Weight', '780 g'], ['Hood', 'RH-RC 77mm rubber screw-in'], ['Leaf shutter', '1/60–1/500s, flash sync at all speeds']]}
+>
+  <Fragment slot="answer">
+    <p>The 165mm f/4 LS (about 79mm equivalent) is a portrait-length lens with its own leaf shutter. It syncs with flash at every speed from 1/60 to 1/500s, compared with 1/30s for the body. That makes daylight fill flash possible. It sells for about $300–500 used. Do not use mirror lockup in leaf-shutter mode.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The body's focal-plane shutter syncs with flash at 1/30s or slower, which is too slow for fill flash outdoors. The 165mm LS solves that. Its built-in leaf shutter fires the flash at any of its speeds, so you can use fill flash in daylight, overpower the sun, or shoot studio strobes at 1/500s.</p>
+    <p>Optically it is a good portrait lens, a little slower than the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>. It was sold as the smc Pentax 6x7 LS from 1981 and as the smc Pentax 67 LS from 1987. The other leaf-shutter lens in the system is the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>.</p>
+  </section>
+
+  <section id="how-to-use">
+    <h2>How to Use Leaf-Shutter Mode</h2>
+    <ol class="steps">
+      <li>Set the body's shutter speed dial to 1/8s or slower, so the focal-plane shutter is fully open while the leaf shutter fires.</li>
+      <li>Switch the lens to leaf-shutter mode and set the shutter speed on the lens (1/60 to 1/500s).</li>
+      <li>Connect the flash to the sync socket on the lens, not the body.</li>
+      <li>Meter with a handheld or flash meter. The TTL prism reads the body's speed dial, not the lens shutter, so you can also take a reading in normal mode and transfer it.</li>
+    </ol>
+  </section>
+
+  <section id="cautions">
+    <h2>Cautions</h2>
+    <ul class="dash">
+      <li><strong>No mirror lockup in leaf-shutter mode.</strong> It can jam the camera. In normal mode the lens works like any other.</li>
+      <li><strong>Converters:</strong> the 1.4× rear converter does not fit. The 2× fits but disables the leaf shutter.</li>
+      <li><strong>Filters:</strong> 77mm screw-in only. Pentax bayonet filters and Quick Focusing Rings do not fit.</li>
+      <li><strong>Flash bulbs:</strong> Pentax says the leaf shutter is not suitable for flash bulbs.</li>
+    </ul>
+  </section>
+
+  <section id="vs-165-f2-8">
+    <h2>165mm f/4 LS vs 165mm f/2.8</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>165mm f/4 LS</th><th>165mm f/2.8</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Leaf shutter</td><td class="text-green-400">Yes, 1/60–1/500s</td><td class="text-red-400">No (flash sync 1/30s)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Maximum aperture</td><td>f/4</td><td>f/2.8</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight</td><td>780 g</td><td>830 g</td></tr>
+          <tr><td class="font-semibold text-slate-200">Minimum focus</td><td>1.6 m</td><td>1.6 m</td></tr>
+          <tr><td class="font-semibold text-slate-200">Best for</td><td>Flash and fill flash</td><td>Shallow depth of field, available light</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</LensLayout>

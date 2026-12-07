@@ -1,0 +1,63 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'versions', label: 'Takumar vs ED [IF]' },
+  { id: 'using', label: 'Using it' },
+];
+
+const faq = [
+  { q: 'What is the difference between the Pentax 67 300mm f/4 and the 300mm f/4 ED [IF]?', a: 'The ED [IF] (1999) is a newer design with extra-low-dispersion glass and internal focusing. It focuses to 2 m instead of 5 m, but it weighs 1,650 g and costs about $850–1,500. The older 300mm f/4 weighs about 1,430 g and sells for about $100–250.' },
+  { q: 'How close does the Pentax 67 300mm f/4 focus?', a: 'The standard 300mm f/4 focuses to 5 m. The later ED [IF] version focuses to 2 m.' },
+  { q: 'Can I use a teleconverter with the Pentax 67 300mm?', a: 'Yes. Pentax\'s 1.4× and 2× rear converters work with lenses up to 400mm, so the 300mm becomes a 420mm f/5.6 or a 600mm f/8.' },
+];
+---
+
+<LensLayout
+  slug="300mm-f4"
+  title="Pentax 67 300mm f/4 Review: Takumar and ED [IF]"
+  description="Pentax 67 300mm f/4 review: specs, the difference between the Takumar/SMC 300mm f/4 and the 300mm f/4 ED [IF], close focus, weight, used prices, and tips for sharp telephoto shots on 6x7."
+  h1="Pentax 67 300mm f/4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4 (closes to f/45)'], ['Construction', '5 elements in 5 groups'], ['Angle of view', '17°'], ['Minimum focus', '5.0 m'], ['Filter', '82mm (bayonet filters also fit)'], ['Weight', 'About 1,430 g'], ['Hood', 'Built in'], ['Mount', 'Inner bayonet, automatic diaphragm']]}
+>
+  <Fragment slot="answer">
+    <p>The 300mm f/4 (about 144mm equivalent) is the cheapest way into long telephoto on the Pentax 67, at about $100–250 used. Its weak point is close focus: 5 m. The later <strong>300mm f/4 ED [IF]</strong> focuses to 2 m and uses low-dispersion glass, but it costs about $850–1,500.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The 300mm gives tight framing for distant landscape details, wildlife at a distance, and compressed scenes such as layered ridgelines. It is a simple design of five elements with a built-in hood and an automatic diaphragm, so it meters and handles like the shorter lenses.</p>
+    <p>At about 1,430 g and 186mm long it is big but manageable on a tripod. The 5 m minimum focus is the main limit. It rules out tight head-and-shoulders portraits and close nature subjects.</p>
+  </section>
+
+  <section id="versions">
+    <h2>Takumar vs ED [IF]</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>300mm f/4 (Takumar / SMC)</th><th>300mm f/4 ED [IF]</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Years</td><td>1969 onward; smc Pentax 67 version from 1987</td><td>1999</td></tr>
+          <tr><td class="font-semibold text-slate-200">Construction</td><td>5 elements in 5 groups</td><td>9 elements in 9 groups, ED glass, internal focusing</td></tr>
+          <tr><td class="font-semibold text-slate-200">Minimum focus</td><td>5.0 m</td><td>2.0 m</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight</td><td>About 1,430 g</td><td>About 1,650 g</td></tr>
+          <tr><td class="font-semibold text-slate-200">Filter</td><td>82mm</td><td>82mm</td></tr>
+          <tr><td class="font-semibold text-slate-200">Used price</td><td>About $100–250</td><td>About $850–1,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Super-Takumar, SMC Takumar, and smc Pentax 67 versions of the standard lens share the same optical design. Buy on condition. The ED [IF] is worth the extra money if you need the closer focus or shoot high-contrast scenes where color fringing shows. Prices are approximate and vary with condition.</p>
+  </section>
+
+  <section id="using">
+    <h2>Using It</h2>
+    <ul class="dash">
+      <li>Use a solid tripod and mirror lockup at shutter speeds slower than about 1/250s. Shake shows more at long focal lengths.</li>
+      <li>Use a cable release and let the camera settle after you touch it.</li>
+      <li>The 1.4× and 2× rear converters fit and turn it into a 420mm f/5.6 or 600mm f/8.</li>
+      <li>For shorter, lighter telephoto, see the <a href="/lenses/200mm-f4/">200mm f/4</a>. For more reach, see the <a href="/lenses/400mm-f4/">400mm f/4</a>.</li>
+    </ul>
+  </section>
+</LensLayout>

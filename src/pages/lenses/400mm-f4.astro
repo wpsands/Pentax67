@@ -1,0 +1,64 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'versions', label: 'Takumar vs M* ED [IF]' },
+  { id: 'using', label: 'Using it' },
+];
+
+const faq = [
+  { q: 'Which Pentax 67 400mm f/4 should I buy?', a: 'The Takumar 400mm f/4 is cheaper (about $250–600) but has a manual diaphragm, an 8 m minimum focus, and fits the outer bayonet. The later smc Pentax-M* 67 400mm f/4 ED [IF] focuses to 2.8 m, has an automatic diaphragm, and uses ED glass, but weighs 3,700 g and costs about $1,000–1,500.' },
+  { q: 'Does the Pentax 67 400mm work with teleconverters?', a: 'Yes. Pentax rates its 1.4× and 2× rear converters for lenses up to 400mm. They are not suitable for the 500mm and longer lenses.' },
+];
+---
+
+<LensLayout
+  slug="400mm-f4"
+  title="Pentax 67 400mm f/4 Review: Takumar and M* ED [IF]"
+  description="Pentax 67 400mm f/4 review: the Takumar 6x7 400mm f/4 and the later smc Pentax-M* 67 400mm f/4 ED [IF] compared, with specs, weight, minimum focus, mount, and used prices."
+  h1="Pentax 67 400mm f/4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4 (closes to f/45)'], ['35mm equivalent', 'About 192mm'], ['Takumar version', '5 elements in 5 groups, focuses to 8 m, 77mm rear filter, 2,570 g, manual diaphragm, outer bayonet'], ['M* ED [IF] version', '9 elements in 9 groups, focuses to 2.8 m, 67mm rear filter, 3,700 g, automatic diaphragm, inner bayonet']]}
+>
+  <Fragment slot="answer">
+    <p>Pentax made two very different 400mm f/4 lenses for the system (about 192mm equivalent). The <strong>Takumar 400mm f/4</strong> is the affordable one, about $250–600, with a manual diaphragm and an 8 m minimum focus. The <strong>smc Pentax-M* 67 400mm f/4 ED [IF]</strong> is a heavier, much more modern lens that focuses to 2.8 m and costs about $1,000–1,500.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>A 400mm on 6x7 frames like a 200mm on 35mm. That suits distant wildlife, sports from the sidelines, and compressed landscape details. Both versions are large tripod lenses with built-in hoods and tripod mounts. Neither is practical handheld.</p>
+  </section>
+
+  <section id="versions">
+    <h2>Takumar vs M* ED [IF]</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Takumar 6x7 400mm f/4</th><th>smc Pentax-M* 67 400mm f/4 ED [IF]</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Introduced</td><td>About 1969 (later SMC version)</td><td>About 1986</td></tr>
+          <tr><td class="font-semibold text-slate-200">Construction</td><td>5 elements in 5 groups</td><td>9 elements in 9 groups, ED glass, internal focusing</td></tr>
+          <tr><td class="font-semibold text-slate-200">Minimum focus</td><td>8 m</td><td>2.8 m</td></tr>
+          <tr><td class="font-semibold text-slate-200">Diaphragm</td><td>Manual (meter stopped down)</td><td>Automatic</td></tr>
+          <tr><td class="font-semibold text-slate-200">Mount</td><td>Outer bayonet</td><td>Inner bayonet</td></tr>
+          <tr><td class="font-semibold text-slate-200">Filter</td><td>77mm at the rear</td><td>67mm at the rear (screw-in or bayonet)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight</td><td>About 2,570 g</td><td>About 3,700 g</td></tr>
+          <tr><td class="font-semibold text-slate-200">Used price</td><td>About $250–600</td><td>About $1,000–1,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>With the manual diaphragm on the Takumar, you focus wide open, then stop down by hand before you shoot. The TTL prism meters at the working aperture. Prices are approximate and swing widely with condition.</p>
+  </section>
+
+  <section id="using">
+    <h2>Using It</h2>
+    <ul class="dash">
+      <li>Use a heavy tripod on the lens's own tripod mount, not on the camera.</li>
+      <li>Use mirror lockup and a cable release. At 400mm, mirror and hand shake show plainly on a 6x7 negative.</li>
+      <li>The rear filters thread in behind the lens, so you can use filters without huge front-filter sizes.</li>
+      <li>The M* ED [IF] is not suitable for auto extension tubes, according to Pentax, because of vignetting.</li>
+      <li>For a lighter telephoto, see the <a href="/lenses/300mm-f4/">300mm f/4</a> or the <a href="/lenses/200mm-f4/">200mm f/4</a>.</li>
+    </ul>
+  </section>
+</LensLayout>

@@ -66,7 +66,9 @@ const itemList = {
               <td>{l.verdict}</td>
             </tr>
           ))}
-          <tr><td>–</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5 Fisheye</a></td><td>≈ 17mm (fisheye)</td><td>A specialty lens. Rent before you buy.</td></tr>
+          {lensPages.filter((l) => !l.priority).map((l) => (
+            <tr><td>–</td><td><a href={`/lenses/${l.slug}/`}>{l.short}</a></td><td>{l.equiv}</td><td>{l.verdict}</td></tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -93,10 +95,10 @@ const itemList = {
           <tr><td class="font-semibold text-slate-200">Fisheye</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5</a></td></tr>
           <tr><td class="font-semibold text-slate-200">Wide angle</td><td><a href="/lenses/45mm-f4/">45mm f/4</a>, 55mm f/3.5 (Takumar), <a href="/lenses/55mm-f4/">55mm f/4</a>, 75mm f/2.8 AL, <a href="/lenses/75mm-f4-5/">75mm f/4.5</a></td></tr>
           <tr><td class="font-semibold text-slate-200">Standard</td><td><a href="/lenses/90mm-f2-8/">90mm f/2.8</a>, <a href="/lenses/105mm-f2-4/">105mm f/2.4</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Telephoto</td><td>150mm f/2.8 (Takumar), <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, <a href="/lenses/200mm-f4/">200mm f/4</a>, 300mm f/4, 400mm f/4, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, 1000mm f/8 mirror</td></tr>
+          <tr><td class="font-semibold text-slate-200">Telephoto</td><td>150mm f/2.8 (Takumar), <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, <a href="/lenses/200mm-f4/">200mm f/4</a>, <a href="/lenses/300mm-f4/">300mm f/4</a>, <a href="/lenses/400mm-f4/">400mm f/4</a>, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, 1000mm f/8 mirror</td></tr>
           <tr><td class="font-semibold text-slate-200">Zoom</td><td>55–100mm f/4.5, 90–180mm f/5.6</td></tr>
-          <tr><td class="font-semibold text-slate-200">Leaf shutter</td><td><a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>, 165mm f/4 LS</td></tr>
-          <tr><td class="font-semibold text-slate-200">Macro and special</td><td>75mm f/4.5 Shift, 100mm f/4 Macro, 120mm f/3.5 Soft, <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Leaf shutter</td><td><a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>, <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Macro and special</td><td>75mm f/4.5 Shift, 100mm f/4 Macro, <a href="/lenses/120mm-f3-5-soft/">120mm f/3.5 Soft</a>, <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td></tr>
           <tr><td class="font-semibold text-slate-200">Converters</td><td>1.4× and 2× rear converters (the 1.4× does not fit the 165mm f/4 LS and the 2× disables its leaf shutter; neither suits the 500mm and longer lenses)</td></tr>
         </tbody>
       </table>
@@ -106,7 +108,7 @@ const itemList = {
 
   <section id="leaf-shutter">
     <h2>Leaf Shutter (LS) Lenses and Flash</h2>
-    <p>The body's focal-plane shutter syncs with flash at 1/30s or slower. That is too slow for fill flash in daylight. Pentax made two leaf-shutter lenses to fix this: the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and the 165mm f/4 LS. In LS mode the lens's own shutter makes the exposure and syncs with flash at every speed it offers.</p>
+    <p>The body's focal-plane shutter syncs with flash at 1/30s or slower. That is too slow for fill flash in daylight. Pentax made two leaf-shutter lenses to fix this: the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and the <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a>. In LS mode the lens's own shutter makes the exposure and syncs with flash at every speed it offers.</p>
     <ul class="dash">
       <li>Set the body to 1/8s or slower when you use the lens's leaf shutter.</li>
       <li>The TTL prism reads the body's speed dial, not the lens shutter. Take a reading in normal mode and transfer it, or use a handheld or flash meter.</li>

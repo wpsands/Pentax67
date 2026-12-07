@@ -14,6 +14,8 @@ Full text of every page: https://pentax67guide.com/llms-full.txt
 - Flash sync 1/30s; the 90mm f/2.8 LS (1/30–1/500) and 165mm f/4 LS (1/60–1/500) leaf-shutter lenses sync at all of their speeds. Do not use mirror lockup with either lens in leaf-shutter mode.
 - Weight: about 1.3 kg body; 2.3–2.5 kg (5.1–5.5 lb) with prism and 105mm f/2.4.
 - Best buy: 6x7 MLU or Pentax 67 ($350–800 body) with the 105mm f/2.4 ($400–700); budget $250–400 for a CLA. Starter kit $1,220–2,470.
+- Leaf-shutter lenses: 90mm f/2.8 LS and 165mm f/4 LS (1/60–1/500s) sync flash at all their speeds; the 165mm LS does not take the 1.4x converter.
+- More pages: /scanning/ (scanning 6x7 at home), /compare/mamiya-7/, /compare/mamiya-rb67/, /lenses/300mm-f4/, /lenses/400mm-f4/, /lenses/120mm-f3-5-soft/, /lenses/165mm-f4-ls/.
 - Repair: Eric Hendrickson at pentaxs.com services 6x7 bodies with mirror lockup and Pentax 67 bodies (not the non-MLU 6x7 or the 67II); turnaround 2–3 weeks.
 
 ## Guides

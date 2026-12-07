@@ -1,0 +1,54 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'how-soft-works', label: 'How the soft effect works' },
+  { id: 'using', label: 'Using it' },
+];
+
+const faq = [
+  { q: 'How do you control the soft effect on the Pentax 67 120mm Soft?', a: 'With the aperture. Wide open at f/3.5 the effect is strongest; stopping down reduces it, and the lens becomes much sharper at smaller apertures.' },
+  { q: 'Does the Pentax 67 120mm Soft have an automatic aperture?', a: 'No. It has a manual diaphragm with click stops. Focus wide open, then turn the aperture ring to your shooting aperture before you take the picture.' },
+  { q: 'Is the Pentax 67 120mm Soft f/3.5 or f/4?', a: 'f/3.5. Pentax lists it as the smc Pentax 67 Soft 120mm f/3.5. Some listings call it f/4 by mistake.' },
+];
+---
+
+<LensLayout
+  slug="120mm-f3-5-soft"
+  title="Pentax 67 120mm f/3.5 Soft Review: Soft Focus on 6x7"
+  description="Pentax 67 120mm f/3.5 Soft review: how the soft-focus effect works, using the manual diaphragm, specs, filters, and used prices for this portrait and glow lens."
+  h1="Pentax 67 120mm f/3.5 Soft Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/3.5 (closes to f/22)'], ['Construction', '4 elements in 3 groups'], ['Angle of view', '40.5°'], ['Minimum focus', '0.75 m'], ['Filter', '77mm screw-in (no bayonet filters)'], ['Weight', '520 g'], ['Hood', 'RH-RC 77mm rubber screw-in'], ['Diaphragm', 'Manual, with click stops']]}
+>
+  <Fragment slot="answer">
+    <p>The 120mm f/3.5 Soft (about 58mm equivalent) is a soft-focus lens. It adds a glow around highlights that you control with the aperture: strongest wide open, weaker as you stop down. It has a manual diaphragm, is light at 520 g, and sells for about $130–250 used. It is a specialty lens for portraits, flowers, and backlit scenes.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The Soft is a simple four-element lens built on purpose to leave some aberration uncorrected. The result is a sharp core image wrapped in a halo of glow, rather than plain blur. It suits portraits, where it smooths skin, and backlit or high-key scenes where highlights bloom.</p>
+    <p>It was sold as the smc Pentax 6x7 Soft from 1982 and as the smc Pentax 67 Soft from 1989 with the same optics. It is uncommon but not expensive.</p>
+  </section>
+
+  <section id="how-soft-works">
+    <h2>How the Soft Effect Works</h2>
+    <p>The aperture ring sets the strength of the effect. At f/3.5 the glow is strongest. Each stop smaller reduces it, and well stopped down the lens is sharp. Test a few apertures on one roll so you learn where you like it. Pentax does not publish an aperture at which the effect disappears.</p>
+    <p>Because the effect shows mainly around bright areas, it looks strongest in backlit scenes and weakest in flat light.</p>
+  </section>
+
+  <section id="using">
+    <h2>Using It</h2>
+    <ol class="steps">
+      <li>Focus wide open, when the viewfinder is brightest. The glow makes focus harder to judge, so focus on a high-contrast edge.</li>
+      <li>Turn the aperture ring to your shooting aperture. The diaphragm is manual, so it does not stop down for you.</li>
+      <li>Meter at the shooting aperture with the TTL prism or a handheld meter.</li>
+    </ol>
+    <ul class="dash">
+      <li>It takes 77mm screw-in filters. Pentax bayonet filters do not fit, and neither do Quick Focusing Rings.</li>
+      <li>For a sharp portrait lens, see the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a>.</li>
+    </ul>
+  </section>
+</LensLayout>

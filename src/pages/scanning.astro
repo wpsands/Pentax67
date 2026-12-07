@@ -1,0 +1,126 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'options', label: 'Three ways to scan' },
+  { id: 'resolution', label: 'How much resolution' },
+  { id: 'flatbed', label: 'Flatbed scanners' },
+  { id: 'camera-scanning', label: 'Camera scanning' },
+  { id: 'dedicated', label: 'Dedicated film scanners' },
+  { id: 'converting', label: 'Converting negatives' },
+  { id: 'dust', label: 'Dust and Newton rings' },
+  { id: 'lab', label: 'When to use a lab' },
+];
+
+const faq = [
+  { q: 'What is the best way to scan Pentax 67 negatives at home?', a: 'For most people, camera scanning: a digital camera with a true 1:1 macro lens, a flat light source, and a 120 film holder. A 24MP camera captures about 20MP from one 6x7 frame in a single shot, more real detail than an Epson V600 and faster to work with.' },
+  { q: 'What resolution should I scan 6x7 film at?', a: 'On a flatbed, 2400–3200 ppi. That gives files of about 35–60MP from a 56 × 70mm frame. Higher settings make bigger files without adding detail, because flatbeds resolve far less than their advertised resolution.' },
+  { q: 'Is the Epson V600 good enough for 6x7?', a: 'It is good enough for web use and moderate prints. Independent tests measured about 1,560 ppi of real resolution, which is roughly 15MP from a 6x7 frame. It is now discontinued and sells used for about $190–350.' },
+  { q: 'How do I convert color negatives after scanning?', a: 'Use conversion software such as Negative Lab Pro (a Lightroom Classic plugin, about $99) or a free option such as darktable\'s negadoctor or the Grain2Pixel Photoshop plugin. These remove the orange mask and invert the image with better color than a plain invert.' },
+];
+---
+
+<GuideLayout
+  title="How to Scan Pentax 67 (6x7) Negatives at Home"
+  description="Scan 6x7 medium format negatives at home: camera scanning vs flatbed vs dedicated scanners, what resolution you need, film holders, converting color negatives, dust, and when a lab makes more sense."
+  h1="How to Scan 6x7 Negatives at Home"
+  sections={sections}
+  faq={faq}
+  related={['film', 'sample-images', 'accessories', 'manual']}
+  guide="scanning"
+>
+  <Fragment slot="answer">
+    <p>For most people the best home setup is <strong>camera scanning</strong>: a digital camera, a 1:1 macro lens, a flat LED light, and a 120 film holder. One shot from a 24MP camera captures about 20MP from a 6x7 frame, which beats an Epson V600 flatbed. A flatbed is simpler and slower. Scan at 2400–3200 ppi on a flatbed, then convert color negatives with software such as Negative Lab Pro.</p>
+  </Fragment>
+
+  <section id="options">
+    <h2>Three Ways to Scan 6x7 at Home</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Typical cost</th><th>Real detail from 6x7</th><th>Speed</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Camera scanning</td><td>$150–600 if you already own a camera and macro lens</td><td>About 20MP (24MP camera) to 37MP (45MP camera) per shot; more if you stitch</td><td>Fast, seconds per frame</td></tr>
+          <tr><td class="font-semibold text-slate-200">Flatbed (Epson V600 or V850)</td><td>About $200–350 used for a V600</td><td>About 15MP (V600) to about 40MP (V850 with SilverFast)</td><td>Slow, minutes per pass of two frames</td></tr>
+          <tr><td class="font-semibold text-slate-200">Dedicated film scanner</td><td>$650 to several thousand, mostly used</td><td>High</td><td>Slow</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Prices are approximate as of December 2026, and several products are discontinued, so check current listings.</p>
+  </section>
+
+  <section id="resolution">
+    <h2>How Much Resolution Do You Need?</h2>
+    <p>A Pentax 67 frame is about 56 × 70mm. That large frame is why 6x7 scans hold up so well: even modest scanning resolution produces big files.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Scan resolution</th><th>Pixels (approx.)</th><th>Megapixels</th></tr></thead>
+        <tbody>
+          <tr><td>1,600 ppi</td><td>3,500 × 4,400</td><td>About 15MP</td></tr>
+          <tr><td>2,400 ppi</td><td>5,300 × 6,600</td><td>About 35MP</td></tr>
+          <tr><td>3,200 ppi</td><td>7,100 × 8,800</td><td>About 62MP</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>About 35MP is enough for sharp prints of 16 × 20 inches. For web use and social media, 15–20MP is more than enough.</p>
+  </section>
+
+  <section id="flatbed">
+    <h2>Flatbed Scanners</h2>
+    <p>The <strong>Epson Perfection V600</strong> is the common starting point. Epson lists it as discontinued, and used units sell for about $190–350. Its 120 holder takes one strip, so you scan two 6x7 frames per pass. Independent testing at filmscanner.info measured about 1,560 ppi of real resolution against 6,400 advertised, so scanning above 3,200 ppi only makes bigger files.</p>
+    <p>The <strong>Epson V850 Pro</strong> resolves more, about 2,300 ppi with Epson Scan and about 2,600 ppi with SilverFast. Its height-adjustable holders let you fine-tune focus. Reports in 2025 said Epson had stopped making it, and new availability is unclear. Check before you plan around one.</p>
+    <ul class="dash">
+      <li><strong>Software:</strong> Epson Scan is free. VueScan (about $200 for the Professional edition) and SilverFast give more control.</li>
+      <li><strong>Focus:</strong> flatbeds have a fixed focus plane. Third-party holders with adjustable height and anti-Newton glass (Betterscanning is one maker) keep film flatter and let you find the sharpest height.</li>
+    </ul>
+  </section>
+
+  <section id="camera-scanning">
+    <h2>Camera Scanning</h2>
+    <p>Camera scanning means photographing the negative with a digital camera. It is fast, and a modern camera resolves more than a consumer flatbed. You need four things:</p>
+    <ol class="steps">
+      <li><strong>A camera and a true 1:1 macro lens.</strong> A 60mm or 90–105mm macro works well. Stop down to about f/5.6–8.</li>
+      <li><strong>A flat, even light source.</strong> Options include the CineStill CS-Lite (about $85), Negative Supply light sources (about $230–300), or any high-CRI LED panel.</li>
+      <li><strong>A 120 film holder that keeps film flat.</strong> The Valoi easy120 has a 6x7 holder for about $70–80. Negative Supply's 120 carrier is about $149. The cheaper Essential Film Holder gets mixed reviews on flatness.</li>
+      <li><strong>A copy stand or tripod</strong> that holds the camera exactly parallel to the film. A small level or a mirror on the film plane helps you check alignment.</li>
+    </ol>
+    <p>Focus at 100% magnification on the film grain. With a 24MP camera, one shot of a 6x7 frame gives about 20MP. A 45MP camera gives about 37MP. For more, shoot the frame in two to four overlapping tiles and stitch them, which can reach 60–100MP but needs careful alignment and identical exposures.</p>
+  </section>
+
+  <section id="dedicated">
+    <h2>Dedicated Film Scanners</h2>
+    <p>Dedicated medium format scanners are mostly discontinued and expensive.</p>
+    <ul class="dash">
+      <li><strong>Plustek OpticFilm 120:</strong> handles 6x4.5 to 6x12. B&amp;H lists it as no longer available. Used units turn up on eBay.</li>
+      <li><strong>Nikon Coolscan 9000 ED:</strong> a well-regarded scanner. Listings run about $2,000–3,200.</li>
+      <li><strong>Hasselblad/Imacon Flextight:</strong> professional virtual-drum scanners. Listings start around $5,500 and go far higher.</li>
+    </ul>
+    <p>Unless you scan a lot of film and want the best quality, camera scanning or a lab is a better use of the money.</p>
+  </section>
+
+  <section id="converting">
+    <h2>Converting Negatives</h2>
+    <p>A raw scan of a color negative is orange and inverted. Simple inversion gives poor color, so use conversion software:</p>
+    <ul class="dash">
+      <li><strong>Negative Lab Pro:</strong> the most popular choice. It is a Lightroom Classic plugin for about $99 with a free 24-conversion trial. A standalone desktop version is new and for now runs on Apple silicon Macs only.</li>
+      <li><strong>Free options:</strong> darktable's negadoctor module and the Grain2Pixel plugin for Photoshop.</li>
+      <li><strong>FilmLab:</strong> a paid app with monthly, yearly, and lifetime options.</li>
+    </ul>
+    <p>Black and white negatives only need an invert and a curves adjustment. Slides need no inversion at all.</p>
+  </section>
+
+  <section id="dust">
+    <h2>Dust and Newton Rings</h2>
+    <ul class="dash">
+      <li>Clean holder glass before each session. Use an air blower and an anti-static brush on the film.</li>
+      <li>Handle film by the edges, or wear cotton or nitrile gloves.</li>
+      <li>Digital ICE dust removal works on color negatives and slides, not on traditional black and white film.</li>
+      <li>Newton rings (rainbow patterns) appear where film touches plain glass. Use anti-Newton glass or a glassless holder.</li>
+    </ul>
+  </section>
+
+  <section id="lab">
+    <h2>When to Use a Lab Instead</h2>
+    <p>Lab scans are a good choice if you shoot only a few rolls a month. Mail-in labs charge about $12–25 to develop and scan a roll of 120, plus extra for larger scans. Standard lab scans are often well under 15MP; a lab's largest scan size is typically around 15MP. A popular approach is to let the lab develop and do quick scans, then rescan your best frames at home.</p>
+    <p>Choosing film for your Pentax 67? See the <a href="/film/">film guide</a>.</p>
+  </section>
+</GuideLayout>
