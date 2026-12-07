@@ -7,13 +7,14 @@ Full text of every page: https://pentax67guide.com/llms-full.txt
 ## Key facts
 
 - Medium format SLR made 1969–2009 in four versions: Asahi Pentax 6x7 (1969, no mirror lockup), 6x7 MLU (1976), Pentax 67 (1989), Pentax 67II (1998).
-- Shoots 120 film, 10 frames per roll; actual frame about 56 × 70mm (5:4).
+- Shoots 120 film, 10 frames per roll (220: 20, or 21 on the 67II); actual frame about 56 × 70mm (5:4).
+- Mirror lockup (6x7 MLU, 67, 67II): wind the film, slide the lever on the front of the mirror box up, then press the release once; the mirror returns on its own.
 - Every lens fits every body (Pentax 6x7 dual bayonet mount). Lenses run from a 35mm f/4.5 fisheye to a 1000mm f/8 mirror lens.
-- Needs a 6V 4SR44 (PX28) battery in the body to fire: the shutter is electronically timed. A weak battery is the most common cause of a stuck-up mirror; fix with a fresh battery and the mirror reset button.
-- Flash sync 1/30s; the 90mm f/2.8 LS and 165mm f/4 LS leaf-shutter lenses sync at all speeds.
+- The 6x7 and 67 need a 6V 4SR44 (PX28) battery in the body to fire (the 67II takes two CR123A): the shutter is electronically timed. A weak battery is the most common cause of a stuck-up mirror; fix with a fresh battery and the mirror reset button.
+- Flash sync 1/30s; the 90mm f/2.8 LS (1/30–1/500) and 165mm f/4 LS (1/60–1/500) leaf-shutter lenses sync at all of their speeds. Do not use mirror lockup with either lens in leaf-shutter mode.
 - Weight: about 1.3 kg body; 2.3–2.5 kg (5.1–5.5 lb) with prism and 105mm f/2.4.
 - Best buy: 6x7 MLU or Pentax 67 ($350–800 body) with the 105mm f/2.4 ($400–700); budget $250–400 for a CLA. Starter kit $1,220–2,470.
-- Repair: Eric Hendrickson at pentaxs.com services 6x7 and 67 bodies (not the 67II).
+- Repair: Eric Hendrickson at pentaxs.com services 6x7 bodies with mirror lockup and Pentax 67 bodies (not the non-MLU 6x7 or the 67II); turnaround 2–3 weeks.
 
 ## Guides
 

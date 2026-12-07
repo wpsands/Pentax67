@@ -17,8 +17,8 @@ const sections = [
 
 const faq = [
   { q: 'How do you load film in a Pentax 67?', a: 'Open the back with the latch on the lower left. Pull out the left spool knob, insert the fresh roll, and thread the backing paper across the film gate into the take-up spool on the right. Wind until the START arrow lines up with the 120 start mark, close the back, and advance until the counter reads 1. Make sure the 120/220 selector and the pressure plate both match your film.' },
-  { q: 'How do you use mirror lockup on the Pentax 67?', a: 'Set the mirror lockup switch, press the release once to raise the mirror, wait a second or two for vibration to settle, then press again to make the exposure. Use a cable release on a tripod.' },
-  { q: 'Why will my Pentax 67 shutter not fire?', a: 'Common causes: the film has not been advanced, there is no film loaded and the counter is at the start position, the battery is weak, or the mirror is locked up and waiting for the second press. See the troubleshooting guide for the rest.' },
+  { q: 'How do you use mirror lockup on the Pentax 67?', a: 'Advance the film first. Then slide the mirror lockup lever (on the front of the mirror box, beside the depth-of-field preview lever) up; the mirror rises and stays up. Wait a second or two for vibration to settle, then press the release once with a cable release to make the exposure. The mirror comes down on its own.' },
+  { q: 'Why will my Pentax 67 shutter not fire?', a: 'Common causes: the film has not been advanced, there is no film loaded and the counter is at the start position, the battery is weak, or the shutter lock lever next to the release is set to the locked position. See the troubleshooting guide for the rest.' },
   { q: 'What is the slowest shutter speed for handholding a Pentax 67?', a: 'Plan on 1/125s or faster with the 105mm. Some people get sharp frames at 1/60s with good technique and mirror lockup.' },
 ];
 ---
@@ -41,9 +41,9 @@ const faq = [
     <p>The Pentax 67 is laid out like a large 35mm SLR, with one big difference: the shutter speed dial is on the top left.</p>
     <ul class="dash">
       <li><strong>Top left:</strong> shutter speed dial (1s to 1/1000s and B). With the TTL prism fitted, you turn it through the prism's knurled ring.</li>
-      <li><strong>Top right:</strong> shutter release (threaded for a cable release) and the film advance lever.</li>
+      <li><strong>Top right:</strong> shutter release (threaded for a cable release) with its lock lever, and the film advance lever. When the lock lever points to the red dot (orange on the 6x7), the release is locked.</li>
       <li><strong>Front right, below the release:</strong> the mirror reset button, used to finish a shutter cycle that stopped partway (usually because of a weak battery).</li>
-      <li><strong>Body side:</strong> mirror lockup switch on bodies made from 1976 on.</li>
+      <li><strong>Front, on the mirror box:</strong> depth-of-field preview lever and, on bodies made from 1976 on, the mirror lockup lever.</li>
       <li><strong>Left of the mirror box:</strong> lens release.</li>
       <li><strong>Lower left:</strong> film door latch.</li>
       <li><strong>Right side and pressure plate:</strong> 120/220 selector. Set both to the film you load.</li>
@@ -71,7 +71,7 @@ const faq = [
 
   <section id="metering">
     <h2>Metering</h2>
-    <p>The TTL prism is center-weighted. Point the center at the most important tone (skin for portraits, the brightest area you want detail in for landscapes), set the exposure, and recompose. For high-contrast scenes, meter shadows and highlights separately and split the difference, or meter the shadows and let the highlights go when shooting negative film.</p>
+    <p>Pentax describes the TTL prism as averaging metering; in practice it favors the center of the frame. Point the center at the most important tone (skin for portraits, the brightest area you want detail in for landscapes), set the exposure, and recompose. For high-contrast scenes, meter shadows and highlights separately and split the difference, or meter the shadows and let the highlights go when shooting negative film.</p>
     <p>With the waist-level finder you need a handheld meter. The Sekonic L-308X is compact and reliable, and phone apps such as Lightmeter are good enough for negative film. Incident metering (holding the meter at the subject, pointed at the camera) is usually more reliable than reflective metering because backlight and dark backgrounds do not fool it.</p>
     <p>Sunny 16 is a useful check: in full sun, f/16 at 1/(film speed). For 400 film that is f/16 at 1/500s, the nearest speed to 1/400s.</p>
   </section>
@@ -81,17 +81,17 @@ const faq = [
     <p>The mirror is large enough to shake the camera, especially between 1/8s and 1/30s. Mirror lockup removes that shake from the exposure.</p>
     <ol class="steps">
       <li>Compose and focus.</li>
-      <li>Set the mirror lockup switch.</li>
-      <li>Press the release once. The mirror rises and the viewfinder goes dark.</li>
+      <li>Advance the film. Mirror lockup does not work until the film is wound.</li>
+      <li>Slide the mirror lockup lever up. The mirror rises and the viewfinder goes dark.</li>
       <li>Wait one to two seconds for the vibration to settle.</li>
-      <li>Press the release again (with a cable release on a tripod) to make the exposure.</li>
+      <li>Press the release once (with a cable release on a tripod) to make the exposure. The mirror comes back down on its own.</li>
     </ol>
-    <p>The original 1969 6x7 has no mirror lockup. See <a href="/versions/#mlu-vs-non-mlu">MLU vs non-MLU</a>.</p>
+    <p>Do not leave the mirror locked up for long: it draws on the battery the whole time. Do not use mirror lockup with the 90mm or 165mm LS lenses in leaf-shutter mode. The original 1969 6x7 has no mirror lockup. See <a href="/versions/#mlu-vs-non-mlu">MLU vs non-MLU</a>.</p>
   </section>
 
   <section id="handheld">
     <h2>Handheld Shooting</h2>
-    <p>With a prism and the 105mm the camera weighs about 2.5 kg (5.5 lb). It is shootable handheld at 1/125s or faster. Some experienced shooters get sharp frames at 1/60s, but do not count on it at first.</p>
+    <p>With a prism and the 105mm the camera weighs about 2.4 kg (5.3 lb). It is shootable handheld at 1/125s or faster. Some experienced shooters get sharp frames at 1/60s, but do not count on it at first.</p>
     <p>Brace your elbows against your body. Support the lens from below with your left hand instead of gripping the body. Breathe out slowly and squeeze the release. The camera's mass helps damp small tremors. A wooden grip makes a large difference; see <a href="/accessories/">accessories</a>.</p>
   </section>
 
@@ -107,7 +107,7 @@ const faq = [
 
   <section id="flash">
     <h2>Flash</h2>
-    <p>The body syncs with flash at 1/30s or slower. That is fine indoors but too slow for daylight fill. The <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and 165mm f/4 LS leaf-shutter lenses sync at all of their speeds: set the body to 1/8s, set the speed on the lens, and connect the flash to the lens. The Pentax wooden grip has a cold shoe for a flash.</p>
+    <p>The body syncs with flash at 1/30s or slower. That is fine indoors but too slow for daylight fill. The <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and 165mm f/4 LS leaf-shutter lenses sync at all of their speeds: set the body to 1/8s or slower, set the speed on the lens, and connect the flash to the lens. The Pentax wooden grip has a cold shoe for a flash.</p>
   </section>
 
   <section id="cold-weather">

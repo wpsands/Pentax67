@@ -9,7 +9,7 @@ const sections = [
 
 const faq = [
   { q: 'Is the Pentax 67 165mm f/2.8 good for portraits?', a: 'Yes. It is the classic portrait focal length for the system, about 79mm equivalent, with very shallow depth of field at f/2.8 on 6x7.' },
-  { q: 'What is the difference between the 165mm f/2.8 and the 165mm f/4 LS?', a: 'They are different lenses. The f/2.8 is the faster portrait lens. The f/4 LS has a leaf shutter for flash sync at all speeds. Do not use mirror lockup with the 165mm f/4 LS.' },
+  { q: 'What is the difference between the 165mm f/2.8 and the 165mm f/4 LS?', a: 'They are different lenses. The f/2.8 is the faster portrait lens. The f/4 LS has a leaf shutter (1/60 to 1/500s) for flash sync at all of those speeds. Do not use mirror lockup with it in leaf-shutter mode.' },
 ];
 ---
 
@@ -20,7 +20,7 @@ const faq = [
   h1="Pentax 67 165mm f/2.8 Review"
   sections={sections}
   faq={faq}
-  specs={[['Maximum aperture', 'f/2.8']]}
+  specs={[['Maximum aperture', 'f/2.8'], ['Construction', '6 elements in 5 groups'], ['Minimum focus', '1.6 m'], ['Filter', '67mm'], ['Weight', '830 g'], ['Hood', 'Built in']]}
 >
   <Fragment slot="answer">
     <p>The 165mm f/2.8 is the system's portrait telephoto, about 79mm equivalent. At f/2.8 on 6x7, backgrounds disappear. It is big and heavy, and the 105mm f/2.4 does most of what it does, so buy it if portraits are your main subject.</p>
@@ -34,11 +34,11 @@ const faq = [
 
   <section id="vs-105mm">
     <h2>165mm vs 105mm</h2>
-    <p>The <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> gets you most of the way there at about half the size and weight, and it is more versatile. Buy the 105mm first. Add the 165mm if you shoot portraits often and want tighter framing with more compression.</p>
+    <p>The <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> gets you most of the way there at about two-thirds the length and 240 g lighter, and it is more versatile. Buy the 105mm first. Add the 165mm if you shoot portraits often and want tighter framing with more compression.</p>
   </section>
 
   <section id="f4-ls">
     <h2>The 165mm f/4 LS</h2>
-    <p>Pentax also made a separate 165mm f/4 LS with a leaf shutter for flash sync at all speeds. It is a different, slower lens. Two cautions: do not use mirror lockup with it, because the camera can jam, and do not use it with the 1.4× or 2× rear converters. For leaf-shutter flash work, the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> is easier to live with.</p>
+    <p>Pentax also made a separate 165mm f/4 LS with a leaf shutter for flash sync at all speeds. It is a different, slower lens. Two cautions: do not use mirror lockup in leaf-shutter mode, because the camera can jam; and the 1.4× rear converter does not fit it, while the 2× fits but disables the leaf shutter. Its leaf shutter runs from 1/60 to 1/500s. For leaf-shutter flash work, the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> is easier to live with.</p>
   </section>
 </LensLayout>

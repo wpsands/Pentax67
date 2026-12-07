@@ -12,8 +12,8 @@ const sections = [
 
 const faq = [
   { q: 'How much does a Pentax 67 CLA cost?', a: 'Budget $250–400 for a full body CLA. A lens CLA usually runs $75–150.' },
-  { q: 'Who repairs the Pentax 67?', a: 'For Pentax 6x7 and 67 bodies, Eric Hendrickson at pentaxs.com in Tennessee is the best-known specialist. He offers free estimates and a six-month warranty on 67 bodies. He does not service the 67II.' },
-  { q: 'Who repairs the Pentax 67II?', a: 'Fewer shops take the 67II. Advance Camera Repair in Portland, Oregon is one option, and Nippon Photoclinic takes them case by case. Ask on r/AnalogCommunity for current recommendations.' },
+  { q: 'Who repairs the Pentax 67?', a: 'For Pentax 6x7 bodies with mirror lockup and Pentax 67 bodies, Eric Hendrickson at pentaxs.com in Tennessee is the best-known specialist. He offers free estimates and a six-month warranty on 67 bodies. He does not take the original non-MLU 6x7, and the 67II is not on his list.' },
+  { q: 'Who repairs the Pentax 67II?', a: 'Fewer shops take the 67II. Nippon Photoclinic in New York services Pentax and takes 67II bodies case by case. Forum users also recommend Advance Camera in Portland, Oregon; call ahead to confirm they are taking work. Ask on r/AnalogCommunity for current recommendations.' },
   { q: 'What does CLA stand for?', a: 'Clean, Lubricate, Adjust. A technician takes the camera apart, removes old lubricant, re-lubricates, replaces light seals and the mirror bumper, and calibrates the shutter speeds and meter.' },
 ];
 ---
@@ -28,7 +28,7 @@ const faq = [
   guide="repair"
 >
   <Fragment slot="answer">
-    <p>A full CLA (clean, lubricate, adjust) on a Pentax 6x7 or 67 body costs about <strong>$250–400</strong> and is the best money you can spend on a used one. For 6x7 and 67 bodies, contact <strong>Eric Hendrickson at <a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">pentaxs.com</a></strong> for a free estimate. He does not service the 67II; try Advance Camera Repair in Portland, OR for that.</p>
+    <p>A full CLA (clean, lubricate, adjust) on a Pentax 6x7 or 67 body costs about <strong>$250–400</strong> and is the best money you can spend on a used one. For 6x7 bodies with mirror lockup and Pentax 67 bodies, contact <strong>Eric Hendrickson at <a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">pentaxs.com</a></strong> for a free estimate. He does not take the original non-MLU 6x7 or the 67II; for a 67II, try Nippon Photoclinic in New York.</p>
   </Fragment>
 
   <section id="what-cla-includes">
@@ -43,23 +43,24 @@ const faq = [
 
   <section id="pentaxs">
     <h2>The Go-To Specialist: Eric Hendrickson at pentaxs.com</h2>
-    <p><a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">Eric Hendrickson</a> is a retired Pentax technician in Tennessee who has serviced these cameras since 1969. When Pentax stopped repairing film cameras, he took over its repair work and parts inventory. His name comes up in almost every Pentax 67 repair conversation.</p>
+    <p><a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">Eric Hendrickson</a> is a former Pentax factory technician and repair supervisor who has worked on these cameras since 1969. After Pentax closed its Chicago service office in 1992, he went out on his own, and he now runs his repair shop in Loudon, Tennessee. His name comes up in almost every Pentax 67 repair conversation.</p>
     <h3>Eric's Process</h3>
     <p>Every camera through <a href="https://pentaxs.com/process.html" rel="noopener noreferrer" target="_blank">Eric's process</a> gets the same treatment: a full clean and lube of the shutter and film transport, removal of sticky stoppers in the mirror and shutter assemblies, new light seals and mirror bumper, and calibration of the meter and shutter speeds. Minor repairs are included, and equipment is returned by USPS.</p>
     <ul class="dash">
-      <li><strong>Free estimates:</strong> send your camera for evaluation at no cost</li>
-      <li><strong>Models:</strong> Pentax 6x7 (all versions) and Pentax 67 bodies and lenses</li>
-      <li><strong>Does not service the Pentax 67II</strong></li>
+      <li><strong>Free estimates:</strong> ship your camera with a note and he sends an estimate. His posted 2026 estimates are about $350 for a 6x7 and $300 for a 67.</li>
+      <li><strong>Models:</strong> Pentax 6x7 bodies with mirror lockup, Pentax 67 bodies, and lenses (no zooms)</li>
+      <li><strong>Not on his list:</strong> the original non-MLU 6x7 and the Pentax 67II</li>
       <li><strong>Warranty:</strong> six months on Pentax 67 bodies, one year on 35mm cameras and lenses</li>
       <li><strong>Contact:</strong> <a href="mailto:pentaxrepairs@aol.com">pentaxrepairs@aol.com</a></li>
-      <li><strong>Turnaround:</strong> often 1–2 weeks based on community reports; ask when you write</li>
+      <li><strong>Turnaround:</strong> two to three weeks, per his site</li>
+      <li><strong>Before you ship:</strong> remove straps, wooden grips, and quick-release plates. US customers only; he takes PayPal, check, or money order, not credit cards.</li>
     </ul>
     <p>Forum feedback on Photrio and PentaxForums is consistently positive about his pricing, turnaround, and work.</p>
   </section>
 
   <section id="67ii">
     <h2>Pentax 67II Repair</h2>
-    <p>The 67II has more electronics, and fewer technicians will work on it. Eric does not service it. Advance Camera Repair in Portland, Oregon is one of the few shops that takes them, and Nippon Photoclinic handles them case by case. The r/AnalogCommunity subreddit is a good place to ask for current recommendations.</p>
+    <p>The 67II has more electronics, and fewer technicians will work on it. It is not on Eric's list. <a href="http://nipponphotoclinic.com/services" rel="noopener noreferrer" target="_blank">Nippon Photoclinic</a> in New York services Pentax and takes 67II bodies case by case, since parts are limited. Forum users also recommend Advance Camera in Portland, Oregon, a long-time Pentax repair shop; call ahead to confirm they are taking work. The r/AnalogCommunity subreddit is a good place to ask for current recommendations.</p>
   </section>
 
   <section id="common-repairs">
@@ -92,6 +93,6 @@ const faq = [
       <li><strong>Frame spacing problems:</strong> overlapping frames with correct loading.</li>
       <li><strong>Preventive:</strong> every 5–10 years even if it seems fine.</li>
     </ul>
-    <div class="callout"><p><strong class="text-warm">Bottom line:</strong> for 6x7 and 67 bodies, email <a href="mailto:pentaxrepairs@aol.com">pentaxrepairs@aol.com</a> with your model and symptoms for a free quote. Try a fresh battery first; it fixes more "broken" cameras than anything else.</p></div>
+    <div class="callout"><p><strong class="text-warm">Bottom line:</strong> for a 6x7 with mirror lockup or a Pentax 67, email <a href="mailto:pentaxrepairs@aol.com">pentaxrepairs@aol.com</a> to confirm, then ship the camera to Eric for a free estimate. Try a fresh battery first; it fixes more "broken" cameras than anything else.</p></div>
   </section>
 </GuideLayout>
