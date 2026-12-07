@@ -1,0 +1,37 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'longer', label: 'Longer lenses' },
+];
+
+const faq = [
+  { q: 'Do I need the Pentax 67 200mm f/4?', a: 'Not for a first kit. It is a capable telephoto, about 96mm equivalent, for compressed landscapes and distant subjects. Buy it when your work calls for more reach than the 165mm.' },
+];
+---
+
+<LensLayout
+  slug="200mm-f4"
+  title="Pentax 67 200mm f/4 Review: Telephoto for 6x7"
+  description="Review of the SMC Pentax 67 200mm f/4 telephoto: uses, handling, and the longer lenses in the Pentax 67 system from 300mm to the 1000mm mirror lens."
+  h1="Pentax 67 200mm f/4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4']]}
+>
+  <Fragment slot="answer">
+    <p>The 200mm f/4 is a solid telephoto (about 96mm equivalent) of reasonable size for its focal length. It is useful for compressed landscapes and picking details out of a scene. It is not a first-kit lens.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The 200mm performs well optically and is not unreasonably large. Telephoto compression on 6x7 suits layered landscapes, distant subjects, and isolating details. Use a tripod and mirror lockup at slower shutter speeds, because camera shake shows more at longer focal lengths.</p>
+    <p>An early Takumar 200mm f/4 and a later SMC Pentax 67 version exist. Both are good; buy on condition.</p>
+  </section>
+
+  <section id="longer">
+    <h2>Longer Lenses</h2>
+    <p>The system goes much further: 300mm f/4, 400mm f/4, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, and a 1000mm f/8 mirror lens. The 600mm and 800mm use rack-and-pinion focusing and have no automatic aperture linkage, and the mirror lens has a fixed aperture. These are specialist lenses and rarely come up for sale. The 1.4× and 2× rear converters are a cheaper way to get more reach.</p>
+  </section>
+</LensLayout>

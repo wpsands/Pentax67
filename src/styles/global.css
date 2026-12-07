@@ -76,3 +76,67 @@
     @apply px-6 py-4;
   }
 }
+
+@layer components {
+  .guide h2 {
+    @apply text-3xl sm:text-4xl font-bold mt-16 mb-4 border-b border-warm/20 pb-4 scroll-mt-32 lg:scroll-mt-20;
+  }
+  .guide h3 {
+    @apply text-2xl font-bold mt-10 mb-3 scroll-mt-32 lg:scroll-mt-20;
+  }
+  .guide h4 {
+    @apply text-lg font-bold font-sans mt-8 mb-3;
+  }
+  .guide p {
+    @apply text-base leading-relaxed mb-4;
+  }
+  .guide ul.dash {
+    @apply space-y-2 text-base mb-4 ml-1;
+  }
+  .guide ul.dash > li {
+    @apply relative pl-6;
+  }
+  .guide ul.dash > li::before {
+    content: '—';
+    @apply absolute left-0 text-warm;
+  }
+  .guide ol.steps {
+    @apply space-y-3 text-base ml-5 mb-4 list-decimal;
+  }
+  .guide ul.plain {
+    @apply space-y-4 text-base mb-6;
+  }
+  .guide .verdict {
+    @apply text-sm text-slate-400 font-sans italic mb-4;
+  }
+  .guide .callout {
+    @apply my-8 p-6 bg-dark-800 border border-dark-700 rounded-lg text-sm font-sans text-slate-300;
+  }
+  .guide .callout p {
+    @apply text-sm mb-0;
+  }
+  .guide .table-wrap {
+    @apply overflow-x-auto -mx-4 sm:mx-0 mb-6;
+  }
+  .guide .table-wrap > table {
+    @apply min-w-[480px];
+  }
+  .guide figure {
+    @apply my-6;
+  }
+  .guide figcaption {
+    @apply text-sm text-slate-500 mt-2 font-sans italic;
+  }
+  .guide figcaption a {
+    @apply underline;
+  }
+  .quick-answer {
+    @apply mb-10 p-6 rounded-lg border border-warm/40 bg-warm-dim;
+  }
+  .quick-answer p {
+    @apply text-base text-slate-200 mb-0;
+  }
+  .quick-answer p + p {
+    @apply mt-3;
+  }
+}

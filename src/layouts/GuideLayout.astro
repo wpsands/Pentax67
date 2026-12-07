@@ -1,0 +1,148 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import { siteUrl, siteName, author, authorId, defaultOgImage, lastUpdated } from '../data/site';
+
+export interface Crumb { name: string; path: string }
+export interface Faq { q: string; a: string }
+
+interface Props {
+  title: string; // <title>
+  description: string;
+  h1: string;
+  sections: { id: string; label: string }[];
+  crumbs?: Crumb[]; // excluding Home and the current page
+  faq?: Faq[];
+  related?: string[]; // guide slugs or 'lenses/<slug>' paths
+  datePublished?: string;
+  dateModified?: string;
+  image?: string;
+  imageAlt?: string;
+  about?: object;
+  extraJsonLd?: object[];
+  pageType?: string;
+  guide?: string;
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description,
+  h1,
+  sections,
+  crumbs = [],
+  faq = [],
+  related = [],
+  datePublished = '2026-02-08',
+  dateModified = lastUpdated,
+  image = defaultOgImage,
+  imageAlt,
+  about,
+  extraJsonLd = [],
+  pageType = 'guide',
+  guide = '',
+  isHome = false,
+} = Astro.props;
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const url = `${siteUrl}${path}`;
+const allSections = faq.length ? [...sections, { id: 'faq', label: 'FAQ' }] : sections;
+
+const breadcrumb = [{ name: 'Pentax 67 Guide', path: '/' }, ...crumbs, { name: h1, path }];
+
+const jsonLd: object[] = [
+  author,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: h1,
+    description,
+    inLanguage: 'en-US',
+    image: [`${siteUrl}${image}`],
+    author: { '@id': authorId },
+    publisher: { '@id': authorId },
+    datePublished,
+    dateModified,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    isPartOf: { '@type': 'WebSite', name: siteName, url: `${siteUrl}/` },
+    ...(about ? { about } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.quick-answer'] },
+  },
+  ...(isHome
+    ? []
+    : [{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumb.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.name,
+          item: `${siteUrl}${c.path}`,
+        })),
+      }]),
+  ...(faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }]
+    : []),
+  ...extraJsonLd,
+];
+
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} type="article" image={image} imageAlt={imageAlt} pageType={pageType} guide={guide}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-14">
+    <div class="lg:flex gap-12">
+      <TableOfContents sections={allSections} />
+
+      <article class="guide flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0">
+        <nav aria-label="Breadcrumb" class:list={['text-xs font-sans text-slate-500 mb-6', { hidden: isHome }]} data-track="breadcrumb">
+          <ol class="flex flex-wrap gap-x-2">
+            {breadcrumb.slice(0, -1).map((c) => (
+              <li><a href={c.path} class="text-slate-400 hover:text-warm no-underline">{c.name}</a> <span aria-hidden="true">/</span></li>
+            ))}
+            <li aria-current="page" class="text-slate-500">{breadcrumb.at(-1)!.name}</li>
+          </ol>
+        </nav>
+
+        <header class="mb-8">
+          <h1 class="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">{h1}</h1>
+          <p class="mt-4 text-sm font-sans text-slate-500">
+            By <a href="/about/" rel="author" class="text-slate-300 hover:text-warm no-underline">Page Sands</a>, Pentax 6x7 shooter in Charleston, SC · Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
+          </p>
+        </header>
+
+        {Astro.slots.has('answer') && (
+          <div class="quick-answer" role="note" aria-label="Quick answer">
+            <p class="!text-xs font-sans font-semibold uppercase tracking-wider !text-warm !mb-2">Quick answer</p>
+            <slot name="answer" />
+          </div>
+        )}
+
+        <slot />
+
+        {faq.length > 0 && (
+          <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            {faq.map(({ q, a }) => (
+              <details>
+                <summary>{q}</summary>
+                <div><p>{a}</p></div>
+              </details>
+            ))}
+          </section>
+        )}
+
+        <RelatedGuides slugs={related} />
+        <AuthorBox />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

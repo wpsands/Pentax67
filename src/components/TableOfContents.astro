@@ -7,9 +7,9 @@ const { sections } = Astro.props;
 ---
 
 <!-- Desktop sidebar -->
-<aside id="toc-sidebar" class="hidden lg:block">
-  <nav class="sticky top-20 w-56 shrink-0" aria-label="Table of contents">
-    <p class="font-sans text-xs font-semibold uppercase tracking-wider text-warm mb-4">Contents</p>
+<aside id="toc-sidebar" class="hidden lg:block" data-track="toc">
+  <nav class="sticky top-20 w-56 shrink-0" aria-label="On this page">
+    <p class="font-sans text-xs font-semibold uppercase tracking-wider text-warm mb-4">On this page</p>
     <ul class="space-y-1 text-sm font-sans border-l border-dark-700">
       {sections.map(({ id, label }) => (
         <li>
@@ -26,67 +26,59 @@ const { sections } = Astro.props;
   </nav>
 </aside>
 
-<!-- Mobile panel -->
-<div id="toc-mobile" class="hidden fixed inset-0 z-40 lg:hidden">
-  <div id="toc-overlay" class="absolute inset-0 bg-dark-950/80 backdrop-blur-sm"></div>
-  <nav class="absolute right-0 top-14 bottom-0 w-72 bg-dark-900 border-l border-dark-700 overflow-y-auto p-6" aria-label="Table of contents">
-    <p class="font-sans text-xs font-semibold uppercase tracking-wider text-warm mb-4">Contents</p>
-    <ul class="space-y-1 text-sm font-sans">
-      {sections.map(({ id, label }) => (
-        <li>
-          <a
-            href={`#${id}`}
-            class="block py-2 text-slate-400 hover:text-warm transition-colors no-underline toc-mobile-link"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+<!-- Mobile: sticky "On this page" bar under the header -->
+<div class="lg:hidden sticky top-14 z-40 -mx-4 sm:-mx-6 mb-6 bg-dark-950/95 backdrop-blur-sm border-b border-dark-700" data-track="toc-mobile">
+  <button
+    id="toc-mobile-toggle"
+    class="w-full flex items-center justify-between px-4 sm:px-6 py-3 text-sm font-sans text-slate-300"
+    aria-controls="toc-mobile-list"
+    aria-expanded="false"
+  >
+    <span>On this page: <span id="toc-current" class="text-warm">{sections[0]?.label}</span></span>
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+  <ul id="toc-mobile-list" class="hidden px-4 sm:px-6 pb-4 space-y-1 text-sm font-sans max-h-[60vh] overflow-y-auto">
+    {sections.map(({ id, label }) => (
+      <li><a href={`#${id}`} class="block py-2 text-slate-400 hover:text-warm no-underline toc-mobile-link">{label}</a></li>
+    ))}
+  </ul>
 </div>
 
 <script>
-  const toggle = document.getElementById('toc-toggle');
-  const mobile = document.getElementById('toc-mobile');
-  const overlay = document.getElementById('toc-overlay');
-
-  function closeMobile() {
-    mobile?.classList.add('hidden');
-  }
+  const toggle = document.getElementById('toc-mobile-toggle');
+  const list = document.getElementById('toc-mobile-list');
+  const current = document.getElementById('toc-current');
 
   toggle?.addEventListener('click', () => {
-    mobile?.classList.toggle('hidden');
+    const open = list?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
   });
+  document.querySelectorAll('.toc-mobile-link').forEach((link) =>
+    link.addEventListener('click', () => {
+      list?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }),
+  );
 
-  overlay?.addEventListener('click', closeMobile);
-
-  document.querySelectorAll('.toc-mobile-link').forEach(link => {
-    link.addEventListener('click', closeMobile);
-  });
-
-  // Intersection Observer for active section highlighting
-  const tocLinks = document.querySelectorAll('[data-toc-link]');
-  const sectionIds = Array.from(tocLinks).map(el => (el as HTMLElement).dataset.tocLink!);
-  const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const tocLinks = document.querySelectorAll<HTMLElement>('[data-toc-link]');
+  const ids = Array.from(tocLinks).map((el) => el.dataset.tocLink!);
+  const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const link = document.querySelector(`[data-toc-link="${entry.target.id}"]`);
-        if (!link) return;
-        if (entry.isIntersecting) {
-          tocLinks.forEach(l => {
-            l.classList.remove('!text-warm', '!border-warm');
-            l.classList.add('text-slate-500', 'border-transparent');
-          });
-          link.classList.add('!text-warm', '!border-warm');
-          link.classList.remove('text-slate-500', 'border-transparent');
-        }
+        if (!entry.isIntersecting) return;
+        const link = document.querySelector<HTMLElement>(`[data-toc-link="${entry.target.id}"]`);
+        tocLinks.forEach((l) => {
+          l.classList.remove('!text-warm', '!border-warm');
+        });
+        link?.classList.add('!text-warm', '!border-warm');
+        if (current && link) current.textContent = link.textContent?.trim() ?? '';
       });
     },
-    { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    { rootMargin: '-120px 0px -70% 0px', threshold: 0 },
   );
-
-  sectionEls.forEach(el => observer.observe(el));
+  els.forEach((el) => observer.observe(el));
 </script>

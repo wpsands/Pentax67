@@ -1,0 +1,94 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'weight', label: 'Weight' },
+  { id: 'specs', label: 'Full specifications' },
+  { id: 'battery', label: 'Battery' },
+  { id: 'flash', label: 'Flash sync' },
+  { id: 'mount', label: 'Lens mount' },
+  { id: 'film-format', label: 'Film and frame size' },
+];
+
+const faq = [
+  { q: 'How much does a Pentax 67 weigh?', a: 'About 1.3 kg (2.9 lb) for the body alone, about 2.3 kg (5.1 lb) with the plain prism and 105mm f/2.4, and about 2.5 kg (5.5 lb) with the TTL metering prism and 105mm f/2.4.' },
+  { q: 'What battery does the Pentax 67 take?', a: 'A 6V 4SR44 silver oxide battery (also sold as PX28 or 544). A 4LR44 alkaline also works but drops voltage sooner, especially in the cold. The battery times the shutter, so the camera needs it to shoot.' },
+  { q: 'What is the flash sync speed of the Pentax 67?', a: '1/30s with the body\'s focal-plane shutter. The 90mm f/2.8 LS and 165mm f/4 LS leaf-shutter lenses sync at all of their shutter speeds.' },
+  { q: 'How big is a Pentax 67 negative?', a: 'About 56 × 70mm, a 5:4 ratio. That is about 4.5 times the area of a 35mm frame and about 25% more than a 6x6 frame.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Specs and Weight: Body, Lens, Battery, Flash Sync"
+  description="Pentax 67 and 6x7 specifications: weight with lens and prism, dimensions, battery type, shutter speeds, flash sync, lens mount, viewfinder coverage, and frame size."
+  h1="Pentax 67 Specs and Weight"
+  sections={sections}
+  faq={faq}
+  related={['versions', 'viewfinders', 'lenses', 'manual']}
+  guide="specs"
+>
+  <Fragment slot="answer">
+    <p>A Pentax 67 body weighs about <strong>1.3 kg (2.9 lb)</strong>. With the plain prism and 105mm f/2.4 it is about <strong>2.3 kg (5.1 lb)</strong>, and with the TTL metering prism and 105mm about <strong>2.5 kg (5.5 lb)</strong>. It shoots 56 × 70mm frames on 120 film (10 per roll), syncs flash at 1/30s, and needs a 6V 4SR44 battery to fire.</p>
+  </Fragment>
+
+  <section id="weight">
+    <h2>Pentax 67 Weight</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Setup</th><th>Approx. weight</th></tr></thead>
+        <tbody>
+          <tr><td>Body only</td><td>1.3 kg / 2.9 lb</td></tr>
+          <tr><td>Body + plain prism + 105mm f/2.4</td><td>2.3 kg / 5.1 lb</td></tr>
+          <tr><td>Body + TTL metering prism + 105mm f/2.4</td><td>2.5 kg / 5.5 lb</td></tr>
+          <tr><td>Swap the prism for a waist-level finder</td><td>Saves a few hundred grams</td></tr>
+          <tr><td>Add a wooden grip</td><td>Adds a little weight, makes it much easier to hold</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Weights vary a little by version and lens. The 67II is heavier than the earlier bodies because of its built-in grip and electronics. For comparison, a typical 35mm SLR with a 50mm lens weighs about 0.7–0.9 kg, so a Pentax 67 kit is about three times as heavy.</p>
+    <p>Dimensions: the body is about 18 × 11 × 9.5 cm. With a prism and the 105mm attached, it is about 18 × 14.5 × 17 cm.</p>
+  </section>
+
+  <section id="specs">
+    <h2>Full Specifications</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200 w-48">Type</td><td>Medium format single-lens reflex, interchangeable lenses and finders</td></tr>
+          <tr><td class="font-semibold text-slate-200">Made</td><td>1969–2009 (6x7, 6x7 MLU, 67, 67II)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Frame size</td><td>Nominal 6 × 7cm; actual about 56 × 70mm (5:4)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Film</td><td>120 (10 frames) and 220 (20 frames; 21 on the 1969 version)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Shutter</td><td>Cloth focal-plane, electronically timed; 1s–1/1000s plus Bulb (67II adds 2s and 4s)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Flash sync</td><td>1/30s (leaf-shutter LS lenses sync at all speeds)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Mirror lockup</td><td>From 1976 on (6x7 MLU, 67, 67II)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Lens mount</td><td>Pentax 6x7 dual bayonet (inner and outer)</td></tr>
+          <tr><td class="font-semibold text-slate-200">Viewfinders</td><td>Interchangeable: prism (about 90% coverage), TTL metering prism, waist-level and chimney finders (100%); AE prism on 67II</td></tr>
+          <tr><td class="font-semibold text-slate-200">Battery</td><td>6V 4SR44 / PX28 (body); powers the shutter timing and the TTL prism</td></tr>
+          <tr><td class="font-semibold text-slate-200">Shutter release</td><td>Threaded for a standard cable release</td></tr>
+          <tr><td class="font-semibold text-slate-200">Weight</td><td>About 1.3 kg body; 2.3–2.5 kg with prism and 105mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="battery">
+    <h2>Battery</h2>
+    <p>The 6x7 and 67 take one 6V 4SR44 silver oxide battery, also sold as PX28 or 544. A 4LR44 alkaline fits and works but loses voltage sooner, especially in the cold. The shutter curtains are spring driven, but the timing is electronic, so <strong>the camera will not complete an exposure without a good battery</strong>. A weak battery is the most common reason a Pentax 67 seems "dead" with the mirror stuck up. See <a href="/troubleshooting/#mirror-stuck-up">mirror stuck up</a>.</p>
+    <p>The TTL metering prism has no battery of its own. It draws power from the body through contacts in the finder bay. Carry a spare battery. Pentax also sold a cold-weather battery holder that lets you keep the battery in a warm pocket on a cord.</p>
+  </section>
+
+  <section id="flash">
+    <h2>Flash Sync</h2>
+    <p>The large cloth shutter syncs with flash at 1/30s or slower. For fill flash in daylight or faster sync, use one of the leaf-shutter lenses: the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> or the 165mm f/4 LS. With an LS lens, set the body to 1/8s and set the speed on the lens. The Pentax wooden grip has a cold accessory shoe for mounting a flash.</p>
+  </section>
+
+  <section id="mount">
+    <h2>Lens Mount</h2>
+    <p>The Pentax 6x7 mount is a dual bayonet. Normal lenses use the inner bayonet with automatic aperture linkage. The outer four-flange bayonet carries heavy telephoto lenses and lets the camera rotate on them; lenses mounted this way meter stopped down. Every lens made for the system fits every body. See the <a href="/lenses/">full lens lineup</a>.</p>
+  </section>
+
+  <section id="film-format">
+    <h2>Film and Frame Size</h2>
+    <p>The actual frame is about 56 × 70mm, a 5:4 ratio that matches 8 × 10 and 4 × 5 prints with little cropping. That is about 4.5 times the area of a 35mm frame and about 25% more than a 6x6 Hasselblad frame. A 120/220 selector on the body and the position of the film pressure plate must both match the film you load. See <a href="/film/">film recommendations</a>.</p>
+  </section>
+</GuideLayout>

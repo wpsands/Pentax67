@@ -1,0 +1,65 @@
+---
+import GuideLayout, { type Faq } from './GuideLayout.astro';
+import { lensBySlug, lensPages, siteUrl } from '../data/site';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  sections: { id: string; label: string }[];
+  specs?: [string, string][];
+  faq?: Faq[];
+  related?: string[];
+  image?: string;
+  imageAlt?: string;
+}
+
+const { slug, title, description, h1, sections, specs = [], faq = [], related, image, imageAlt } = Astro.props;
+const lens = lensBySlug(slug)!;
+
+const specRows: [string, string][] = [
+  ['Lens', lens.name],
+  ['Type', lens.type],
+  ['35mm equivalent', `${lens.equiv} (6x7 crop factor ≈ 0.48)`],
+  ...specs,
+  ...(lens.price ? ([['Used price', lens.price]] as [string, string][]) : []),
+  ['Fits', 'Every Pentax 6x7, 67, and 67II body'],
+];
+
+const others = lensPages.filter((l) => l.slug !== slug).slice(0, 3).map((l) => `lenses/${l.slug}`);
+const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  h1={h1}
+  sections={allSections}
+  crumbs={[{ name: 'Lenses', path: '/lenses/' }]}
+  faq={faq}
+  related={related ?? ['lenses', ...others]}
+  image={image}
+  imageAlt={imageAlt}
+  pageType="lens"
+  guide={`lens-${slug}`}
+  about={{ '@type': 'Thing', name: lens.name, description: `${lens.type} lens for the Pentax 67 medium format system.` }}
+>
+  <Fragment slot="answer"><slot name="answer" /></Fragment>
+
+  <section id="specs">
+    <h2>Specs at a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          {specRows.map(([k, v]) => (
+            <tr><td class="font-semibold text-slate-200 w-48">{k}</td><td>{v}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="verdict">Verdict: {lens.verdict}</p>
+  </section>
+
+  <slot />
+</GuideLayout>

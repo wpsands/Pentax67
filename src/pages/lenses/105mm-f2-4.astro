@@ -1,0 +1,76 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'flare', label: 'The 105mm flare' },
+  { id: 'close-focus', label: 'Close focus limits' },
+  { id: 'versions', label: 'Versions' },
+  { id: 'vs-90mm', label: '105mm vs 90mm' },
+  { id: 'samples', label: 'Sample images' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 105mm f/2.4 sharp wide open?', a: 'Yes. It is sharp in the center at f/2.4 and gets sharper across the frame by f/5.6–f/8. Most people buy it to shoot wide open.' },
+  { q: 'What is the minimum focus distance of the Pentax 67 105mm f/2.4?', a: 'About 1 meter (39 inches). For tighter headshots, add an extension tube or use the 90mm f/2.8, which focuses to about 65cm.' },
+  { q: 'How much does a Pentax 67 105mm f/2.4 cost?', a: 'Usually $400–700 used, depending on version and condition. It is often sold as a kit with a body.' },
+];
+---
+
+<LensLayout
+  slug="105mm-f2-4"
+  title="Pentax 67 105mm f/2.4 Review: The Lens to Buy First"
+  description="Review of the SMC Pentax 67 105mm f/2.4: sharpness wide open, the famous flare, close focus limits, versions, price, and how it compares with the 90mm f/2.8. With real sample images."
+  h1="Pentax 67 105mm f/2.4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Minimum focus', 'About 1m (39 in)'], ['Maximum aperture', 'f/2.4']]}
+  image="/images/pentax-67-portrait-sample.jpg"
+  imageAlt="Portrait shot on a Pentax 67 with the 105mm f/2.4"
+>
+  <Fragment slot="answer">
+    <p>The 105mm f/2.4 is the best lens in the Pentax 67 system and the one to buy first. It is a fast normal lens (about 50mm equivalent), sharp wide open, with smooth backgrounds and a distinctive warm flare. Expect to pay $400–700 used. Its one weakness is a 1 meter minimum focus distance.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>This is the lens most people buy the camera to use. On a 6x7 negative, f/2.4 gives very shallow depth of field, and the lens is sharp enough wide open that you do not need to stop down for portraits. Backgrounds fall off smoothly, and the transition from sharp to soft looks natural rather than busy.</p>
+    <p>It is also a good everyday lens. The field of view is close to a 50mm on 35mm film, so it works for environmental portraits, street, and travel as well as tight portraits. Stopped down to f/8 it is sharp across the frame for landscapes.</p>
+  </section>
+
+  <section id="flare">
+    <h2>The 105mm Flare</h2>
+    <p>Shot into the sun or strong backlight, the 105mm produces a warm orange-red flare orb. It has become a signature look for Pentax 67 portraits. If you do not want it, use the hood and keep the sun just outside the frame.</p>
+  </section>
+
+  <section id="close-focus">
+    <h2>Close Focus Limits</h2>
+    <p>The minimum focus distance is about 1 meter (39 inches). That is fine for full-length and half-length portraits but too far for a tight headshot. The fixes are an extension tube or the <a href="/lenses/90mm-f2-8/">90mm f/2.8</a>, which focuses to about 65cm (25 inches).</p>
+  </section>
+
+  <section id="versions">
+    <h2>Versions</h2>
+    <p>Three versions were made: the early Takumar 6x7, the SMC Takumar or SMC Pentax 6x7, and the later SMC Pentax 67. The later versions have better multi-coating and handle flare slightly better. All three are optically excellent. Buy on condition and price rather than version: clear glass, no haze or fungus, and a smooth focus ring matter more.</p>
+  </section>
+
+  <section id="vs-90mm">
+    <h2>105mm f/2.4 vs 90mm f/2.8</h2>
+    <p>The 105mm is faster and has the look people associate with the system. The 90mm focuses much closer and is slightly wider, and the 90mm LS version syncs with flash at all speeds. If you shoot mostly portraits indoors with flash, or want tight framing without tubes, the 90mm may suit you better. For everything else, start with the 105mm.</p>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Images</h2>
+    <figure>
+      <img src="/images/pentax-67-portrait-sample.jpg" alt="Portrait shot on Pentax 67 with 105mm f/2.4, boy standing on a wall shot from a low angle on HP5 Plus 400" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Wide open on HP5 Plus 400, Charleston, SC.</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/pentax-67-sample-image-4.jpg" alt="Misty morning on Sullivan's Island with dunes and sea oats, 105mm f/2.4 on Portra 400" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Morning fog, Sullivan's Island. Portra 400.</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/pentax-67-sample-image-6.jpg" alt="Croquet match on a Charleston green under live oaks, 105mm f/2.4 on Portra 400" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Charleston croquet. Portra 400. <a href="/sample-images/">More sample images</a>.</figcaption>
+    </figure>
+  </section>
+</LensLayout>

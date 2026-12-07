@@ -1,0 +1,58 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'two-lens-kit', label: 'The two-lens kit' },
+  { id: 'other-75mm', label: 'Other 75mm lenses' },
+  { id: 'samples', label: 'Sample image' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 75mm f/4.5 a good lens?', a: 'Yes. It is very sharp once stopped down a little, and it sells for about $100–200 used, which makes it the best value in the system.' },
+  { q: 'What is the difference between the Pentax 67 75mm f/4.5 and 75mm f/2.8 AL?', a: 'The 75mm f/2.8 AL is a faster lens with an aspherical element. It is rarer and costs several times more. The 75mm f/4.5 is slower but sharp and cheap.' },
+];
+---
+
+<LensLayout
+  slug="75mm-f4-5"
+  title="Pentax 67 75mm f/4.5 Review: The Best-Value Lens in the System"
+  description="Review of the SMC Pentax 67 75mm f/4.5: sharpness, uses, price, and how it pairs with the 105mm f/2.4. Plus how it differs from the 75mm f/2.8 AL and the 75mm shift."
+  h1="Pentax 67 75mm f/4.5 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4.5']]}
+  image="/images/pentax-67-sample-image-3.jpg"
+  imageAlt="Driftwood on Boneyard Beach shot on a Pentax 67 with the 75mm f/4.5"
+>
+  <Fragment slot="answer">
+    <p>The 75mm f/4.5 is a wide-normal lens (about 36mm equivalent) that is sharp, light for the system, and cheap at $100–200 used. Buy it as your second lens after the 105mm f/2.4.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The 75mm is extremely sharp once stopped down a stop, and very good wide open. The slightly wide view gives a sense of place without the distortion of a true wide angle. It suits environmental portraits, street, travel, and landscapes.</p>
+    <p>f/4.5 is slow, so the viewfinder is dimmer than with the 105mm and you lose some handheld speed. In daylight it rarely matters.</p>
+  </section>
+
+  <section id="two-lens-kit">
+    <h2>The Two-Lens Kit</h2>
+    <p>The 75mm and the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> make a kit that covers most shooting. Use the 105mm for portraits and low light and the 75mm for places and wider scenes. Add a <a href="/lenses/55mm-f4/">55mm</a> later if you shoot a lot of landscapes.</p>
+  </section>
+
+  <section id="other-75mm">
+    <h2>Other 75mm Lenses</h2>
+    <ul class="dash">
+      <li><strong>75mm f/2.8 AL:</strong> faster, with an aspherical element. Rare and much more expensive.</li>
+      <li><strong>75mm f/4.5 Shift:</strong> a perspective-control lens for architecture. It has no automatic aperture linkage, so you meter it stopped down.</li>
+    </ul>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Image</h2>
+    <figure>
+      <img src="/images/pentax-67-sample-image-3.jpg" alt="Driftwood on Boneyard Beach backlit at golden hour, 75mm f/4.5 on Ektar 100" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Boneyard Beach. 75mm f/4.5, Ektar 100.</figcaption>
+    </figure>
+  </section>
+</LensLayout>

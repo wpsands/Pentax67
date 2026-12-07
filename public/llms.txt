@@ -1,50 +1,47 @@
-# Pentax 67 Resources
+# Pentax 67 Guide
 
-> The definitive single-page guide to the Pentax 67 medium format film camera system.
+> A complete, field-tested guide to the Pentax 67 / Pentax 6x7 medium format film camera system: every version, every lens, specs, how to use it, film, troubleshooting, CLA and repair, and buying advice. Written by Page Sands, a Pentax 6x7 shooter in Charleston, SC.
 
-This site is maintained by Page Sands, a working Pentax 6x7 shooter based in Charleston, SC.
+Full text of every page: https://pentax67guide.com/llms-full.txt
 
-## Site URL
+## Key facts
 
-https://pentax67guide.com/
+- Medium format SLR made 1969–2009 in four versions: Asahi Pentax 6x7 (1969, no mirror lockup), 6x7 MLU (1976), Pentax 67 (1989), Pentax 67II (1998).
+- Shoots 120 film, 10 frames per roll; actual frame about 56 × 70mm (5:4).
+- Every lens fits every body (Pentax 6x7 dual bayonet mount). Lenses run from a 35mm f/4.5 fisheye to a 1000mm f/8 mirror lens.
+- Needs a 6V 4SR44 (PX28) battery in the body to fire: the shutter is electronically timed. A weak battery is the most common cause of a stuck-up mirror; fix with a fresh battery and the mirror reset button.
+- Flash sync 1/30s; the 90mm f/2.8 LS and 165mm f/4 LS leaf-shutter lenses sync at all speeds.
+- Weight: about 1.3 kg body; 2.3–2.5 kg (5.1–5.5 lb) with prism and 105mm f/2.4.
+- Best buy: 6x7 MLU or Pentax 67 ($350–800 body) with the 105mm f/2.4 ($400–700); budget $250–400 for a CLA. Starter kit $1,220–2,470.
+- Repair: Eric Hendrickson at pentaxs.com services 6x7 and 67 bodies (not the 67II).
 
-## About This Resource
+## Guides
 
-A comprehensive, field-tested guide covering the entire Pentax 67 camera system. Written from real-world shooting experience, not theoretical reviews.
-
-## Topics Covered
-
-- Camera Versions: Asahi Pentax 6x7 (1969), 6x7 MLU (1976), Pentax 67 (1989), Pentax 67II (1998)
-- Lens System: 8 lenses reviewed: 105mm f/2.4, 75mm f/4.5, 55mm f/4, 45mm f/4, 90mm f/2.8, 135mm f/4 Macro, 165mm f/2.8, 200mm f/4
-- Viewfinders: Waist-level finder, TTL metering prism, AE prism (67II)
-- Film: Color negative, black and white, and slide film recommendations for 120 format
-- Shooting Tips: Loading film, metering, handheld technique, tripod workflow, focusing
-- Accessories: Grips, cable releases, lens hoods, straps, light meters
-- Troubleshooting: Mirror stuck, shutter issues, light leaks, inaccurate meters, film advance problems
-- Repair: Full CLA process, Eric Hendrickson at pentaxs.com (the go-to specialist), 67II repair options, cost breakdown, when to service
-- Buying Guide: Where to buy, what to inspect, budget planning ($1,220–$2,470 starter kit)
-- FAQ: Common questions answered from experience
-
-## Key Facts
-
-- The Pentax 67 was produced from 1969 to 2009 across four versions
-- All versions share the same lens mount (Pentax 67 bayonet)
-- The system has over 20 available focal lengths from 35mm to 1000mm
-- It shoots 6x7cm frames on 120 film (10 frames per roll)
-- The 105mm f/2.4 is widely considered the best normal lens in medium format
-- Recommended starter budget: $1,220–$2,470 including body, lens, prism, grip, and CLA
+- [Pentax 67 Guide (home)](https://pentax67guide.com/): overview, key facts, and links to every guide
+- [Versions compared](https://pentax67guide.com/versions/): 6x7 vs 6x7 MLU vs 67 vs 67II, MLU vs non-MLU, how to identify each, which to buy
+- [Specs and weight](https://pentax67guide.com/specs/): weight with lens and prism, battery, flash sync, mount, frame size
+- [Viewfinders](https://pentax67guide.com/viewfinders/): waist-level, chimney, plain prism, TTL prism (CdS vs later), AE prism, focusing screens
+- [Lenses ranked](https://pentax67guide.com/lenses/): the full lineup, what to buy first, leaf-shutter lenses, adapting to digital
+- [105mm f/2.4 review](https://pentax67guide.com/lenses/105mm-f2-4/)
+- [75mm f/4.5 review](https://pentax67guide.com/lenses/75mm-f4-5/)
+- [90mm f/2.8 and 90mm LS review](https://pentax67guide.com/lenses/90mm-f2-8/)
+- [165mm f/2.8 review](https://pentax67guide.com/lenses/165mm-f2-8/)
+- [55mm f/4 review](https://pentax67guide.com/lenses/55mm-f4/)
+- [45mm f/4 review](https://pentax67guide.com/lenses/45mm-f4/)
+- [135mm f/4 Macro review](https://pentax67guide.com/lenses/135mm-f4-macro/)
+- [200mm f/4 review](https://pentax67guide.com/lenses/200mm-f4/)
+- [35mm f/4.5 fisheye](https://pentax67guide.com/lenses/35mm-fisheye/)
+- [Manual: how to use it](https://pentax67guide.com/manual/): controls, loading film, metering, mirror lockup, focusing, flash
+- [Film](https://pentax67guide.com/film/): color, black and white, and slide stocks for 6x7
+- [Accessories](https://pentax67guide.com/accessories/): grip, cable release, hoods, strap, meter, flash
+- [Troubleshooting](https://pentax67guide.com/troubleshooting/): mirror stuck up, shutter won't fire, light leaks, meter, frame spacing
+- [CLA and repair](https://pentax67guide.com/repair/): what a CLA includes, costs, who to use
+- [Buying guide](https://pentax67guide.com/buying-guide/): prices, where to buy, pre-purchase checklist
+- [Comparisons](https://pentax67guide.com/compare/): vs Mamiya RB67/RZ67, Mamiya 7, Hasselblad 500C/M, Fuji GW690
+- [Glossary](https://pentax67guide.com/glossary/)
+- [Sample images](https://pentax67guide.com/sample-images/)
+- [About the author](https://pentax67guide.com/about/)
 
 ## Author
 
-Page Sands, film photographer based in Charleston, SC. Shoots a Pentax 6x7 in the South Carolina Lowcountry. Page shot every sample image on the site, using the lenses and film stocks named in the captions. Also runs SandsDX, a go-to-market consultancy for B2B software companies.
-
-- Website: https://pagesands.com
-- Flickr: https://www.flickr.com/photos/page/
-- Instagram: https://www.instagram.com/pagesands/
-- LinkedIn: https://www.linkedin.com/in/wpsands/
-
-## Full Text
-
-https://pentax67guide.com/llms-full.txt
-
-Last updated: 2026-11-29
+Page Sands, film photographer based in Charleston, SC. Shoots a Pentax 6x7 in the South Carolina Lowcountry and shot every sample image on the site. https://pagesands.com

@@ -1,0 +1,52 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'macro-options', label: 'Other macro options' },
+  { id: 'samples', label: 'Sample image' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 135mm macro good for portraits?', a: 'Yes, for tight portraits. It is a sharp short telephoto, about 65mm equivalent, though slower than the 105mm f/2.4 and 165mm f/2.8.' },
+];
+---
+
+<LensLayout
+  slug="135mm-f4-macro"
+  title="Pentax 67 135mm f/4 Macro Review: Close-Up Work on 6x7"
+  description="Review of the SMC Pentax 67 135mm f/4 Macro: close-up performance, portrait use, and the other macro options in the Pentax 67 system (100mm f/4 Macro, extension tubes, bellows)."
+  h1="Pentax 67 135mm f/4 Macro Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4']]}
+  image="/images/pentax-67-sample-image-7.jpg"
+  imageAlt="Resort pool with palmetto palms shot on a Pentax 67 with the 135mm f/4 Macro"
+>
+  <Fragment slot="answer">
+    <p>The 135mm f/4 Macro is a sharp short telephoto (about 65mm equivalent) that focuses close enough for detail and product shots without extra accessories. It is excellent if you shoot close-ups, still life, or tight portraits. Most kits do not need it.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>This lens is sharp, contrasty, and well corrected. Close focus makes it useful for product photography, still life, botanical work, and tight portraits. The longer focal length gives you working distance from small subjects.</p>
+    <p>At f/4 it is slower than the portrait lenses, and at close distances depth of field is very thin, so use a tripod, mirror lockup, and a cable release for close-up work.</p>
+  </section>
+
+  <section id="macro-options">
+    <h2>Other Macro Options</h2>
+    <ul class="dash">
+      <li><strong>100mm f/4 Macro:</strong> a shorter macro lens.</li>
+      <li><strong>Extension tubes:</strong> Pentax made auto extension tubes and a helicoid extension tube. They also let the <a href="/lenses/105mm-f2-4/">105mm</a> focus closer.</li>
+      <li><strong>Bellows:</strong> a bellows unit and slide copier were available for high magnification.</li>
+    </ul>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Image</h2>
+    <figure>
+      <img src="/images/pentax-67-sample-image-7.jpg" alt="Resort pool with palmetto palms in black and white, 135mm f/4 Macro on HP5 Plus 400" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Poolside. 135mm f/4 Macro, HP5 Plus 400.</figcaption>
+    </figure>
+  </section>
+</LensLayout>

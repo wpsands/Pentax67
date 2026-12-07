@@ -1,0 +1,48 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'what-it-does', label: 'What it does' },
+  { id: 'using', label: 'Shooting tips' },
+  { id: 'should-you-buy', label: 'Should you buy one' },
+];
+
+const faq = [
+  { q: 'Is there a fisheye lens for the Pentax 67?', a: 'Yes, the SMC Pentax 67 Fish-Eye 35mm f/4.5. It covers the full 6x7 frame with a curved, very wide view.' },
+  { q: 'What is the widest lens for the Pentax 67?', a: 'The 35mm f/4.5 fisheye. The widest rectilinear (straight-line) lens is the 45mm f/4.' },
+];
+---
+
+<LensLayout
+  slug="35mm-fisheye"
+  title="Pentax 67 Fisheye: The SMC 35mm f/4.5 Fish-Eye"
+  description="The SMC Pentax 67 Fish-Eye 35mm f/4.5: what a fisheye does on 6x7, shooting tips, how it differs from the 45mm f/4, and whether it is worth buying."
+  h1="Pentax 67 35mm f/4.5 Fisheye"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4.5'], ['Projection', 'Full-frame fisheye (curved lines)']]}
+>
+  <Fragment slot="answer">
+    <p>The SMC Pentax 67 Fish-Eye 35mm f/4.5 is the widest lens in the system. It fills the whole 6x7 frame with a very wide, curved fisheye view. It is a specialty lens that is fun for a few rolls and rarely used after that, so rent or borrow one before you buy. For straight lines, use the 45mm f/4 instead.</p>
+  </Fragment>
+
+  <section id="what-it-does">
+    <h2>What It Does</h2>
+    <p>A fisheye does not keep straight lines straight. Lines that do not pass through the center of the frame bow outward, and the effect gets stronger toward the edges. In exchange you get an extremely wide view, much wider than the <a href="/lenses/45mm-f4/">45mm f/4</a>, which is the widest lens with straight-line (rectilinear) drawing.</p>
+  </section>
+
+  <section id="using">
+    <h2>Shooting Tips</h2>
+    <ul class="dash">
+      <li>Put the horizon through the center of the frame if you want it to stay straight.</li>
+      <li>Get close. Near subjects look large and the background shrinks quickly.</li>
+      <li>Watch your feet and the tripod legs; they show up easily.</li>
+      <li>The front element bulges, so it cannot take a normal front filter or hood. Keep the cap on when it is not in use.</li>
+    </ul>
+  </section>
+
+  <section id="should-you-buy">
+    <h2>Should You Buy One?</h2>
+    <p>Only if you know you want the fisheye look for a project, such as skate, architecture interiors, or abstract landscapes. It turns up less often than the standard primes and holds its price. Most people get more use from the <a href="/lenses/55mm-f4/">55mm</a> or 45mm.</p>
+  </section>
+</LensLayout>

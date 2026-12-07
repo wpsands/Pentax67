@@ -1,0 +1,126 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { lensPages, siteUrl } from '../../data/site';
+
+const sections = [
+  { id: 'ranked', label: 'Lenses ranked' },
+  { id: 'which-first', label: 'Which to buy first' },
+  { id: 'full-lineup', label: 'Full lineup' },
+  { id: 'leaf-shutter', label: 'Leaf shutter (LS) lenses' },
+  { id: 'takumar-vs-smc', label: 'Takumar vs SMC' },
+  { id: 'digital', label: 'On digital cameras' },
+];
+
+const ranked = lensPages.filter((l) => l.priority).sort((a, b) => a.priority! - b.priority!);
+
+const faq = [
+  { q: 'What is the best Pentax 67 lens?', a: 'The SMC Pentax 67 105mm f/2.4. It is sharp wide open, renders backgrounds beautifully, and is the lens most people buy the camera for. Buy it first.' },
+  { q: 'What is the best second lens for the Pentax 67?', a: 'The 75mm f/4.5. It is a sharp wide-normal lens that sells for $100–200 used, and with the 105mm it covers most everyday shooting.' },
+  { q: 'Is there a fisheye for the Pentax 67?', a: 'Yes. The SMC Pentax 67 Fish-Eye 35mm f/4.5 gives a full-frame fisheye view on the 6x7 negative. It is a specialty lens and turns up less often than the standard primes.' },
+  { q: 'Do Pentax 6x7 Takumar lenses work on the Pentax 67 and 67II?', a: 'Yes. Every lens made for the system uses the same bayonet mount and fits every 6x7, 67, and 67II body.' },
+  { q: 'Can you use Pentax 67 lenses on digital cameras?', a: 'Yes, with a third-party adapter on mirrorless bodies such as Fujifilm GFX and Sony E-mount. Focus is manual. On GFX the large image circle covers the sensor, and the 105mm f/2.4 is a popular choice.' },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Pentax 67 lenses ranked by purchase priority',
+  numberOfItems: ranked.length,
+  itemListElement: ranked.map((l, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: l.name,
+    url: `${siteUrl}/lenses/${l.slug}/`,
+  })),
+};
+---
+
+<GuideLayout
+  title="Best Pentax 67 Lenses: Every 6x7 Lens Ranked (2026)"
+  description="Every Pentax 67 and 6x7 lens, from the 35mm fisheye to the 1000mm mirror, ranked by what to buy first. Reviews of the 105mm f/2.4, 75mm, 90mm, 165mm, 55mm, 45mm, and more, with used prices."
+  h1="Pentax 67 Lenses: The Complete Lineup, Ranked"
+  sections={sections}
+  faq={faq}
+  related={['lenses/105mm-f2-4', 'lenses/90mm-f2-8', 'accessories', 'buying-guide']}
+  guide="lenses"
+  extraJsonLd={[itemList]}
+>
+  <Fragment slot="answer">
+    <p>Start with the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> ($400–700). Add the <a href="/lenses/75mm-f4-5/">75mm f/4.5</a> ($100–200) for wider shots. Those two cover most shooting. Add the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or <a href="/lenses/90mm-f2-8/">90mm f/2.8</a> for portraits and the <a href="/lenses/55mm-f4/">55mm f/4</a> for landscapes. Every lens fits every 6x7, 67, and 67II body.</p>
+  </Fragment>
+
+  <p>The Pentax 67 has one of the largest lens lineups in medium format: primes from a 35mm fisheye to a 1000mm mirror lens, two zooms, shift and soft-focus lenses, macros, and two leaf-shutter lenses for flash. The optical quality is high across the range, and the common lenses are cheap compared with Hasselblad or Mamiya 7 glass.</p>
+
+  <section id="ranked">
+    <h2>Pentax 67 Lenses Ranked</h2>
+    <p>Ranked by what most people should buy first. Equivalent focal lengths use a crop factor of about 0.48 (the diagonal of a 56 × 70mm frame compared with 35mm).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Lens</th><th>35mm equiv.</th><th>Verdict</th></tr></thead>
+        <tbody>
+          {ranked.map((l, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a></td>
+              <td>{l.equiv}</td>
+              <td>{l.verdict}</td>
+            </tr>
+          ))}
+          <tr><td>–</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5 Fisheye</a></td><td>≈ 17mm (fisheye)</td><td>A specialty lens. Rent before you buy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="which-first">
+    <h2>Which Lenses to Buy First</h2>
+    <ol class="steps">
+      <li><strong>The 105mm f/2.4.</strong> This lens defines the system. <a href="/lenses/105mm-f2-4/">Full review</a>.</li>
+      <li><strong>The 75mm f/4.5</strong> for wider work. At $100–200 it is the best value in medium format glass. <a href="/lenses/75mm-f4-5/">Full review</a>.</li>
+      <li><strong>For portraits,</strong> the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or the closer-focusing <a href="/lenses/90mm-f2-8/">90mm f/2.8</a>.</li>
+      <li><strong>For landscapes and architecture,</strong> the <a href="/lenses/55mm-f4/">55mm f/4</a>.</li>
+      <li><strong>Everything else is specialized.</strong> Buy it when your work calls for it.</li>
+    </ol>
+  </section>
+
+  <section id="full-lineup">
+    <h2>The Full Pentax 67 Lens Lineup</h2>
+    <p>Most lenses exist in an early Takumar 6x7 or SMC Pentax 6x7 version and a later SMC Pentax 67 version. The table lists the focal lengths and maximum apertures that were made.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Lenses</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Fisheye</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Wide angle</td><td><a href="/lenses/45mm-f4/">45mm f/4</a>, 55mm f/3.5 (Takumar), <a href="/lenses/55mm-f4/">55mm f/4</a>, 75mm f/2.8 AL, <a href="/lenses/75mm-f4-5/">75mm f/4.5</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Standard</td><td><a href="/lenses/90mm-f2-8/">90mm f/2.8</a>, <a href="/lenses/105mm-f2-4/">105mm f/2.4</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Telephoto</td><td>150mm f/2.8 (Takumar), <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, <a href="/lenses/200mm-f4/">200mm f/4</a>, 300mm f/4, 400mm f/4, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, 1000mm f/8 mirror</td></tr>
+          <tr><td class="font-semibold text-slate-200">Zoom</td><td>55–100mm f/4.5, 90–180mm f/5.6</td></tr>
+          <tr><td class="font-semibold text-slate-200">Leaf shutter</td><td><a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>, 165mm f/4 LS</td></tr>
+          <tr><td class="font-semibold text-slate-200">Macro and special</td><td>75mm f/4.5 Shift, 100mm f/4 Macro, 120mm f/4 Soft, <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td></tr>
+          <tr><td class="font-semibold text-slate-200">Converters</td><td>1.4× and 2× rear converters (not for the 165mm f/4 LS)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A few lenses have no automatic aperture linkage, so you meter them stopped down: the 75mm shift, the 120mm soft focus, the 600mm and 800mm, and the 1000mm mirror lens (which has a fixed aperture).</p>
+  </section>
+
+  <section id="leaf-shutter">
+    <h2>Leaf Shutter (LS) Lenses and Flash</h2>
+    <p>The body's focal-plane shutter syncs with flash at 1/30s or slower. That is too slow for fill flash in daylight. Pentax made two leaf-shutter lenses to fix this: the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and the 165mm f/4 LS. In LS mode the lens's own shutter makes the exposure and syncs with flash at every speed it offers.</p>
+    <ul class="dash">
+      <li>Set the body to 1/8s when you use the lens's leaf shutter.</li>
+      <li>The TTL metering prism does not meter when the lens is in LS mode. Meter with a handheld meter.</li>
+      <li>Mirror lockup is fine with the 90mm LS. Do not use mirror lockup with the 165mm LS; it can jam and damage the camera.</li>
+    </ul>
+  </section>
+
+  <section id="takumar-vs-smc">
+    <h2>Takumar vs SMC Pentax Lenses</h2>
+    <p>The earliest lenses are branded Super-Takumar or SMC Takumar 6x7. Later lenses read SMC Pentax 6x7 and then SMC Pentax 67. All share the same mount. Later versions have updated coatings and, for some focal lengths, updated optical designs. Early lenses are often cheaper and still optically excellent; use a hood, because older coatings flare more.</p>
+  </section>
+
+  <section id="digital">
+    <h2>Using Pentax 67 Lenses on Digital Cameras</h2>
+    <p>Pentax 67 lenses adapt well to mirrorless cameras. Adapters are made for Fujifilm GFX, Sony E-mount, and other mounts. Focus and aperture are manual. On GFX, the 6x7 image circle covers the sensor with room to spare, and the 105mm f/2.4 is the most popular adapted lens. On full-frame bodies you use only the center of the image circle, so the lenses behave like longer focal lengths than they do on film.</p>
+  </section>
+</GuideLayout>

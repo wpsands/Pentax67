@@ -1,0 +1,47 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'who-for', label: 'Who it is for' },
+  { id: 'samples', label: 'Sample image' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 45mm f/4 worth buying?', a: 'Only if you need ultra-wide. It is heavy and needs f/8 or smaller for sharp edges. Most people are better served by the 55mm f/4.' },
+];
+---
+
+<LensLayout
+  slug="45mm-f4"
+  title="Pentax 67 45mm f/4 Review: Ultra-Wide for 6x7"
+  description="Review of the SMC Pentax 67 45mm f/4 ultra-wide lens: center and edge sharpness, size, who should buy it, and how it compares with the 55mm f/4."
+  h1="Pentax 67 45mm f/4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4']]}
+  image="/images/pentax-67-sample-image-5.jpg"
+  imageAlt="Driftwood tree with sun flare shot on a Pentax 67 with the 45mm f/4"
+>
+  <Fragment slot="answer">
+    <p>The 45mm f/4 is the widest regular lens in the system, about 22mm equivalent. The center is sharp wide open, but the edges need f/8 or smaller. It is heavy and specialized. Buy it only if you need ultra-wide; otherwise get the 55mm f/4.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The 45mm is a heavy lens with a large front element. The center is sharp wide open, and the edges soften until you stop down to f/8 or beyond. It exaggerates perspective, which works for dramatic landscapes, tight interiors, and architecture.</p>
+  </section>
+
+  <section id="who-for">
+    <h2>Who It Is For</h2>
+    <p>Landscape and architecture shooters who already own the <a href="/lenses/55mm-f4/">55mm</a> and want wider. If you do not have a wide angle yet, start with the 55mm, which is lighter and easier to use. For an even more extreme view there is the <a href="/lenses/35mm-fisheye/">35mm fisheye</a>.</p>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Image</h2>
+    <figure>
+      <img src="/images/pentax-67-sample-image-5.jpg" alt="Lone driftwood tree on beach with sun flare, 45mm f/4 on Tri-X 400" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Driftwood and sun. 45mm f/4, Tri-X 400.</figcaption>
+    </figure>
+  </section>
+</LensLayout>

@@ -1,0 +1,144 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'overview', label: 'The four versions' },
+  { id: 'asahi-pentax-6x7', label: 'Asahi Pentax 6x7' },
+  { id: '6x7-mlu', label: 'Pentax 6x7 MLU' },
+  { id: 'pentax-67', label: 'Pentax 67' },
+  { id: 'pentax-67ii', label: 'Pentax 67II' },
+  { id: 'mlu-vs-non-mlu', label: 'MLU vs non-MLU' },
+  { id: 'identify', label: 'How to tell them apart' },
+  { id: 'which-to-buy', label: 'Which to buy' },
+];
+
+const faq = [
+  { q: 'What is the difference between the Pentax 6x7 and the Pentax 67?', a: 'Mostly the name. The camera was renamed from 6x7 to 67 around 1989–1990 with cosmetic changes and some reliability fixes to the film transport. The shutter, lens mount, finders, and accessories are the same, and a late 6x7 with mirror lockup works the same way as a Pentax 67.' },
+  { q: 'Does the Pentax 6x7 have mirror lockup?', a: 'Only bodies made from 1976 on. The original 1969 Asahi Pentax 6x7 has no mirror lockup. Later 6x7 bodies, the Pentax 67, and the 67II all have it.' },
+  { q: 'Is the Pentax 67II worth the extra money?', a: 'For most people, no. The 67II adds a built-in grip, an LCD panel, and an AE prism with aperture priority and spot metering, but it costs three to four times as much as a Pentax 67. Spend the difference on lenses, a CLA, and film unless you shoot handheld all day and want auto exposure.' },
+  { q: 'Do all Pentax 67 versions need a battery?', a: 'Yes. The 6x7 and 67 use a 6V battery (4SR44 or PX28) in the body to time the shutter, so the camera will not complete an exposure without one. The 67II has more electronics and also needs a battery to shoot.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 6x7 vs 67 vs 67II: Which Version to Buy"
+  description="The four Pentax 67 versions compared: Asahi Pentax 6x7, 6x7 MLU, Pentax 67, and 67II. What changed, MLU vs non-MLU, how to identify each body, prices, and which one to buy."
+  h1="Pentax 6x7 vs 67 vs 67II: Every Version Compared"
+  sections={sections}
+  faq={faq}
+  related={['buying-guide', 'specs', 'viewfinders', 'lenses']}
+  guide="versions"
+  about={{ '@type': 'Thing', name: 'Pentax 6×7', sameAs: 'https://en.wikipedia.org/wiki/Pentax_6%C3%977' }}
+>
+  <Fragment slot="answer">
+    <p>Buy a <strong>Pentax 6x7 with mirror lockup (1976–1989)</strong> or a <strong>Pentax 67 (1989–1998)</strong>. They work the same way, cost $350–800 for the body, and take every lens in the system. Skip the original 1969 6x7 unless it is much cheaper, because it has no mirror lockup. The <strong>67II</strong> is the best camera in the line, but it costs $1,500–2,500.</p>
+  </Fragment>
+
+  <section id="overview">
+    <h2>The Four Versions</h2>
+    <p>Pentax made this camera from 1969 to 2009 in four versions. All of them shoot 6x7cm frames on 120 film and use the same bayonet lens mount, so every lens fits every body. The differences are mirror lockup, metering, build changes, and price. Mirror lockup matters most, because the 6x7 has a very large mirror that shakes the camera at slow shutter speeds.</p>
+  </section>
+
+  <section id="asahi-pentax-6x7">
+    <h3>Asahi Pentax 6x7 <span class="text-slate-500 font-sans text-base font-normal">(1969–1976)</span></h3>
+    <p>The original, marked "6X7" on the front (bodies imported to the US were badged Honeywell Pentax 6x7). Asahi built a medium format camera that handled like a big 35mm SLR at a time when most medium format cameras were TLRs, rangefinders, or modular boxes. Shutter speeds run from 1 second to 1/1000s plus Bulb. The cloth focal-plane shutter is mechanically driven but electronically timed, so the body needs its 6V battery to complete an exposure.</p>
+    <p>The real limitation is the lack of mirror lockup. Without MLU, mirror slap can soften tripod shots between about 1/8s and 1/30s. Handheld it matters less, because your body absorbs some of the shake. At $300–600 for the body, the original is only worth buying if it is clearly cheaper than an MLU body. Early bodies also had a film transport that could slip over time and cause uneven frame spacing, which later revisions fixed.</p>
+    <ul class="dash">
+      <li>Shutter: 1s to 1/1000s plus Bulb, flash sync 1/30s</li>
+      <li>No mirror lockup</li>
+      <li>Early transport design, more prone to frame-spacing problems</li>
+      <li>220 film gives 21 frames on this version (20 on later bodies)</li>
+      <li>Price: $300–600 body only</li>
+    </ul>
+    <p class="verdict">Verdict: Avoid unless it is your only option. No MLU is a real limitation on a camera this heavy.</p>
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Pentax_6x7_Austin_Calhoon_Photograph_front.jpg" alt="Asahi Pentax 6x7 front view showing 6X7 branding" class="w-full max-w-md rounded-lg" loading="lazy" width="500" height="400" />
+      <figcaption>The original Asahi Pentax 6x7. Photo: Austin Calhoon, <a href="https://commons.wikimedia.org/wiki/Category:Pentax_6%C3%977">Wikimedia Commons</a>, CC BY-SA.</figcaption>
+    </figure>
+  </section>
+
+  <section id="6x7-mlu">
+    <h3>Pentax 6x7 MLU <span class="text-slate-500 font-sans text-base font-normal">(1976–1989)</span></h3>
+    <p>In 1976 Asahi added a mirror lockup switch on the body. Flip it, fire the release once to raise the mirror, wait a second or two, then fire again to make the exposure. The rest of the camera is the same as the original.</p>
+    <p>That one change makes a large difference. On a tripod with MLU and a cable release, the 6x7 MLU is as sharp as anything in medium format. Because the "6x7" name is less sought after than "67", these bodies often sell for less than a Pentax 67 even though they work the same way. It is the best value in the system.</p>
+    <ul class="dash">
+      <li>Mirror lockup switch added</li>
+      <li>Works the same way as the later Pentax 67</li>
+      <li>Often sells for less than a 67</li>
+      <li>Price: $350–700 body only</li>
+    </ul>
+    <p class="verdict">Verdict: Best value. Buy a clean one with a recent CLA.</p>
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Pentax_6%C3%977_MU.JPG" alt="Pentax 6x7 MLU body with mirror lockup" class="w-full max-w-md rounded-lg" loading="lazy" width="500" height="400" />
+      <figcaption>The Pentax 6x7 with mirror lockup. Photo: Jan von Erpecom, <a href="https://commons.wikimedia.org/wiki/File:Pentax_6%C3%977_MU.JPG">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
+    </figure>
+  </section>
+
+  <section id="pentax-67">
+    <h3>Pentax 67 <span class="text-slate-500 font-sans text-base font-normal">(1989–1998)</span></h3>
+    <p>Around 1989–1990 the camera was renamed the Pentax 67. The badge changed from "6X7" to "67", the styling was refreshed, and Pentax made some mechanical reliability changes, mostly to the film transport and frame counter. The shutter, mount, finder bay, and accessories carried over.</p>
+    <p>67 bodies are younger, so on average they have had less wear. The difference is small. If you find a clean 6x7 MLU for less than a 67, buy the MLU. If prices are similar, take the 67.</p>
+    <ul class="dash">
+      <li>Same shutter, mount, and finders as the 6x7 MLU</li>
+      <li>Film transport and reliability updates</li>
+      <li>Usually paired with the later TTL prism (see <a href="/viewfinders/">viewfinders</a>)</li>
+      <li>Price: $400–800 body only</li>
+    </ul>
+    <p class="verdict">Verdict: The safe all-round choice.</p>
+  </section>
+
+  <section id="pentax-67ii">
+    <h3>Pentax 67II <span class="text-slate-500 font-sans text-base font-normal">(1998–2009)</span></h3>
+    <p>The 67II is a real redesign. It adds a built-in right-hand grip, a top LCD panel, and an AE prism with aperture-priority auto exposure and selectable metering (center-weighted and spot). It also supports intentional double exposures and adds 2s and 4s shutter speeds.</p>
+    <p>It costs $1,500–2,500 for the body, three to four times the price of a 67. It also has more electronics to fail, and fewer technicians service it. Eric Hendrickson at pentaxs.com, the best-known Pentax 67 specialist, does not work on the 67II (see <a href="/repair/">CLA and repair</a>).</p>
+    <ul class="dash">
+      <li>Built-in grip and top LCD panel</li>
+      <li>AE prism with aperture priority and spot metering</li>
+      <li>Double exposure capability</li>
+      <li>Fewer repair options</li>
+      <li>Price: $1,500–2,500 body only</li>
+    </ul>
+    <p class="verdict">Verdict: The best camera in the line, but not three times better. Worth it if you shoot handheld most of the time and want auto exposure.</p>
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Pentax-67II-with-viewfinder.JPG" alt="Pentax 67II with built-in right-hand grip, AE prism, and 105mm f/2.4 lens" class="w-full max-w-md rounded-lg" loading="lazy" width="500" height="400" />
+      <figcaption>The Pentax 67II with its built-in grip and AE prism. Photo: Evgeniy Alexeev, <a href="https://commons.wikimedia.org/wiki/File:Pentax-67II-with-viewfinder.JPG">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
+    </figure>
+  </section>
+
+  <section id="mlu-vs-non-mlu">
+    <h2>MLU vs Non-MLU: Does Mirror Lockup Matter?</h2>
+    <p>Yes, if you shoot on a tripod. The mirror in a 6x7 is large enough to cover a 56 × 70mm frame, and when it flips up it shakes the camera. At 1/60s and faster the exposure is over before the shake matters much. Between about 1/8s and 1/30s the shake lands in the middle of the exposure and softens fine detail. At one second or longer it is a small part of the total exposure.</p>
+    <p>With mirror lockup you raise the mirror first, let the camera settle for a second or two, and then fire the shutter with a cable release. That removes mirror slap from the exposure. Handheld shooters notice the difference less, but mirror lockup still helps at 1/60s and 1/125s.</p>
+    <p>If you shoot landscapes, architecture, or anything on a tripod, buy a body with MLU. If you only shoot handheld at 1/125s or faster, a non-MLU body is usable, but the price difference is usually small enough that MLU is still the better buy.</p>
+  </section>
+
+  <section id="identify">
+    <h2>How to Tell the Versions Apart</h2>
+    <ul class="dash">
+      <li><strong>Badge:</strong> "6X7" (with Asahi or Honeywell branding on early bodies) means a 6x7. "67" means a Pentax 67 or 67II.</li>
+      <li><strong>Mirror lockup:</strong> Look for the MLU switch on the body. If there is none, it is a pre-1976 original.</li>
+      <li><strong>Grip and LCD:</strong> A built-in right-hand grip and a top LCD panel mean a 67II.</li>
+      <li><strong>Prism:</strong> Finders swap between bodies, so the prism does not tell you the body version. See <a href="/viewfinders/">how to tell TTL prism versions apart</a>.</li>
+    </ul>
+  </section>
+
+  <section id="which-to-buy">
+    <h2>Which Version Should You Buy?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>6x7</th><th>6x7 MLU</th><th>67</th><th>67II</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Years</td><td>1969–1976</td><td>1976–1989</td><td>1989–1998</td><td>1998–2009</td></tr>
+          <tr><td class="font-semibold text-slate-200">Mirror lockup</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td><td class="text-green-400">Yes</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Metering</td><td>TTL prism (optional)</td><td>TTL prism (optional)</td><td>TTL prism (optional)</td><td>AE prism</td></tr>
+          <tr><td class="font-semibold text-slate-200">Auto exposure</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-green-400">Aperture priority</td></tr>
+          <tr><td class="font-semibold text-slate-200">Built-in grip</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Battery needed to shoot</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Price (body)</td><td>$300–600</td><td>$350–700</td><td>$400–800</td><td>$1,500–2,500</td></tr>
+          <tr><td class="font-semibold text-slate-200">Best for</td><td>Tight budget</td><td>Best value</td><td>Best all-round</td><td>Handheld, auto exposure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For most people, the <strong>Pentax 6x7 MLU</strong> or <strong>Pentax 67</strong> is the right choice. Put the savings toward the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a>, a <a href="/repair/">CLA</a>, and film. The <a href="/buying-guide/">buying guide</a> covers what to check before you pay.</p>
+  </section>
+</GuideLayout>

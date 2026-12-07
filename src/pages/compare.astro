@@ -1,0 +1,83 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'mamiya-rb67-rz67', label: 'vs Mamiya RB67 / RZ67' },
+  { id: 'hasselblad-500cm', label: 'vs Hasselblad 500C/M' },
+  { id: 'mamiya-7', label: 'vs Mamiya 7' },
+  { id: 'fuji-gw690', label: 'vs Fuji GW690' },
+  { id: 'summary', label: 'Summary' },
+];
+
+const faq = [
+  { q: 'Pentax 67 vs Mamiya RB67: which is better?', a: 'The Pentax 67 is better for handheld and field work because it handles like a big 35mm SLR. The Mamiya RB67 is better for studio and tripod work because of its rotating back, bellows focusing, and interchangeable backs.' },
+  { q: 'Is the Pentax 67 bigger than 6x6?', a: 'Yes. The 56 × 70mm frame has about 25% more area than a 56 × 56mm 6x6 frame.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 vs Mamiya RB67, Mamiya 7, Hasselblad, and Fuji GW690"
+  description="How the Pentax 67 compares with the Mamiya RB67 and RZ67, Mamiya 7, Hasselblad 500C/M, and Fuji GW690: format, handling, lenses, weight, and which suits studio, field, and travel work."
+  h1="Pentax 67 vs Other Medium Format Cameras"
+  sections={sections}
+  faq={faq}
+  related={['versions', 'buying-guide', 'lenses', 'specs']}
+  guide="compare"
+>
+  <Fragment slot="answer">
+    <p>Choose the <strong>Pentax 67</strong> for handheld and field shooting with a large lens selection. Choose a <strong>Mamiya RB67/RZ67</strong> for studio and tripod work, a <strong>Mamiya 7</strong> for light 6x7 travel kits, a <strong>Hasselblad 500C/M</strong> for compact, modular square format, and a <strong>Fuji GW690</strong> for the largest negative from a simple fixed-lens camera.</p>
+  </Fragment>
+
+  <section id="mamiya-rb67-rz67">
+    <h2>Pentax 67 vs Mamiya RB67 / RZ67</h2>
+    <p>Both are 6x7 SLR systems with different designs. The Mamiya RB67 and RZ67 have a rotating back (switch between vertical and horizontal without turning the camera), bellows focusing for close-ups without accessories, and interchangeable backs so you can change film mid-roll. The RB67 is mechanical; the RZ67 adds electronics.</p>
+    <p>The Pentax 67 handles like a large 35mm SLR: pick it up and shoot. The Mamiya is a system camera built around tripod and studio use. For studio or tripod work, the Mamiya's rotating back is a real advantage. For field work and handheld shooting, the Pentax is easier.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Pentax 67</th><th>Mamiya RB67/RZ67</th></tr></thead>
+        <tbody>
+          <tr><td class="font-semibold text-slate-200">Format</td><td>6x7</td><td>6x7</td></tr>
+          <tr><td class="font-semibold text-slate-200">Type</td><td>SLR, 35mm-style</td><td>SLR, modular</td></tr>
+          <tr><td class="font-semibold text-slate-200">Rotating back</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Interchangeable backs</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Bellows focusing</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="font-semibold text-slate-200">Handheld use</td><td class="text-green-400">Practical</td><td>Difficult</td></tr>
+          <tr><td class="font-semibold text-slate-200">Best for</td><td>Field, travel, portraits</td><td>Studio, tripod</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="hasselblad-500cm">
+    <h2>Pentax 67 vs Hasselblad 500C/M</h2>
+    <p>The Hasselblad shoots 6x6 square frames, about 25% smaller than the Pentax's 56 × 70mm. It is fully modular, with interchangeable backs, finders, and lenses, and it is much lighter and more compact. Its Zeiss lenses are known for their rendering.</p>
+    <p>The Pentax gives you a larger negative, handling familiar to 35mm shooters, and a larger lens lineup at lower prices. The Hasselblad wins on portability and modularity.</p>
+  </section>
+
+  <section id="mamiya-7">
+    <h2>Pentax 67 vs Mamiya 7</h2>
+    <p>The Mamiya 7 is a 6x7 rangefinder, not an SLR. It is much lighter and has no mirror, so there is no mirror slap. Its lenses are very sharp. It is the camera for 6x7 negatives without the weight.</p>
+    <p>The trade-offs: six lenses from 43mm to 210mm, no through-the-lens viewing, limited close focus, and no interchangeable finders. It is a focused tool for landscapes and travel. The Pentax is a system for portraits, macro, architecture, and everything else.</p>
+  </section>
+
+  <section id="fuji-gw690">
+    <h2>Pentax 67 vs Fuji GW690 ("Texas Leica")</h2>
+    <p>The GW690 shoots a larger 6x9 negative through a fixed 90mm f/3.5 lens. It has no interchangeable lenses, no meter, and no interchangeable finders. It is a large, simple, reliable rangefinder. If you want the biggest handheld negative and do not need to change lenses, it is a good option. If you want a system, take the Pentax.</p>
+  </section>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Camera</th><th>Format</th><th>Type</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>Pentax 67</td><td>6x7</td><td>SLR</td><td>Handheld field work, portraits, the widest lens choice</td></tr>
+          <tr><td>Mamiya RB67/RZ67</td><td>6x7</td><td>Modular SLR</td><td>Studio and tripod work</td></tr>
+          <tr><td>Mamiya 7</td><td>6x7</td><td>Rangefinder</td><td>Light travel and landscape kits</td></tr>
+          <tr><td>Hasselblad 500C/M</td><td>6x6</td><td>Modular SLR</td><td>Compact square-format system</td></tr>
+          <tr><td>Fuji GW690</td><td>6x9</td><td>Fixed-lens rangefinder</td><td>Largest negative, simplest camera</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GuideLayout>

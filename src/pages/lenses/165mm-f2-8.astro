@@ -1,0 +1,44 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'vs-105mm', label: '165mm vs 105mm' },
+  { id: 'f4-ls', label: 'The 165mm f/4 LS' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 165mm f/2.8 good for portraits?', a: 'Yes. It is the classic portrait focal length for the system, about 79mm equivalent, with very shallow depth of field at f/2.8 on 6x7.' },
+  { q: 'What is the difference between the 165mm f/2.8 and the 165mm f/4 LS?', a: 'They are different lenses. The f/2.8 is the faster portrait lens. The f/4 LS has a leaf shutter for flash sync at all speeds. Do not use mirror lockup with the 165mm f/4 LS.' },
+];
+---
+
+<LensLayout
+  slug="165mm-f2-8"
+  title="Pentax 67 165mm f/2.8 Review: The Portrait Telephoto"
+  description="Review of the SMC Pentax 67 165mm f/2.8 portrait lens: rendering, size and weight, how it compares with the 105mm f/2.4, and the separate 165mm f/4 LS leaf-shutter lens."
+  h1="Pentax 67 165mm f/2.8 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/2.8']]}
+>
+  <Fragment slot="answer">
+    <p>The 165mm f/2.8 is the system's portrait telephoto, about 79mm equivalent. At f/2.8 on 6x7, backgrounds disappear. It is big and heavy, and the 105mm f/2.4 does most of what it does, so buy it if portraits are your main subject.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>This is the classic portrait focal length. At f/2.8 on a 6x7 negative, depth of field is thin and backgrounds dissolve. The longer focal length also flattens faces in a flattering way and gives you more working distance from the subject.</p>
+    <p>The trade-off is size and weight. It adds real bulk to a camera that is already heavy, and it is harder to hold steady handheld. Keep your shutter speed at 1/250s or faster when you can.</p>
+  </section>
+
+  <section id="vs-105mm">
+    <h2>165mm vs 105mm</h2>
+    <p>The <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> gets you most of the way there at about half the size and weight, and it is more versatile. Buy the 105mm first. Add the 165mm if you shoot portraits often and want tighter framing with more compression.</p>
+  </section>
+
+  <section id="f4-ls">
+    <h2>The 165mm f/4 LS</h2>
+    <p>Pentax also made a separate 165mm f/4 LS with a leaf shutter for flash sync at all speeds. It is a different, slower lens. Two cautions: do not use mirror lockup with it, because the camera can jam, and do not use it with the 1.4× or 2× rear converters. For leaf-shutter flash work, the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> is easier to live with.</p>
+  </section>
+</LensLayout>

@@ -1,23 +1,77 @@
 ---
+import { guides } from '../data/site';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const primary = ['versions', 'lenses', 'manual', 'repair', 'buying-guide'];
+const current = Astro.url.pathname.split('/').filter(Boolean)[0] ?? '';
+const groups: { label: string; key: string }[] = [
+  { label: 'The camera', key: 'camera' },
+  { label: 'Lenses', key: 'lenses' },
+  { label: 'Shooting', key: 'shooting' },
+  { label: 'Owning one', key: 'ownership' },
+  { label: 'More', key: 'more' },
+];
 ---
 
-<header class="sticky top-0 z-50 bg-dark-950/95 backdrop-blur-sm border-b border-warm/20">
+<header class="sticky top-0 z-50 bg-dark-950/95 backdrop-blur-sm border-b border-warm/20" data-track="header">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-14">
-      <a href={`${base}/`} class="font-serif text-lg text-slate-100 hover:text-warm no-underline">
-        Pentax 67 Resources
+    <div class="flex items-center justify-between h-14 gap-6">
+      <a href={`${base}/`} class="font-serif text-lg text-slate-100 hover:text-warm no-underline shrink-0">
+        Pentax 67 Guide
       </a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-sans" aria-label="Main">
+        {primary.map((slug) => {
+          const g = guides.find((x) => x.slug === slug)!;
+          return (
+            <a
+              href={`${base}/${slug}/`}
+              class={`no-underline ${current === slug ? 'text-warm' : 'text-slate-400 hover:text-warm'}`}
+              aria-current={current === slug ? 'page' : undefined}
+            >
+              {g.nav}
+            </a>
+          );
+        })}
+        <button id="menu-toggle-desktop" class="text-slate-400 hover:text-warm" aria-controls="site-menu" aria-expanded="false">All guides</button>
+      </nav>
       <button
-        id="toc-toggle"
-        class="lg:hidden flex items-center gap-2 text-sm font-sans text-slate-400 hover:text-warm transition-colors"
-        aria-label="Toggle table of contents"
+        id="menu-toggle"
+        class="lg:hidden flex items-center gap-2 text-sm font-sans text-slate-300 hover:text-warm transition-colors"
+        aria-controls="site-menu"
+        aria-expanded="false"
       >
-        <span>Contents</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <span>Guides</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
   </div>
+
+  <div id="site-menu" class="hidden border-t border-dark-700 bg-dark-900 max-h-[80vh] overflow-y-auto" data-track="site-menu">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-5 gap-6 text-sm font-sans">
+      {groups.map(({ label, key }) => (
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-warm mb-2">{label}</p>
+          <ul class="space-y-1">
+            {key === 'camera' && <li><a href={`${base}/`} class="text-slate-300 hover:text-warm no-underline">Guide home</a></li>}
+            {guides.filter((g) => g.group === key).map((g) => (
+              <li><a href={`${base}/${g.slug}/`} class="text-slate-300 hover:text-warm no-underline">{g.nav}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
 </header>
+
+<script>
+  const menu = document.getElementById('site-menu');
+  const toggles = [document.getElementById('menu-toggle'), document.getElementById('menu-toggle-desktop')];
+  toggles.forEach((t) =>
+    t?.addEventListener('click', () => {
+      const open = menu?.classList.toggle('hidden') === false;
+      toggles.forEach((x) => x?.setAttribute('aria-expanded', String(open)));
+    }),
+  );
+</script>

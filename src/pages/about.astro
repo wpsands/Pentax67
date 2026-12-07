@@ -1,0 +1,40 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { siteUrl, authorId } from '../data/site';
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${siteUrl}/about/`,
+  mainEntity: { '@id': authorId },
+};
+---
+
+<GuideLayout
+  title="About Page Sands, Author of the Pentax 67 Guide"
+  description="Page Sands shoots a Pentax 6x7 in Charleston and the South Carolina Lowcountry. Why this guide exists, how it is researched, and where to find more of Page's work."
+  h1="About the Author"
+  sections={[{ id: 'page-sands', label: 'Page Sands' }, { id: 'how-this-guide-is-made', label: 'How this guide is made' }]}
+  related={['sample-images', 'versions', 'lenses']}
+  guide="about"
+  pageType="about"
+  extraJsonLd={[profile]}
+>
+  <section id="page-sands">
+    <h2>Page Sands</h2>
+    <p>I shoot a Pentax 6x7 in and around Charleston and the South Carolina Lowcountry. Every <a href="/sample-images/">sample image</a> in this guide came off my own camera, on the lenses and film stocks named in the captions.</p>
+    <p>I wrote this guide because the information I needed when I started was spread across old forum threads and out-of-print manuals. Outside of photography, I run SandsDX, a go-to-market consultancy for B2B software companies.</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-sans" data-track="about-links">
+      <li><a href="https://pagesands.com" rel="author">pagesands.com</a></li>
+      <li><a href="https://www.flickr.com/photos/page/" rel="me noopener" target="_blank">Flickr</a></li>
+      <li><a href="https://www.instagram.com/pagesands/" rel="me noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/wpsands/" rel="me noopener" target="_blank">LinkedIn</a></li>
+    </ul>
+  </section>
+
+  <section id="how-this-guide-is-made">
+    <h2>How This Guide Is Made</h2>
+    <p>Recommendations come from shooting the camera. Prices reflect the used market at the time of the last update shown at the top of each page. If you spot an error, tell me on <a href="https://www.instagram.com/pagesands/" rel="noopener" target="_blank">Instagram</a> and I will fix it.</p>
+    <p>This site is not affiliated with Ricoh Imaging or Pentax, and it has no affiliate links.</p>
+  </section>
+</GuideLayout>

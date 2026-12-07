@@ -1,0 +1,87 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'mirror-stuck-up', label: 'Mirror stuck up' },
+  { id: 'shutter-not-firing', label: 'Shutter will not fire' },
+  { id: 'light-leaks', label: 'Light leaks' },
+  { id: 'meter', label: 'Meter problems' },
+  { id: 'frame-spacing', label: 'Frame spacing and advance' },
+  { id: 'mirror-slap', label: 'Blurry shots and mirror slap' },
+  { id: 'when-to-cla', label: 'When to get a CLA' },
+];
+
+const faq = [
+  { q: 'Why is my Pentax 67 mirror stuck up?', a: 'Most often the battery is weak or dead, so the shutter cycle stopped partway. Put in a fresh 6V 4SR44 battery, then press the mirror reset button on the front of the body below the shutter release. If it keeps happening with a good battery, the camera needs a CLA.' },
+  { q: 'Can a Pentax 67 fire without a battery?', a: 'No. The shutter timing is electronic, so the camera cannot complete an exposure without a good battery.' },
+  { q: 'Why are my Pentax 67 frames overlapping or unevenly spaced?', a: 'Usually a loading problem or a worn film transport. Check that the 120/220 selector and pressure plate match your film and that the leader is threaded properly. Early 6x7 bodies are prone to transport slip; a technician can fix it.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Troubleshooting: Mirror Stuck, Shutter Won't Fire"
+  description="Fix common Pentax 67 and 6x7 problems: mirror stuck up (usually the battery), shutter will not fire, light leaks, inaccurate or dead meter, overlapping frames, and blurry shots from mirror slap."
+  h1="Pentax 67 Troubleshooting"
+  sections={sections}
+  faq={faq}
+  related={['repair', 'manual', 'specs', 'buying-guide']}
+  guide="troubleshooting"
+>
+  <Fragment slot="answer">
+    <p>Start with the battery. A weak 6V 4SR44 battery causes most "dead" Pentax 67s and most stuck mirrors, because the shutter is electronically timed. Put in a fresh battery and press the mirror reset button below the shutter release. If problems continue with a good battery, the camera most likely needs a <a href="/repair/">CLA</a>.</p>
+  </Fragment>
+
+  <p>The Pentax 67 is tough, but every body is now 15 to 55 years old. These are the problems that come up most, in the order to check them.</p>
+
+  <section id="mirror-stuck-up">
+    <h2>Mirror Stuck Up</h2>
+    <p>You press the release, the mirror goes up, and it stays there. The viewfinder is black and the camera seems dead.</p>
+    <ol class="steps">
+      <li><strong>Check the mirror lockup switch.</strong> If MLU is engaged, the mirror stays up until you press the release a second time. That is normal.</li>
+      <li><strong>Replace the battery.</strong> The shutter is electronically timed. With a weak battery the mirror can rise but the cycle cannot finish.</li>
+      <li><strong>Press the mirror reset button.</strong> It sits flush on the front of the body, just below the shutter release. Press it, then press the release again to complete the cycle. The frame is usually lost.</li>
+      <li><strong>Do not force the mirror down</strong> with a finger or tool. You can damage the mechanism.</li>
+    </ol>
+    <p>If the mirror sticks with a fresh battery, the likely cause is old, gummy lubricant in the mirror mechanism. That needs a <a href="/repair/">CLA</a>. Shooting the camera regularly helps keep it moving.</p>
+  </section>
+
+  <section id="shutter-not-firing">
+    <h2>Shutter Will Not Fire</h2>
+    <ul class="dash">
+      <li><strong>Film not advanced:</strong> the release locks until you complete a full advance stroke.</li>
+      <li><strong>No film, counter at start:</strong> the camera locks the shutter when there is no film and the counter is at the empty position.</li>
+      <li><strong>End of roll:</strong> the transport disengages after the last frame.</li>
+      <li><strong>Battery:</strong> weak or missing. See above.</li>
+      <li><strong>Mirror locked up:</strong> the next press fires the shutter, not the mirror.</li>
+    </ul>
+    <p>If none of these apply, the shutter needs service. Sluggish or inconsistent speeds point to old lubricant. Cold weather makes both batteries and lubricant worse, so keep the camera warm between shots.</p>
+  </section>
+
+  <section id="light-leaks">
+    <h2>Light Leaks</h2>
+    <p>Fogging on the edges of negatives, orange streaks on color film, or haze on one side of the frame usually mean the light seals have crumbled. These are the foam strips around the back door and mirror box.</p>
+    <p>Pre-cut seal kits cost $15–25, and replacing them is a manageable DIY job with tweezers, a toothpick, and patience. Most technicians include new seals in a CLA. Also check that the back latch closes firmly.</p>
+  </section>
+
+  <section id="meter">
+    <h2>Meter Problems</h2>
+    <p>If the TTL prism reads nothing, check the body battery first; the prism has no power of its own. If the needle does not respond when you turn the aperture ring, the aperture-coupling chain inside the mount may be broken, which a technician can repair.</p>
+    <p>If negatives are consistently over or under by a stop or more, the meter has drifted. Use a handheld meter or phone app as your main meter and the prism as a reference, or have the prism recalibrated. Early CdS prisms are also slow to settle in low light. See <a href="/viewfinders/#prism-versions">TTL prism versions</a>.</p>
+  </section>
+
+  <section id="frame-spacing">
+    <h2>Frame Spacing and Film Advance</h2>
+    <p>Overlapping frames, uneven gaps, or blank frames usually come from loading. Check that the 120/220 selector and the pressure plate both match your film, that the leader is threaded properly into the take-up spool, and that the START arrow was aligned before you closed the back.</p>
+    <p>If loading is right and spacing still drifts, the film transport is slipping. Early 6x7 bodies are known for this, and Pentax later changed the counter roller and transport parts to fix it. A technician can update or adjust the transport. Gritty or rough winding also means a CLA is due.</p>
+  </section>
+
+  <section id="mirror-slap">
+    <h2>Blurry Shots and Mirror Slap</h2>
+    <p>This is how the camera behaves, not a fault. The large mirror shakes the body when it flips up. Between about 1/8s and 1/30s that shake has the most effect. Shoot at 1/60s or faster, or use <a href="/manual/#mirror-lockup">mirror lockup</a> with a cable release and wait a second or two before firing. Handheld, stay at 1/125s or faster.</p>
+  </section>
+
+  <section id="when-to-cla">
+    <h2>When to Get a CLA</h2>
+    <p>If you bought the camera used without proof of a recent service, or if any problem above persists with a fresh battery, send it for a CLA. Budget $250–400. The <a href="/repair/">repair guide</a> covers who to use and what it includes.</p>
+  </section>
+</GuideLayout>

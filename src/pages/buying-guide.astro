@@ -1,0 +1,94 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'budget', label: 'Starter kit budget' },
+  { id: 'where-to-buy', label: 'Where to buy' },
+  { id: 'checklist', label: 'What to check' },
+  { id: 'red-flags', label: 'Red flags' },
+  { id: 'is-it-worth-it', label: 'Is it worth it?' },
+];
+
+const faq = [
+  { q: 'How much does a Pentax 67 cost?', a: 'A Pentax 6x7 MLU or 67 body sells for about $350–800 used. A full starter kit with the 105mm f/2.4, TTL prism, grip, strap, cable release, and a CLA runs about $1,220–2,470.' },
+  { q: 'Is the Pentax 67 worth it in 2026?', a: 'Yes, if you want large negatives with SLR handling. For about $1,000 (body and lens) you get 6x7 negatives and one of the best lens lineups in medium format. The trade-offs are weight, 10 frames per roll, and the need for a CLA on most used bodies.' },
+  { q: 'Where is the best place to buy a used Pentax 67?', a: 'KEH is the safest choice because of its grading and returns. eBay has the widest selection, r/photomarket often has fair prices, and Japanese sellers often have well-kept gear.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Buying Guide: Prices and What to Check (2026)"
+  description="How to buy a used Pentax 67 or 6x7: current prices, a starter kit budget ($1,220–2,470), where to buy (KEH, eBay, r/photomarket, Japan), a pre-purchase checklist, and red flags to avoid."
+  h1="Pentax 67 Buying Guide"
+  sections={sections}
+  faq={faq}
+  related={['versions', 'repair', 'lenses/105mm-f2-4', 'accessories']}
+  guide="buying-guide"
+>
+  <Fragment slot="answer">
+    <p>Buy a <a href="/versions/">Pentax 6x7 MLU or 67</a> body ($350–800) and the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> ($400–700), and budget $250–400 for a <a href="/repair/">CLA</a>. A complete starter kit runs about <strong>$1,220–2,470</strong>. KEH is the safest place to buy. Test with a fresh battery and a roll of film before you commit.</p>
+  </Fragment>
+
+  <section id="budget">
+    <h2>Starter Kit Budget</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Budget range</th></tr></thead>
+        <tbody>
+          <tr><td class="text-slate-200">Body (6x7 MLU or 67)</td><td>$350–800</td></tr>
+          <tr><td class="text-slate-200">105mm f/2.4 lens</td><td>$400–700</td></tr>
+          <tr><td class="text-slate-200">TTL metering prism</td><td>$150–400</td></tr>
+          <tr><td class="text-slate-200">Wooden grip</td><td>$30–80</td></tr>
+          <tr><td class="text-slate-200">CLA (recommended)</td><td>$250–400</td></tr>
+          <tr><td class="text-slate-200">Cable release</td><td>$10–20</td></tr>
+          <tr><td class="text-slate-200">Strap</td><td>$30–70</td></tr>
+          <tr><td class="font-semibold text-warm border-t border-warm/30">Total starter kit</td><td class="font-semibold text-warm border-t border-warm/30">$1,220–2,470</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The range reflects the used market. Patient shopping, choosing a 6x7 MLU over a 67, or finding a body that has already had a CLA can save hundreds. The 105mm f/2.4 is the one place not to cut corners.</p>
+  </section>
+
+  <section id="where-to-buy">
+    <h2>Where to Buy</h2>
+    <ul class="plain">
+      <li><strong>KEH Camera</strong> (keh.com): graded condition, a return policy, and reliable descriptions. The safest option. Their "Bargain" grade often looks better than described.</li>
+      <li><strong>eBay:</strong> the widest selection. Read seller feedback and ask questions. "Untested" usually means broken.</li>
+      <li><strong>r/photomarket on Reddit:</strong> sales between photographers, often at good prices with honest descriptions. Check the seller's history.</li>
+      <li><strong>Local camera shops:</strong> rare for medium format, but you can handle the camera before you buy.</li>
+      <li><strong>Japanese sellers:</strong> often well-kept gear. Condition grading can be harder to read, but quality is generally high.</li>
+    </ul>
+  </section>
+
+  <section id="checklist">
+    <h2>What to Check Before Buying</h2>
+    <ol class="steps">
+      <li>Put in a fresh 6V 4SR44 battery. The camera needs it to fire, so a "dead" listing may only need a battery.</li>
+      <li>Fire the shutter at every speed. Listen for a clear difference between 1s and 1/1000s.</li>
+      <li>Check that the mirror returns every time, and that mirror lockup works on MLU, 67, and 67II bodies.</li>
+      <li>Work the advance through a full stroke. It should feel smooth, not gritty.</li>
+      <li>Shine a flashlight inside the back and look for crumbling light seals.</li>
+      <li>Check the lens mount for damage to the bayonet tabs.</li>
+      <li>With a TTL prism, check that the needle moves with both light and the aperture ring.</li>
+      <li>Look through each lens with a flashlight for haze, fungus, and scratches. Check that focus is smooth.</li>
+      <li>If you can, shoot a test roll and check frame spacing and sharpness.</li>
+      <li>Ask whether the camera has had a recent CLA, and for the receipt.</li>
+    </ol>
+  </section>
+
+  <section id="red-flags">
+    <h2>Red Flags</h2>
+    <ul class="dash">
+      <li>"Untested" or "for parts" listings priced like working cameras</li>
+      <li>Mirror stuck up in the photos, unless the seller confirms a fresh battery and reset fixed it</li>
+      <li>Overlapping frames on a sample roll</li>
+      <li>Heavy haze or fungus in the 105mm</li>
+      <li>No mirror lockup switch when the listing claims MLU</li>
+    </ul>
+  </section>
+
+  <section id="is-it-worth-it">
+    <h2>Is the Pentax 67 Worth It?</h2>
+    <p>Yes, if you want 6x7 negatives and SLR handling at a fair price. For about $1,000 in body and lens you get negatives that hold their own against much more expensive systems and one of the best lens lineups in medium format. The costs are weight, 10 frames per roll, and the near-certainty of a CLA. If weight is your main worry, look at the Mamiya 7 in the <a href="/compare/">comparisons</a>.</p>
+  </section>
+</GuideLayout>

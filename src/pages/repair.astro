@@ -1,0 +1,97 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'what-cla-includes', label: 'What a CLA includes' },
+  { id: 'cost', label: 'What it costs' },
+  { id: 'pentaxs', label: 'Eric Hendrickson (pentaxs.com)' },
+  { id: '67ii', label: '67II repair' },
+  { id: 'common-repairs', label: 'Common repairs' },
+  { id: 'when', label: 'When to send it in' },
+];
+
+const faq = [
+  { q: 'How much does a Pentax 67 CLA cost?', a: 'Budget $250–400 for a full body CLA. A lens CLA usually runs $75–150.' },
+  { q: 'Who repairs the Pentax 67?', a: 'For Pentax 6x7 and 67 bodies, Eric Hendrickson at pentaxs.com in Tennessee is the best-known specialist. He offers free estimates and a six-month warranty on 67 bodies. He does not service the 67II.' },
+  { q: 'Who repairs the Pentax 67II?', a: 'Fewer shops take the 67II. Advance Camera Repair in Portland, Oregon is one option, and Nippon Photoclinic takes them case by case. Ask on r/AnalogCommunity for current recommendations.' },
+  { q: 'What does CLA stand for?', a: 'Clean, Lubricate, Adjust. A technician takes the camera apart, removes old lubricant, re-lubricates, replaces light seals and the mirror bumper, and calibrates the shutter speeds and meter.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 CLA and Repair: Cost and Who to Use (2026)"
+  description="Pentax 67 and 6x7 CLA and repair guide: what a CLA includes, what it costs ($250–400), Eric Hendrickson at pentaxs.com, 67II repair options, common repairs, and when to send your camera in."
+  h1="Pentax 67 CLA and Repair"
+  sections={sections}
+  faq={faq}
+  related={['troubleshooting', 'buying-guide', 'versions', 'viewfinders']}
+  guide="repair"
+>
+  <Fragment slot="answer">
+    <p>A full CLA (clean, lubricate, adjust) on a Pentax 6x7 or 67 body costs about <strong>$250–400</strong> and is the best money you can spend on a used one. For 6x7 and 67 bodies, contact <strong>Eric Hendrickson at <a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">pentaxs.com</a></strong> for a free estimate. He does not service the 67II; try Advance Camera Repair in Portland, OR for that.</p>
+  </Fragment>
+
+  <section id="what-cla-includes">
+    <h2>What a Full CLA Includes</h2>
+    <p>A technician takes the camera apart, cleans old lubricant out of the shutter and film transport, frees sticky stoppers in the mirror and shutter assemblies, replaces the light seals and mirror bumper, re-lubricates, and calibrates the shutter speeds and meter. Done well, it returns the camera to like-new operation and should give you years of trouble-free shooting.</p>
+  </section>
+
+  <section id="cost">
+    <h2>What It Costs</h2>
+    <p>Budget $250–400 for a full CLA on a Pentax 67 body. On a used camera with no service record, treat this as part of the purchase price. A body that comes with proof of a recent CLA is worth paying more for.</p>
+  </section>
+
+  <section id="pentaxs">
+    <h2>The Go-To Specialist: Eric Hendrickson at pentaxs.com</h2>
+    <p><a href="https://pentaxs.com/" rel="noopener noreferrer" target="_blank">Eric Hendrickson</a> is a retired Pentax technician in Tennessee who has serviced these cameras since 1969. When Pentax stopped repairing film cameras, he took over its repair work and parts inventory. His name comes up in almost every Pentax 67 repair conversation.</p>
+    <h3>Eric's Process</h3>
+    <p>Every camera through <a href="https://pentaxs.com/process.html" rel="noopener noreferrer" target="_blank">Eric's process</a> gets the same treatment: a full clean and lube of the shutter and film transport, removal of sticky stoppers in the mirror and shutter assemblies, new light seals and mirror bumper, and calibration of the meter and shutter speeds. Minor repairs are included, and equipment is returned by USPS.</p>
+    <ul class="dash">
+      <li><strong>Free estimates:</strong> send your camera for evaluation at no cost</li>
+      <li><strong>Models:</strong> Pentax 6x7 (all versions) and Pentax 67 bodies and lenses</li>
+      <li><strong>Does not service the Pentax 67II</strong></li>
+      <li><strong>Warranty:</strong> six months on Pentax 67 bodies, one year on 35mm cameras and lenses</li>
+      <li><strong>Contact:</strong> <a href="mailto:pentaxrepairs@aol.com">pentaxrepairs@aol.com</a></li>
+      <li><strong>Turnaround:</strong> often 1–2 weeks based on community reports; ask when you write</li>
+    </ul>
+    <p>Forum feedback on Photrio and PentaxForums is consistently positive about his pricing, turnaround, and work.</p>
+  </section>
+
+  <section id="67ii">
+    <h2>Pentax 67II Repair</h2>
+    <p>The 67II has more electronics, and fewer technicians will work on it. Eric does not service it. Advance Camera Repair in Portland, Oregon is one of the few shops that takes them, and Nippon Photoclinic handles them case by case. The r/AnalogCommunity subreddit is a good place to ask for current recommendations.</p>
+  </section>
+
+  <section id="common-repairs">
+    <h2>Common Repairs and What They Cost</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Repair</th><th>Typical cost</th><th>DIY?</th></tr></thead>
+        <tbody>
+          <tr><td class="text-slate-200">Full CLA (body)</td><td>$250–400</td><td class="text-red-400">No, send to a specialist</td></tr>
+          <tr><td class="text-slate-200">Light seal replacement</td><td>$15–25 (kit)</td><td class="text-green-400">Yes, with patience</td></tr>
+          <tr><td class="text-slate-200">Battery replacement</td><td>Cost of a 4SR44</td><td class="text-green-400">Yes</td></tr>
+          <tr><td class="text-slate-200">Prism meter recalibration</td><td>Part of a CLA</td><td class="text-red-400">No, needs test equipment</td></tr>
+          <tr><td class="text-slate-200">TTL prism coupling chain</td><td>Quote from tech</td><td class="text-red-400">No</td></tr>
+          <tr><td class="text-slate-200">Mirror mechanism service</td><td>Part of a CLA</td><td class="text-red-400">No, internal disassembly</td></tr>
+          <tr><td class="text-slate-200">Film transport / frame spacing</td><td>Part of a CLA or quote</td><td class="text-red-400">No</td></tr>
+          <tr><td class="text-slate-200">Lens CLA</td><td>$75–150</td><td class="text-red-400">No, optical alignment matters</td></tr>
+          <tr><td class="text-slate-200">Focusing screen change</td><td>Quote from tech</td><td class="text-red-400">Have a tech fit and calibrate it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="when">
+    <h2>When to Send Your Camera for Service</h2>
+    <ul class="dash">
+      <li><strong>Just bought it used:</strong> budget for a CLA unless the seller can document a recent one.</li>
+      <li><strong>Mirror sticking with a fresh battery:</strong> old lubricant in the mirror mechanism. See <a href="/troubleshooting/#mirror-stuck-up">mirror stuck up</a> first.</li>
+      <li><strong>Inconsistent shutter speeds:</strong> erratic exposures or a sluggish-sounding shutter.</li>
+      <li><strong>Meter drift:</strong> the TTL prism reads a stop or more off.</li>
+      <li><strong>Frame spacing problems:</strong> overlapping frames with correct loading.</li>
+      <li><strong>Preventive:</strong> every 5–10 years even if it seems fine.</li>
+    </ul>
+    <div class="callout"><p><strong class="text-warm">Bottom line:</strong> for 6x7 and 67 bodies, email <a href="mailto:pentaxrepairs@aol.com">pentaxrepairs@aol.com</a> with your model and symptoms for a free quote. Try a fresh battery first; it fixes more "broken" cameras than anything else.</p></div>
+  </section>
+</GuideLayout>

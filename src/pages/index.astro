@@ -1,1008 +1,186 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import TableOfContents from '../components/TableOfContents.astro';
-
-const title = 'Pentax 67: The Complete Guide to the Pentax 67 System';
-const description = 'Everything you need to shoot the Pentax 67. Camera versions compared, every lens reviewed, film recommendations, troubleshooting, and field-tested tips from a working Pentax 6x7 shooter.';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { guides, siteUrl, siteName, authorId } from '../data/site';
 
 const sections = [
-  { id: 'key-facts', label: 'Key Facts' },
-  { id: 'versions', label: 'Camera Versions' },
-  { id: 'lenses', label: 'Lens System' },
-  { id: 'viewfinders', label: 'Viewfinders & Prisms' },
-  { id: 'film', label: 'Film Recommendations' },
-  { id: 'shooting-tips', label: 'Shooting Tips' },
-  { id: 'accessories', label: 'Essential Accessories' },
-  { id: 'troubleshooting', label: 'Troubleshooting' },
-  { id: 'repair', label: 'Repairing the Pentax 67' },
-  { id: 'buying-guide', label: 'Buying Guide' },
-  { id: 'comparisons', label: 'Pentax 67 vs Others' },
-  { id: 'key-terms', label: 'Key Terms' },
-  { id: 'sample-images', label: 'Sample Images' },
-  { id: 'about-the-author', label: 'About the Author' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'key-facts', label: 'Key facts' },
+  { id: 'guides', label: 'All guides' },
+  { id: 'versions-brief', label: 'Versions in brief' },
+  { id: 'lenses-brief', label: 'Lenses in brief' },
+  { id: 'using', label: 'Using it' },
+  { id: 'owning', label: 'Owning one' },
+  { id: 'sample-images', label: 'Sample images' },
 ];
 
-const siteUrl = 'https://pentax67guide.com';
-
-const faqEntries = [
-  { q: 'Is the Pentax 67 worth it in 2026?', a: 'Yes. For under $1,000 (body + lens), you get 6x7cm negatives that rival medium format digital backs costing $10,000+. The lens lineup is the best in medium format. The main trade-offs are weight and 10 frames per roll.' },
-  { q: 'Can you shoot the Pentax 67 handheld?', a: 'Yes, at 1/125s or faster. The camera weighs about 2.5kg with a prism and lens. The mass absorbs some vibration. Many photographers regularly handhold at 1/60s with sharp results. Use mirror lockup (MLU) even handheld for best results.' },
-  { q: 'What battery does the Pentax 67 use?', a: 'The 6x7 and 67 use a 6V 4SR44 (or 4LR44) battery for the metering prism only. The shutter is fully mechanical and works without a battery. The 67II uses two 3V CR123A lithium batteries (6V total) and the shutter is electronic (battery required to shoot).' },
-  { q: 'What is the difference between the Pentax 6x7 and 67?', a: 'Primarily branding and the metering prism. The 67 (1989) updated from CdS to SPD metering cells for better accuracy and faster response. The shutter, lens mount, film transport, and accessories are identical. The 6x7 MLU and 67 are functionally the same camera.' },
-  { q: 'How many shots per roll on the Pentax 67?', a: '10 frames on a roll of 120 film. 21 frames on 220 film, but 220 is nearly impossible to find now. Plan on 10 frames per roll. At current prices, each frame costs roughly $1.50–3.00 with processing.' },
-  { q: 'What is CLA and do I need one?', a: 'CLA stands for Clean, Lubricate, Adjust. A technician disassembles the camera, cleans old lubricant, applies fresh lubrication, replaces light seals, and calibrates shutter speeds and meter accuracy. Budget $250–400 for a CLA on any used Pentax 67 purchase. It is the single best investment in the camera\'s reliability.' },
-  { q: 'What is the best Pentax 67 lens?', a: 'The SMC Pentax 67 105mm f/2.4 is widely considered the best lens in the system and one of the finest normal lenses in all of medium format. It is razor sharp wide open with beautiful bokeh and a distinctive warm flare characteristic. Buy it first.' },
-  { q: 'How much does a Pentax 67 weigh?', a: 'The body alone weighs about 1.3kg (2.9 lbs). With a TTL metering prism and 105mm f/2.4 lens attached, the total weight is approximately 2.5kg (5.5 lbs). Adding a wooden grip adds minimal weight but significantly improves handling.' },
-  { q: 'Is the Pentax 67 good for portraits?', a: 'The Pentax 67 is one of the best portrait cameras ever made. The 6x7cm negative with the 105mm f/2.4 produces images with a depth, dimensionality, and tonal richness that digital cameras struggle to match. The shallow depth of field at f/2.4 on a 6x7 negative is extraordinary.' },
-  { q: 'Pentax 67 vs 67II — which should I buy?', a: 'The 67II is the better camera with auto exposure, built-in grip, and spot metering, but costs 3–4x more ($1,500–2,500 vs $400–800). For most shooters, the Pentax 67 or 6x7 MLU is the better value. Put the price difference toward lenses and film.' },
-  { q: 'Where can I get a Pentax 67 repaired?', a: 'For Pentax 6x7 and 67 bodies, Eric Hendrickson at pentaxs.com is the most trusted specialist — a retired Pentax tech with decades of experience and access to original parts. Free estimates, six-month warranty, and fast turnaround. For the 67II (which Eric does not service), try Advance Camera Repair in Portland, OR. Budget $250–400 for a CLA.' },
-  { q: 'What film should I use in the Pentax 67?', a: 'For color: start with Kodak Portra 400 — gorgeous skin tones, wide exposure latitude, and fine grain on 6x7 negatives. For black and white: Ilford HP5 Plus 400 is versatile and pushes well. Both are forgiving stocks that look beautiful in medium format.' },
-  { q: 'Pentax 67 vs Mamiya RB67 — which is better?', a: 'Both are 6x7 SLR systems. The Mamiya RB67 has a rotating back and bellows focusing, making it better for studio work. The Pentax 67 handles more like a 35mm SLR with a larger lens selection, making it more versatile for field use and handheld shooting. Both systems have extensive lens lineups.' },
-  { q: 'Can you use Pentax 67 lenses on digital cameras?', a: 'Pentax 67 lenses can be adapted to some digital mirrorless cameras (such as Sony E-mount, Fuji GFX, and others) using third-party adapters. On the Fuji GFX medium format digital system, the image circle covers the sensor well. Manual focus only. The 105mm f/2.4 is especially popular for adapted use.' },
-  { q: 'How do you load film in a Pentax 67?', a: 'Open the film back via the latch on the left side. Place the fresh roll on the left spool, thread the backing paper leader into the take-up spool on the right. Align the arrow on the backing paper with the red dot on the body. Close the back and wind the advance lever until the counter reaches 1.' },
+const faq = [
+  { q: 'Is the Pentax 67 worth it in 2026?', a: 'Yes, if you want large negatives with SLR handling. For about $1,000 in body and lens you get 6x7 negatives and one of the best lens lineups in medium format. The trade-offs are weight, 10 frames per roll, and a CLA on most used bodies.' },
+  { q: 'What is the difference between the Pentax 6x7 and 67?', a: 'Mostly the name. The camera was renamed from 6x7 to 67 around 1989–1990 with cosmetic changes and reliability fixes to the film transport. A 6x7 with mirror lockup works the same way as a Pentax 67.' },
+  { q: 'How much does a Pentax 67 weigh?', a: 'About 1.3 kg (2.9 lb) for the body, and 2.3–2.5 kg (5.1–5.5 lb) with a prism and the 105mm f/2.4.' },
+  { q: 'What battery does the Pentax 67 use?', a: 'One 6V 4SR44 (PX28) battery in the body. It times the shutter and powers the TTL prism, so the camera needs it to shoot. The 67II also needs its batteries to operate.' },
+  { q: 'What is the best Pentax 67 lens?', a: 'The SMC Pentax 67 105mm f/2.4. It is sharp wide open with smooth backgrounds, and it is the lens most people buy the camera for.' },
+  { q: 'Can you shoot the Pentax 67 handheld?', a: 'Yes, at 1/125s or faster. With a good grip, careful technique, and mirror lockup, some people get sharp frames at 1/60s.' },
+  { q: 'How many shots per roll on the Pentax 67?', a: 'Ten frames on 120 film. 220 gives 20 frames, but 220 film is very hard to find now.' },
+  { q: 'Where can I get a Pentax 67 repaired?', a: 'For 6x7 and 67 bodies, Eric Hendrickson at pentaxs.com is the best-known specialist, with free estimates. For the 67II, try Advance Camera Repair in Portland, OR. Budget $250–400 for a CLA.' },
 ];
 
-const authorId = `${siteUrl}/#page-sands`;
-const ogImage = '/images/og-pentax-67-guide.jpg';
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteName,
+  alternateName: ['Pentax 67 Resources', 'Pentax 6x7 Guide'],
+  url: `${siteUrl}/`,
+  inLanguage: 'en-US',
+  publisher: { '@id': authorId },
+};
 
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': authorId,
-    name: 'Page Sands',
-    url: 'https://pagesands.com',
-    jobTitle: 'Photographer & GTM Strategist',
-    homeLocation: { '@type': 'Place', name: 'Charleston, SC' },
-    knowsAbout: ['Pentax 67', 'Medium format film photography', '120 film', 'Film camera repair and CLA'],
-    sameAs: ['https://pagesands.com', 'https://www.flickr.com/photos/page/', 'https://www.instagram.com/pagesands/', 'https://www.linkedin.com/in/wpsands/'],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    '@id': `${siteUrl}/#article`,
-    headline: title,
-    description,
-    inLanguage: 'en-US',
-    image: [
-      `${siteUrl}${ogImage}`,
-      `${siteUrl}/images/pentax-67-sample-image-1.jpg`,
-      `${siteUrl}/images/pentax-67-sample-image-4.jpg`,
-    ],
-    author: { '@id': authorId },
-    datePublished: '2026-02-08',
-    dateModified: '2026-11-29',
-    publisher: { '@id': authorId },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/` },
-    about: {
-      '@type': 'Thing',
-      name: 'Pentax 67',
-      sameAs: 'https://en.wikipedia.org/wiki/Pentax_67',
-      description: 'The Pentax 67 is a medium format SLR camera system produced from 1969 to 2009. It shoots 6x7cm frames on 120 film and is known for its 35mm SLR-like handling and extensive lens lineup.',
-    },
-    speakable: {
-      '@type': 'SpeakableSpecification',
-      cssSelector: ['#versions', '#which-to-buy', '#faq'],
-    },
-    wordCount: 8000,
-    keywords: 'pentax 67, pentax 6x7, pentax 67ii, pentax 67 lenses, medium format film camera, 105mm f/2.4, pentax 67 review, pentax 67 guide, pentax 67 repair, pentax 67 CLA, pentaxs.com',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqEntries.map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Pentax 67 Lenses Ranked by Priority',
-    description: 'The best Pentax 67 lenses ranked by purchase priority for building a medium format kit.',
-    numberOfItems: 8,
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'SMC Pentax 67 105mm f/2.4', url: `${siteUrl}/#105mm`, description: '55mm equivalent. The defining lens of the system. Razor sharp wide open, beautiful bokeh. $400–700.' },
-      { '@type': 'ListItem', position: 2, name: 'SMC Pentax 67 75mm f/4.5', url: `${siteUrl}/#75mm`, description: '38mm equivalent. Extremely sharp, incredible value at $100–200.' },
-      { '@type': 'ListItem', position: 3, name: 'SMC Pentax 67 165mm f/2.8', url: `${siteUrl}/#165mm`, description: '85mm equivalent. Classic portrait focal length, gorgeous separation.' },
-      { '@type': 'ListItem', position: 4, name: 'SMC Pentax 67 90mm f/2.8', url: `${siteUrl}/#90mm`, description: '46mm equivalent. Closer focus than 105mm, LS version for flash sync.' },
-      { '@type': 'ListItem', position: 5, name: 'SMC Pentax 67 55mm f/4', url: `${siteUrl}/#55mm`, description: '28mm equivalent. True wide angle for 6x7 format.' },
-      { '@type': 'ListItem', position: 6, name: 'SMC Pentax 67 135mm f/4 Macro', url: `${siteUrl}/#135mm`, description: '70mm equivalent with true macro capability.' },
-      { '@type': 'ListItem', position: 7, name: 'SMC Pentax 67 45mm f/4', url: `${siteUrl}/#45mm`, description: '23mm equivalent ultra-wide. Specialized.' },
-      { '@type': 'ListItem', position: 8, name: 'SMC Pentax 67 200mm f/4', url: `${siteUrl}/#200mm`, description: '100mm equivalent telephoto.' },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: 'Pentax 67 Complete Guide' },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Pentax 67 Resources',
-    url: `${siteUrl}/`,
-    inLanguage: 'en-US',
-    publisher: { '@id': authorId },
-  },
+const guideList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Pentax 67 guides',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${siteUrl}/${g.slug}/` })),
+};
+
+const groups: { label: string; key: string }[] = [
+  { label: 'The camera', key: 'camera' },
+  { label: 'Lenses', key: 'lenses' },
+  { label: 'Shooting', key: 'shooting' },
+  { label: 'Owning one', key: 'ownership' },
+  { label: 'More', key: 'more' },
 ];
+
+// Old single-page anchors now live on their own pages.
+const legacyAnchors: Record<string, string> = {
+  versions: '/versions/', 'asahi-pentax-6x7': '/versions/#asahi-pentax-6x7', '6x7-mlu': '/versions/#6x7-mlu',
+  'pentax-67': '/versions/#pentax-67', 'pentax-67ii': '/versions/#pentax-67ii', 'which-to-buy': '/versions/#which-to-buy',
+  lenses: '/lenses/', 'lens-buying-guide': '/lenses/#which-first',
+  '105mm': '/lenses/105mm-f2-4/', '75mm': '/lenses/75mm-f4-5/', '55mm': '/lenses/55mm-f4/', '45mm': '/lenses/45mm-f4/',
+  '90mm': '/lenses/90mm-f2-8/', '135mm': '/lenses/135mm-f4-macro/', '165mm': '/lenses/165mm-f2-8/', '200mm': '/lenses/200mm-f4/',
+  viewfinders: '/viewfinders/', film: '/film/', 'shooting-tips': '/manual/', accessories: '/accessories/',
+  troubleshooting: '/troubleshooting/', repair: '/repair/', 'buying-guide': '/buying-guide/', comparisons: '/compare/',
+  'key-terms': '/glossary/', 'about-the-author': '/about/',
+};
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd} type="article" image={ogImage}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-    <div class="flex gap-12">
-      <TableOfContents sections={sections} />
-
-      <article class="flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0">
-
-        <!-- Hero -->
-        <header class="mb-16">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-            The Complete Guide to the <span class="text-warm">Pentax 67</span>
-          </h1>
-          <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-            The Pentax 67 is one of the most iconic medium format SLR systems ever made. Introduced in 1969 and produced for nearly four decades, it combines 6x7cm negatives with familiar 35mm SLR handling. This guide covers every version of the camera, the full lens lineup, film recommendations, common issues and repairs, and practical shooting tips from thousands of rolls of real-world use.
-          </p>
-          <figure class="mt-8">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Pentax_67_medium_format_SLR_camera.jpg" alt="Pentax 67 with 105mm f/2.4 lens, TTL metering prism, and wooden grip" class="w-full max-w-2xl rounded-lg" loading="eager" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The Pentax 67 with 105mm f/2.4 — the definitive medium format kit. <a href="https://commons.wikimedia.org/wiki/Category:Pentax_67" class="underline">Wikimedia Commons</a>, CC BY-SA.</figcaption>
-          </figure>
-        </header>
-
-        <!-- ============================================================ -->
-        <!-- KEY FACTS — AEO/GEO: direct-answer optimized summary block -->
-        <!-- ============================================================ -->
-        <section id="key-facts" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Pentax 67 at a Glance</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Camera Type</p>
-              <p class="text-slate-200 text-sm">Medium format SLR, 6x7cm frame</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Production Years</p>
-              <p class="text-slate-200 text-sm">1969–2009 (four versions)</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Film Format</p>
-              <p class="text-slate-200 text-sm">120 roll film, 10 frames per roll</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Lens Mount</p>
-              <p class="text-slate-200 text-sm">Pentax 67 bayonet (20+ lenses available)</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Weight</p>
-              <p class="text-slate-200 text-sm">~2.5 kg / 5.5 lbs (body + prism + lens)</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Starter Kit Budget</p>
-              <p class="text-slate-200 text-sm">$1,220–$2,470 (body, lens, prism, CLA)</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Best Version to Buy</p>
-              <p class="text-slate-200 text-sm">Pentax 6x7 MLU or Pentax 67 ($350–$800)</p>
-            </div>
-            <div class="bg-dark-800 border border-dark-700 rounded-lg p-5">
-              <p class="text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">Must-Have Lens</p>
-              <p class="text-slate-200 text-sm">105mm f/2.4 — the reason to own this camera</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- VERSIONS -->
-        <!-- ============================================================ -->
-        <section id="versions" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Camera Versions Compared</h2>
-          <p class="text-base leading-relaxed mb-8">
-            There are four distinct versions of the Pentax 67. All share the same lens mount and most accessories, but there are important differences in features, reliability, and price. Understanding these differences matters because it directly affects what you pay, what lenses meter correctly, and whether you get mirror lockup — which is essential for sharp results with a camera this heavy.
-          </p>
-
-          <h3 id="asahi-pentax-6x7" class="text-2xl font-bold mt-12 mb-3">Asahi Pentax 6x7 <span class="text-slate-500 font-sans text-base font-normal">(1969–1976)</span></h3>
-          <p class="text-base leading-relaxed mb-3">
-            The original. Marked "6X7" on the body, this is where the legend started. Asahi Optical (later Pentax) designed a medium format camera that handled like a big 35mm SLR at a time when most medium format cameras were either TLRs or rangefinders. The fully mechanical shutter runs from 1 second to 1/1000s plus Bulb, and it fires without batteries — the CdS metering prism is the only component that needs power.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The critical limitation is the lack of mirror lockup. The Pentax 67's mirror is massive — it has to clear a 6x7cm film gate — and it creates substantial vibration when it fires. Without MLU, you are at the mercy of mirror slap at shutter speeds between about 1/8s and 1/30s. Handheld this matters less (your body absorbs it), but on a tripod it can visibly soften images. At today's prices ($300–600 body only), the original 6x7 is only worth buying if it is significantly cheaper than the MLU version.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Fully mechanical shutter (1s to 1/1000s + Bulb)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> No mirror lockup</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> CdS metering prism available (battery-dependent for meter only)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Heaviest version, older repair parts harder to source</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price range: $300–600 body only</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Avoid unless it is your only option. No MLU is a real limitation for a camera this heavy.</p>
-          <figure class="mt-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Pentax_6x7_Austin_Calhoon_Photograph_front.jpg" alt="Asahi Pentax 6x7 front view showing 6X7 branding" class="w-full max-w-md rounded-lg" loading="lazy" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The original Asahi Pentax 6x7. Photo: Austin Calhoon, <a href="https://commons.wikimedia.org/wiki/Category:Pentax_6%C3%977" class="underline">Wikimedia Commons</a>, CC BY-SA.</figcaption>
-          </figure>
-
-          <h3 id="6x7-mlu" class="text-2xl font-bold mt-12 mb-3">Pentax 6x7 MLU <span class="text-slate-500 font-sans text-base font-normal">(1976–1989)</span></h3>
-          <p class="text-base leading-relaxed mb-3">
-            In 1976, Asahi addressed the single biggest complaint about the 6x7 by adding a mirror lockup switch — a small sliding lever on the right side of the body, just behind the lens mount. Flip it up, fire the shutter once to lock the mirror, then fire again to expose. Everything else about the camera is identical to the original 6x7.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            This one addition transforms the camera. On a tripod with MLU engaged and a cable release, the Pentax 6x7 MLU delivers results as sharp as anything in medium format. And because the "MLU" designation is less glamorous than the later "67" rebrand, these bodies often sell for less despite being functionally identical to the Pentax 67. It is the best value in the entire system.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Added mirror lockup via sliding switch</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Functionally identical to the later Pentax 67</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Same CdS metering prism as original</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Best value in the system: same capabilities at lower prices</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price range: $350–700 body only</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Best bang for the buck. Functionally identical to the Pentax 67.</p>
-          <figure class="mt-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Pentax_6%C3%977_MU.JPG" alt="Pentax 6x7 MLU showing mirror lockup switch" class="w-full max-w-md rounded-lg" loading="lazy" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The Pentax 6x7 with mirror lockup. Photo: Jan von Erpecom, <a href="https://commons.wikimedia.org/wiki/File:Pentax_6%C3%977_MU.JPG" class="underline">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
-          </figure>
-
-          <h3 id="pentax-67" class="text-2xl font-bold mt-12 mb-3">Pentax 67 <span class="text-slate-500 font-sans text-base font-normal">(1989–1998)</span></h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 1989 refresh was primarily cosmetic — the "6X7" branding became "67" — but the important change was under the prism. Pentax switched from CdS (Cadmium Sulfide) metering cells to SPD (Silicon Photo Diode) cells. CdS cells are slow to respond, especially in low light, and they suffer from memory effect where a bright reading can temporarily skew subsequent readings. SPD cells respond instantly and don't have that problem.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The mechanical shutter, lens mount, and body design are all carried over from the 6x7 MLU. Minor manufacturing improvements mean 67-era bodies tend to be slightly more reliable, but the difference is marginal. If you find a clean 6x7 MLU for less than a 67, take the MLU. If prices are similar, take the 67 for the better metering.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Improved SPD metering prism (better low-light accuracy)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Same mechanical shutter and lens compatibility</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Minor reliability improvements from newer manufacturing</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Sweet spot of reliability and value</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price range: $400–800 body only</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: The sweet spot. Newer manufacturing, improved metering, same great system.</p>
-          <figure class="mt-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Pentax_6x7_Austin_Calhoon_Photograph_front.jpg" alt="Pentax 67 front view showing updated 67 branding" class="w-full max-w-md rounded-lg" loading="lazy" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The Pentax 67 — same body, updated branding and SPD metering. Photo: Austin Calhoon, <a href="https://commons.wikimedia.org/wiki/Category:Pentax_6%C3%977" class="underline">Wikimedia Commons</a>, CC BY-SA.</figcaption>
-          </figure>
-
-          <h3 id="pentax-67ii" class="text-2xl font-bold mt-12 mb-3">Pentax 67II <span class="text-slate-500 font-sans text-base font-normal">(1998–2009)</span></h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 67II is a genuine redesign, not just a rebrand. Pentax added a built-in right-hand grip that dramatically improves handling, a top LCD panel showing exposure settings, and an AE prism with aperture priority auto exposure and selectable metering modes (center-weighted and spot). The shutter is now electronic with expanded speeds (added 2s and 4s), and the camera supports intentional double exposures.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The catch: the electronic shutter means the 67II requires a battery to fire. If the battery dies in the field, the camera is dead. The earlier mechanical bodies fire without any battery at all. The other catch is price — 67II bodies command $1,500–2,500, which is 3–4x the price of a 67 or 6x7 MLU. That price gap buys a lot of film and processing.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The 67II is genuinely the best camera in the system. Aperture priority exposure, spot metering, and the improved grip make it a significantly better handheld shooting experience. If you shoot handheld more than tripod, or if the convenience of auto exposure is important to your workflow, the 67II earns its premium.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Built-in right-hand grip, top LCD panel</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> AE prism with aperture priority auto exposure</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Selectable metering modes (center-weighted, spot)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Electronic shutter with expanded speeds (battery required)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Double exposure capability</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price range: $1,500–2,500 body only</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: The best camera in the system, but 3–4x the price. Worth it if you shoot handheld frequently or want aperture priority.</p>
-          <figure class="mt-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Pentax-67II-with-viewfinder.JPG" alt="Pentax 67II with built-in right-hand grip, AE prism, and 105mm f/2.4 lens" class="w-full max-w-md rounded-lg" loading="lazy" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The Pentax 67II with its built-in grip and AE prism. Photo: Evgeniy Alexeev, <a href="https://commons.wikimedia.org/wiki/File:Pentax-67II-with-viewfinder.JPG" class="underline">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
-          </figure>
-
-          <h3 id="which-to-buy" class="text-2xl font-bold mt-12 mb-4">Which Version Should You Buy?</h3>
-          <div class="overflow-x-auto -mx-4 sm:mx-0 mb-6">
-            <div class="min-w-[600px] px-4 sm:px-0">
-              <table>
-                <thead>
-                  <tr>
-                    <th></th>
-                    <th>6x7</th>
-                    <th>6x7 MLU</th>
-                    <th>67</th>
-                    <th>67II</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="font-semibold text-slate-200">Years</td><td>1969–1976</td><td>1976–1989</td><td>1989–1998</td><td>1998–2009</td></tr>
-                  <tr><td class="font-semibold text-slate-200">MLU</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td><td class="text-green-400">Yes</td><td class="text-green-400">Yes</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Metering</td><td>CdS prism</td><td>CdS prism</td><td>SPD prism</td><td>AE prism</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Auto exposure</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-green-400">Aperture priority</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Double exposure</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Built-in grip</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Price (body)</td><td>$300–600</td><td>$350–700</td><td>$400–800</td><td>$1,500–2,500</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Best for</td><td>Budget</td><td>Value tripod</td><td>Best all-around</td><td>Handheld + features</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p class="text-base leading-relaxed">
-            For most shooters, the <strong>Pentax 6x7 MLU</strong> or <strong>Pentax 67</strong> are the right choice. They are functionally identical and can still be found for well under $1,000. The 67II is the better camera, but not 3x better. Put the savings toward lenses and film.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- LENSES -->
-        <!-- ============================================================ -->
-        <section id="lenses" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">The Pentax 67 Lens System</h2>
-          <p class="text-base leading-relaxed mb-8">
-            The Pentax 67 lens lineup is the largest of any medium format system, with over 20 focal lengths from 35mm fisheye to 1000mm reflex. All lenses use the same bayonet mount and are compatible with every version of the body. Original Takumar lenses (1969–1979) have stop-down metering. Later SMC Pentax lenses support open-aperture metering with compatible prisms. The optical quality across the range is excellent — several of these lenses have developed cult followings for good reason.
-          </p>
-
-          <h3 id="105mm" class="text-2xl font-bold mt-12 mb-3">105mm f/2.4 — The Legend</h3>
-          <p class="text-base leading-relaxed mb-3">
-            This is THE lens for the Pentax 67 system. A 55mm equivalent in 35mm terms, the 105mm f/2.4 is a fast normal lens that is razor sharp wide open with beautiful, creamy bokeh. It is the lens that made the Pentax 67 famous for portraiture, and it is the lens that most people buy the camera to use.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The 105mm has a unique optical characteristic: when shot directly into the sun or strong backlight, it produces a distinctive orange-red lens flare orb that has become a signature look for Pentax 67 portraiture. Some photographers consider this a flaw. Most consider it magic. Three versions of this lens exist, with the latest having the best multi-coatings, but all three are optically excellent.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The one real limitation is the minimum focus distance of 39 inches (about one meter). You cannot get tight headshots without extension tubes. For full-body and environmental portraits, this is not an issue. For tighter framing, consider the <a href="#90mm">90mm f/2.8</a> which focuses closer.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 55mm equivalent. Fast normal lens.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Razor sharp wide open, beautiful bokeh</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Unique orange/red flare orb in backlit shots</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Minimum focus distance: 39 inches</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price: $400–700 depending on version</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Buy this first. Period.</p>
-          <figure class="mt-4">
-            <img src="/images/pentax-67-portrait-sample.jpg" alt="Portrait shot on Pentax 67 with 105mm f/2.4 — boy standing on wall, shot from low angle on HP5 Plus 400" class="w-full rounded-lg" loading="lazy" />
-            <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">The 105mm f/2.4 wide open — the reason most people buy this camera. HP5 Plus 400, Charleston, SC.</figcaption>
-          </figure>
-
-          <h3 id="75mm" class="text-2xl font-bold mt-12 mb-3">75mm f/4.5</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 75mm (38mm equivalent) is a wide-normal lens that is extremely sharp, even stopped down just one stop. It is also absurdly cheap — often found for $100–200, making it the best value in the entire Pentax 67 system. At this price, there is no reason not to own one. (Note: Pentax also made a rare 75mm f/2.8 AL with an aspherical element — a different, much more expensive lens.)
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            This focal length is versatile. It works beautifully for environmental portraits where you want to include the subject's surroundings. It is a natural fit for street photography, travel, and landscapes. The slightly wide perspective on the 6x7 frame gives images a sense of place without the distortion of a true wide angle. Pair it with the 105mm and you have a two-lens kit that covers 90% of shooting situations.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 38mm equivalent. Wide-normal.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Extremely sharp stopped down, very good wide open</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> $100–200 — incredible value</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Great for environmental portraits, street, landscapes</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: The second lens to buy. Absurd value for the quality.</p>
-
-          <h3 id="55mm" class="text-2xl font-bold mt-12 mb-3">55mm f/4</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A 28mm equivalent, the 55mm f/4 is a true wide angle for the 6x7 format. It is slower at f/4 than the normal and wide-normal lenses, which means the viewfinder is dimmer and you lose a stop of handholding capability. But it is sharp across the frame when stopped down to f/8 and captures a dramatic amount of the scene.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Some barrel distortion is visible at the edges, which is expected for this focal length on any format. For architecture, landscapes, and interiors, the 55mm delivers. It is not a lens you will use every day, but when you need wide, you need wide.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 28mm equivalent. True wide angle.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> f/4 maximum — slower, dimmer viewfinder</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Sharp across the frame stopped down</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Solid wide option if you need it.</p>
-
-          <h3 id="45mm" class="text-2xl font-bold mt-12 mb-3">45mm f/4</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 23mm equivalent ultra-wide. This is a heavy, chunky lens with a large front element that commands attention. The center is sharp wide open, but the edges soften noticeably until you stop down to f/8 or beyond. It is a specialized tool — excellent for dramatic landscapes, architecture, and environmental work where you want to exaggerate perspective.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 23mm equivalent. Ultra-wide.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Heavy, large front element</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Stop down to f/8+ for best edge sharpness</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Specialized. Buy only if you need ultra-wide.</p>
-
-          <h3 id="90mm" class="text-2xl font-bold mt-12 mb-3">90mm f/2.8</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 90mm (46mm equivalent) sits between the 75mm and 105mm and offers a closer minimum focus distance of 25 inches — significantly closer than the 105mm's 39 inches. This makes it a strong alternative for portrait work where you want tighter framing without extension tubes. Many portrait photographers who have used both ultimately prefer the 90mm for the working distance flexibility.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            A leaf shutter version (90mm f/2.8 LS) exists for flash sync at all shutter speeds. If you shoot studio portraits with strobes, the LS version is worth the premium.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 46mm equivalent. Normal-ish.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> 25-inch minimum focus (closer than 105mm)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> LS version available for flash sync</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Strong alternative to the 105mm, especially for tighter portrait work.</p>
-
-          <h3 id="135mm" class="text-2xl font-bold mt-12 mb-3">135mm f/4 Macro</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A 70mm equivalent short telephoto with true macro capability. This is an excellent lens for product photography, still life, botanical work, and tight portraits. The macro capability means you can get close enough for detailed texture shots without additional accessories. Optical quality is outstanding — sharp, contrasty, and well-corrected.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 70mm equivalent. Short telephoto with macro.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Excellent for product, still life, tight portraits</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Niche but excellent if macro is your thing.</p>
-
-          <h3 id="165mm" class="text-2xl font-bold mt-12 mb-3">165mm f/2.8</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The 85mm equivalent — the classic portrait focal length. At f/2.8 on the 6x7 format, the depth of field is paper-thin. Backgrounds dissolve into pure cream. The rendering is gorgeous, and if portraits are your primary subject, this lens will make you very happy. Pentax also made a separate 165mm f/4 LS (leaf shutter) version for studio flash sync at all shutter speeds — a different, slower lens.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The trade-off is size and weight. This is a large, heavy lens that adds significant heft to an already heavy camera. And honestly, the <a href="#105mm">105mm f/2.4</a> gets you 90% of the way there at half the price and weight. The 165mm is the premium choice for dedicated portrait shooters.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 85mm equivalent. Classic portrait focal length.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Gorgeous separation at f/2.8. Large and heavy.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Separate 165mm f/4 LS available for flash sync</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Premium portrait lens. The 105mm does 90% of what this does at half the price and weight.</p>
-
-          <h3 id="200mm" class="text-2xl font-bold mt-12 mb-3">200mm f/4</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A 100mm equivalent telephoto. Solid optical performance, reasonable size for the focal length, and useful when you need more reach than the 165mm provides. Not a lens most shooters need in their first kit, but a capable performer if your work requires telephoto compression — think compressed landscapes, distant subjects, or isolating details from a distance.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> 100mm equivalent. Telephoto.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Solid performer, reasonable size</li>
-          </ul>
-          <p class="text-sm text-slate-500 font-sans italic">Verdict: Good if you need reach. Not essential for most kits.</p>
-
-          <h3 id="lens-buying-guide" class="text-2xl font-bold mt-12 mb-4">Which Lenses to Buy First</h3>
-          <ol class="space-y-3 text-base ml-4 list-decimal list-inside">
-            <li><strong>Start with the 105mm f/2.4.</strong> Non-negotiable. This is the lens that defines the system.</li>
-            <li><strong>Add the 75mm f/4.5</strong> for wide work. At $100–200, it is the best value in medium format glass.</li>
-            <li><strong>If you shoot portraits primarily,</strong> consider the 165mm f/2.8 or <a href="#90mm">90mm f/2.8</a> as a third lens.</li>
-            <li><strong>The 55mm f/4</strong> if you need true wide angle for landscapes or architecture.</li>
-            <li><strong>Everything else is specialized.</strong> Buy as your work demands.</li>
-          </ol>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- VIEWFINDERS -->
-        <!-- ============================================================ -->
-        <section id="viewfinders" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Viewfinders and Prisms</h2>
-          <p class="text-base leading-relaxed mb-8">
-            The Pentax 67 uses interchangeable viewfinders. Your choice affects weight, metering capability, and shooting style. This is not a minor decision — the viewfinder changes how you interact with the camera in fundamental ways.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Waist-Level Finder</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The lightest viewfinder option, and it saves a meaningful amount of weight on a camera that is already pushing the limits of what you want to carry all day. The waist-level finder has no metering, so you will need a handheld meter or phone app. The image is also reversed left-to-right, which takes practice — panning to follow a subject feels backwards at first, but becomes second nature after a few rolls.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The waist-level finder excels for tripod work, landscapes, and street photography. Looking down into the finder is less conspicuous than holding a giant SLR to your eye, and it encourages a more deliberate, contemplative shooting style. It also opens up low-angle compositions that would be uncomfortable with an eye-level prism.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Lightest option (saves significant weight)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> No metering — use handheld meter</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Reversed left-right image (takes practice)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price: $50–150</li>
-          </ul>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">TTL Metering Prism</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The metering prism turns the Pentax 67 into a proper eye-level SLR with center-weighted TTL metering. It adds significant weight — you will notice it — but the convenience of built-in metering and correct left-right viewing is worth it for many shooters, especially handheld work where speed matters.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Two generations exist: the older CdS version (slower to respond, prone to memory effect) and the SPD version from the Pentax 67 era (faster, more accurate). The SPD version is worth the small price premium. All metering prisms can drift over time, so budget for a CLA or keep a handheld meter as backup. A prism that reads consistently one stop off is still useful — just compensate.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> Center-weighted TTL metering</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Eye-level viewing like a 35mm SLR</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> CdS version (older) vs SPD version (better)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> Price: $150–400 depending on version and condition</li>
-          </ul>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">AE Prism <span class="text-slate-500 font-sans text-base font-normal">(67II only)</span></h3>
-          <p class="text-base leading-relaxed mb-3">
-            The AE prism is exclusive to the <a href="#pentax-67ii">Pentax 67II</a> and offers aperture priority auto exposure, selectable metering modes (center-weighted and spot), and the most accurate metering in the system. It is typically included with a 67II body purchase. If you own a 67II, this is the prism you want.
-          </p>
-
-          <div class="mt-8 p-6 bg-dark-800 border border-dark-700 rounded-lg">
-            <p class="text-sm font-sans text-slate-300">
-              <strong class="text-warm">Recommendation:</strong> If you shoot on a tripod with a handheld meter, the waist-level finder saves weight and money. If you shoot handheld or want convenience, the TTL metering prism is worth the weight penalty. Budget for a CLA if meter readings seem off.
-            </p>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- FILM -->
-        <!-- ============================================================ -->
-        <section id="film" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Film Recommendations</h2>
-          <p class="text-base leading-relaxed mb-8">
-            The Pentax 67 shoots 120 and 220 film (10 frames on 120, 21 on 220). 220 is nearly extinct, so plan on 120. At 10 frames per roll, every shot costs $1.50–3.00+ with processing. Choose your film deliberately. The good news: medium format film has so much resolving power that even budget film stocks look stunning on a 6x7 negative.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-4">Color Negative</h3>
-          <ul class="space-y-4 text-base">
-            <li><strong>Kodak Portra 400</strong> — The default choice for a reason. Gorgeous skin tones, extraordinary exposure latitude (overexpose by a stop for best results), and fine enough grain that 6x7 negatives look nearly grainless. If you only shoot one color stock, make it Portra 400.</li>
-            <li><strong>Kodak Portra 160</strong> — Finer grain and lower speed. Ideal for bright daylight and tripod work where you have plenty of light. The color palette is slightly cooler than Portra 400, with exquisite skin rendering.</li>
-            <li><strong>Kodak Ektar 100</strong> — Saturated, punchy, and fine-grained. Excellent for landscapes where you want vivid color. Less forgiving of overexposure than Portra — Ektar prefers accurate exposure or slight underexposure.</li>
-            <li><strong>Kodak Gold 200</strong> — The budget option. Warmer tones, slightly more grain, but perfectly good for casual shooting. At $7–8 per roll versus $12+ for Portra, the savings add up when you are learning.</li>
-          </ul>
-
-          <h3 class="text-2xl font-bold mt-10 mb-4">Black and White</h3>
-          <ul class="space-y-4 text-base">
-            <li><strong>Ilford HP5 Plus 400</strong> — Versatile, pushes well to 800 or 1600, classic look. The workhorse B&W stock. In medium format, the grain is barely visible even at 400.</li>
-            <li><strong>Ilford Delta 100</strong> — Fine grain, high detail, tabular grain technology. Ideal for landscapes and architecture on a tripod where you want maximum sharpness and tonal range.</li>
-            <li><strong>Kodak Tri-X 400</strong> — The classic. Beautiful grain structure that practically defines what black and white film looks like. In 6x7, Tri-X has a wonderful organic quality.</li>
-            <li><strong>Ilford FP4 Plus 125</strong> — Extremely fine grain and rich tonal range. A traditional-grain film that rewards careful exposure and development. Gorgeous in medium format.</li>
-          </ul>
-
-          <h3 class="text-2xl font-bold mt-10 mb-4">Slide Film</h3>
-          <ul class="space-y-4 text-base">
-            <li><strong>Fuji Provia 100F</strong> — Fine grain, accurate colors, professional reliability. Slide film demands precise exposure — there is almost no latitude for error. But when you nail it, the results are breathtaking.</li>
-            <li><strong>Fuji Velvia 50</strong> — Hyper-saturated. Greens are electric, reds are molten, skies are impossibly blue. Landscapes only. Absolutely unforgiving of exposure errors. Meter carefully.</li>
-            <li><strong>Kodak Ektachrome E100</strong> — Slightly warmer than Provia with excellent quality. A good alternative if you find Provia too cool-toned.</li>
-          </ul>
-
-          <div class="mt-8 p-6 bg-dark-800 border border-dark-700 rounded-lg">
-            <p class="text-sm font-sans text-slate-300">
-              <strong class="text-warm">A note on 6x7 slide film:</strong> A properly exposed 6x7 transparency on a light table is one of the most stunning things in photography. The detail, the color saturation, the physical presence of a medium format chrome — it is worth trying at least once, even if you normally shoot negative film.
-            </p>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- SHOOTING TIPS -->
-        <!-- ============================================================ -->
-        <section id="shooting-tips" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Shooting Tips</h2>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Loading Film</h3>
-          <p class="text-base leading-relaxed mb-3">
-            Open the film back by pulling up on the latch on the left side of the camera. The empty spool sits on the right, the fresh roll goes on the left. Thread the backing paper leader under the roller and into the slot on the take-up spool. Align the arrow on the backing paper with the red dot on the camera body. Close the back and wind the advance lever until the film counter reaches "1." You will feel increased resistance when the film is properly tensioned.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Take your time loading. A misloaded roll means 10 wasted frames. If the advance lever feels too loose or the counter is not advancing, open the back and start over. It is better to waste 30 seconds than an entire roll.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Metering</h3>
-          <p class="text-base leading-relaxed mb-3">
-            If using the TTL prism, remember it is center-weighted — the meter emphasizes the middle of the frame. Point the center at the most important tonal area (skin for portraits, the brightest area you want detail in for landscapes), lock the reading, then recompose. For scenes with extreme contrast, meter the highlights and shadows separately and split the difference, or just meter the shadows and let the highlights ride.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            If using the waist-level finder, you need a handheld meter. The Sekonic L-308X is compact and reliable. Phone apps like Lightmeter (iOS) are surprisingly accurate and always in your pocket. Incident metering (pointing the meter at the camera from the subject's position) is generally more reliable than reflective metering for this camera, because it is not fooled by backlight or dark backgrounds.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The Sunny 16 rule works well as a sanity check: on a sunny day, set aperture to f/16 and shutter speed to the reciprocal of your film speed (f/16 at 1/400s for 400 speed film). Adjust from there.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Handheld Shooting</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The Pentax 67 weighs about 2.5kg (5.5 lbs) with a prism and lens. It is heavy, but shootable handheld. The minimum safe shutter speed for sharp results is around 1/125s. Some experienced shooters consistently get sharp frames at 1/60s, but do not count on it when you are starting out.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Technique matters. Brace your elbows against your body. Use the left hand to support the lens, not grip the body. Exhale slowly and squeeze the shutter release — do not jab it. The camera's mass actually works in your favor: it resists the small micro-tremors that plague lighter cameras. Use MLU even when handheld for a marginal sharpness improvement.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Tripod Shooting</h3>
-          <p class="text-base leading-relaxed mb-3">
-            This is where the Pentax 67 truly excels. On a sturdy tripod with MLU engaged and a cable release, the system delivers staggering resolution. The workflow: compose and focus, engage mirror lockup, wait 1–2 seconds for all vibration to settle, then fire the shutter via cable release. At slow shutter speeds, this workflow is non-negotiable for sharp results.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            A sturdy tripod is essential. This camera will shake a lightweight travel tripod. Look for legs rated for at least 15 lbs / 7 kg. A ball head with an Arca-Swiss plate works well, though some photographers prefer geared heads for precise landscape compositions.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Focusing</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The stock focusing screen is adequate but not especially bright, particularly with slower lenses like the 55mm f/4. The split-prism center of the screen works well in good light — line up the edges of your subject across the split and they will snap into focus. In low light, the split prism may black out; use the surrounding microprism ring or ground glass instead.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Maxwell Hi-Lux replacement screens significantly improve brightness and are worth considering if you find yourself struggling to focus, especially with slower lenses. At $2–3 per frame, nailing focus before you press the shutter is worth any investment in a better screen.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- ACCESSORIES -->
-        <!-- ============================================================ -->
-        <section id="accessories" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Essential Accessories</h2>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Grips</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A wooden left-hand grip is almost mandatory. The Pentax 67 body is a flat-sided metal box, and a wooden grip transforms the handling. It gives your left hand something to wrap around, makes the camera feel more secure, and subtly reduces perceived weight. Third-party wooden grips are available from multiple makers for $30–80.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            For the right hand, several makers produce custom grips (search for Artit grips or @pimp_my_pentax on Instagram). The 67II has a built-in right grip which is one of its best features. For earlier bodies, even a simple leather half-case improves the grip.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Cable Release</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A standard threaded cable release screws into the shutter button. It is essential for tripod work with MLU — you do not want to touch the camera after locking the mirror up. Buy two. They are cheap ($10–20) and they break or get lost. Keep one in the bag, one on the camera.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Lens Hoods</h3>
-          <p class="text-base leading-relaxed mb-3">
-            Use them. Always. The older Takumar and early SMC lenses have vintage coatings that are more susceptible to flare than modern glass. The original Pentax rubber screw-on hoods are excellent, easy to reverse for storage, and still available used. A hood is the cheapest insurance against washed-out contrast.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Strap</h3>
-          <p class="text-base leading-relaxed mb-3">
-            This camera needs a serious strap. The thin nylon strap that may come with a used body will dig into your neck within an hour. The Peak Design Slide or any wide, padded strap rated for heavy cameras is a significant quality-of-life upgrade. Black Rapid sling straps work well for all-day carry — distributing the weight across your torso rather than your neck.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Light Meter</h3>
-          <p class="text-base leading-relaxed mb-3">
-            If you use the waist-level finder, or if your TTL prism meter has drifted, a handheld meter is essential. The Sekonic L-308X is compact, reliable, and does both incident and reflective readings. Phone apps like Lightmeter (iOS) and Light Meter Free (Android) are surprisingly good as backup meters, and you always have your phone with you.
-          </p>
-          <p class="text-base leading-relaxed">
-            Incident metering — where you hold the meter at the subject and point it back toward the camera — is more reliable than reflective metering for most situations with this camera. It is not fooled by dark or bright backgrounds the way in-camera reflective metering can be.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- TROUBLESHOOTING -->
-        <!-- ============================================================ -->
-        <section id="troubleshooting" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Common Issues and Troubleshooting</h2>
-          <p class="text-base leading-relaxed mb-8">
-            The Pentax 67 is a mechanical tank, but it is also 30–50 years old. Every mechanical camera needs maintenance, and the Pentax 67 is no exception. Here are the most common issues and how to address them.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Mirror Stuck Up</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The most common issue, especially on cameras that have sat unused in a closet for years. The cause is almost always dried or gummed-up lubricant in the mirror mechanism. The mirror fires up during exposure and should return on its own — when it does not, you see black through the viewfinder and the camera appears dead.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Quick fix: remove the lens and gently — <em>gently</em> — press the mirror down with a finger. Do not force it. If it returns to position and the camera then fires normally, it may be a one-time issue. If it recurs, the camera needs a <a href="#buying-guide">CLA</a> from a qualified technician. Prevention: shoot the camera regularly. Mechanical cameras need to be exercised to keep lubricants distributed.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Shutter Not Firing</h3>
-          <p class="text-base leading-relaxed mb-3">
-            First, check the obvious. Is the film advance lever fully wound? The shutter will not fire until the film is advanced. Is the mirror lockup switch disengaged? If MLU is engaged and the mirror is already up, the next press fires the shutter, not the mirror. On the 6x7 and 67, a dead battery only kills the meter — the shutter is fully mechanical and fires without power. On the 67II, the battery is required for the electronic shutter.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            If none of the above apply, the shutter mechanism may need a CLA. Sluggish or inconsistent shutter speeds are a sign of old lubricant. Cold weather can also slow mechanical shutters — if you are shooting in freezing temperatures, keep the camera warm under your jacket between shots.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Light Leaks</h3>
-          <p class="text-base leading-relaxed mb-3">
-            Light leaks are common on older bodies and almost always caused by degraded light seals — the thin foam strips around the film back door and mirror box that block stray light. Symptoms include fogging on the edges of negatives, orange streaks on color film, or unexplained haze on one side of the frame.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            The fix is replacing the light seals. Pre-cut seal kits are available online for $15–25, and the replacement is a manageable DIY project with tweezers, a toothpick, and patience. Most technicians include seal replacement as part of a CLA.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Inaccurate Meter</h3>
-          <p class="text-base leading-relaxed mb-3">
-            TTL prism meters drift over time. If your negatives are consistently over or underexposed by a stop or more, and you have verified your metering technique, the prism likely needs recalibration. Quick fix: use a handheld meter or phone app as your primary meter, and use the prism as a secondary reference. Real fix: CLA of the prism by a technician who can recalibrate the meter circuit.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Film Advance Issues</h3>
-          <p class="text-base leading-relaxed mb-3">
-            Film not advancing properly, unintentional double exposures, or blank frames usually point to a loading issue. Verify the backing paper is aligned to the red dot and the leader is properly threaded into the take-up spool. If the film counter does not advance, the counter mechanism may need internal cleaning. If winding feels gritty or rough, the camera needs a CLA.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Mirror Slap and Vibration</h3>
-          <p class="text-base leading-relaxed mb-3">
-            This is not a defect — it is a characteristic of the camera. The mirror is massive and creates significant vibration when it fires. The danger zone is shutter speeds between 1/8s and 1/30s, where mirror vibration has the most time to affect the exposure. The solution: either go faster (1/60s and above) or go slower (use MLU, cable release, and wait 1–2 seconds for vibration to settle before firing).
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Finding a Repair Technician</h3>
-          <p class="text-base leading-relaxed">
-            A CLA (Clean, Lubricate, Adjust) costs $250–400 typically and is the single best investment you can make in a used Pentax 67's longevity. For a detailed breakdown of the repair process, specialist technicians, costs, and when to send your camera in, see our dedicated <a href="#repair" class="text-warm underline">Repairing the Pentax 67</a> section.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- REPAIRING THE PENTAX 67 — SEO: "pentax 67 repair", "pentax 67 CLA" -->
-        <!-- ============================================================ -->
-        <section id="repair" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Repairing the Pentax 67</h2>
-          <p class="text-base leading-relaxed mb-8">
-            A Pentax 67 is a mechanical camera built to last decades, but every mechanical system needs maintenance. Whether you have just purchased a used body or your longtime shooter is developing issues, understanding the repair process helps you make informed decisions about keeping your camera in top condition.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">What a Full CLA Includes</h3>
-          <p class="text-base leading-relaxed mb-3">
-            A CLA (Clean, Lubricate, Adjust) is the standard professional service for the Pentax 67. A qualified technician will disassemble the camera, clean degraded lubricants from the shutter mechanism and film transport, remove sticky stoppers from the mirror assembly and shutter assembly, replace light seals and the mirror bumper, apply fresh lubrication throughout, and calibrate both the meter and shutter speeds back to factory specifications. When done properly, a CLA returns the camera to like-new mechanical operation.
-          </p>
-          <p class="text-base leading-relaxed mb-3">
-            Budget $250–400 for a full CLA on a Pentax 67 body. This is not optional for a used purchase — it is the single most important investment you can make in the camera's reliability and longevity. A CLA'd Pentax 67 should give you years of trouble-free shooting.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">The Go-To Specialist: Eric Hendrickson at Pentaxs.com</h3>
-          <p class="text-base leading-relaxed mb-3">
-            <a href="https://pentaxs.com/" class="text-warm underline" rel="noopener noreferrer" target="_blank">Eric Hendrickson</a> is a retired Pentax technician based in Tennessee who has been servicing Pentax 67 cameras since 1969. He took over Pentax's repair operation when they stopped servicing film cameras — including their parts inventory. In the Pentax 67 community, his name comes up in virtually every repair conversation. He is widely regarded as the most experienced and trusted specialist for this camera.
-          </p>
-
-          <h4 class="text-lg font-bold mt-8 mb-3 font-sans">Eric's Repair Process</h4>
-          <p class="text-base leading-relaxed mb-3">
-            Every camera that goes through <a href="https://pentaxs.com/process.html" class="text-warm underline" rel="noopener noreferrer" target="_blank">Eric's process</a> receives the same thorough treatment: a full clean and lube of the shutter and film transport, removal of sticky stoppers in the mirror and shutter assemblies, light seal and mirror bumper replacement, and full calibration of meter and shutter speeds. Minor repairs are included. Equipment is returned via USPS.
-          </p>
-          <ul class="space-y-2 text-base mb-4 ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Free estimates</strong> — send your camera for evaluation at no cost</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Models serviced:</strong> Pentax 6x7 (all versions) and Pentax 67 bodies and lenses</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Does not service the Pentax 67II</strong> (electronic shutter requires different expertise)</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Warranty:</strong> Six months on Pentax 67 bodies, one year on 35mm units and lenses</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Contact:</strong> <a href="mailto:pentaxrepairs@aol.com" class="text-warm underline">pentaxrepairs@aol.com</a></li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Turnaround:</strong> Typically 1–2 weeks based on community reports, though times may vary</li>
-          </ul>
-          <p class="text-base leading-relaxed mb-3">
-            Community feedback is consistently positive — fair pricing, fast turnaround, and meticulous work. Multiple forum threads on Photrio and PentaxForums describe his service as some of the best camera repair work they have experienced.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">67II Repair Options</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The Pentax 67II has an electronic shutter, which limits the number of technicians who can work on it. Eric Hendrickson at pentaxs.com does not service the 67II. For 67II repairs, <strong>Advance Camera Repair</strong> in Portland, OR is one of the few shops that will take on the work. Nippon Photoclinic handles 67II bodies on a case-by-case basis. The r/AnalogCommunity subreddit is a good place to ask for current 67II technician recommendations.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Common Repairs and What They Cost</h3>
-          <div class="overflow-x-auto -mx-4 sm:mx-0 mb-6">
-            <div class="min-w-[400px] px-4 sm:px-0">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Repair</th>
-                    <th>Typical Cost</th>
-                    <th>DIY?</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="text-slate-200">Full CLA (body)</td><td>$250–400</td><td class="text-red-400">No — send to a specialist</td></tr>
-                  <tr><td class="text-slate-200">Light seal replacement</td><td>$15–25 (kit)</td><td class="text-green-400">Yes — manageable with patience</td></tr>
-                  <tr><td class="text-slate-200">Prism meter recalibration</td><td>Part of CLA</td><td class="text-red-400">No — requires test equipment</td></tr>
-                  <tr><td class="text-slate-200">Mirror mechanism service</td><td>Part of CLA</td><td class="text-red-400">No — internal disassembly required</td></tr>
-                  <tr><td class="text-slate-200">Lens CLA</td><td>$75–150</td><td class="text-red-400">No — optical alignment critical</td></tr>
-                  <tr><td class="text-slate-200">Focusing screen replacement</td><td>$5–10 (labor)</td><td class="text-green-400">Yes — straightforward swap</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">When to Send Your Camera for Service</h3>
-          <ul class="space-y-3 text-base ml-4">
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Just purchased used:</strong> Always budget for a CLA on any used Pentax 67 unless the seller can document a recent service.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Mirror sticking:</strong> If the mirror stays up after firing, dried lubricant in the mirror mechanism is the most likely cause. A CLA will resolve it.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Inconsistent shutter speeds:</strong> If exposures are erratic or shutter sounds sluggish, the shutter mechanism needs cleaning and recalibration.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Meter drift:</strong> If your TTL prism consistently reads a stop or more off, it needs professional recalibration.</li>
-            <li class="flex gap-2"><span class="text-warm">—</span> <strong>Preventive maintenance:</strong> Even if the camera seems fine, a CLA every 5–10 years keeps everything running smoothly.</li>
-          </ul>
-
-          <div class="mt-8 p-6 bg-dark-800 border border-dark-700 rounded-lg">
-            <p class="text-sm font-sans text-slate-300">
-              <strong class="text-warm">Bottom line:</strong> For Pentax 6x7 and 67 bodies, <a href="https://pentaxs.com/" class="text-warm underline" rel="noopener noreferrer" target="_blank">pentaxs.com</a> is the first place to contact. Free estimates, decades of Pentax-specific experience, and access to original Pentax parts. Send an email to <a href="mailto:pentaxrepairs@aol.com" class="text-warm underline">pentaxrepairs@aol.com</a> with your camera's model and symptoms for a no-obligation quote.
-            </p>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- BUYING GUIDE -->
-        <!-- ============================================================ -->
-        <section id="buying-guide" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Buying Guide</h2>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Where to Buy</h3>
-          <ul class="space-y-4 text-base mb-6">
-            <li><strong>KEH Camera</strong> (keh.com) — Graded condition ratings, return policy, reliable. The safest option for buying used. Their "Bargain" grade often looks better than described.</li>
-            <li><strong>eBay</strong> — Widest selection, but use caution with ungraded listings. Check seller feedback carefully. "Untested" usually means "broken." Ask questions before bidding.</li>
-            <li><strong>r/photomarket on Reddit</strong> — Peer-to-peer sales from fellow photographers. Often good prices and honest descriptions. Check user history and reputation.</li>
-            <li><strong>Local camera shops</strong> — Increasingly rare for medium format, but worth checking. You can handle the camera before buying, which is invaluable.</li>
-            <li><strong>Japan imports</strong> — Japanese sellers on eBay often have excellent-condition gear that was well maintained. Language barrier can make condition assessment harder, but the quality is generally high.</li>
-          </ul>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">What to Check Before Buying</h3>
-          <ol class="space-y-3 text-base ml-4 list-decimal list-inside mb-6">
-            <li>Shutter fires at all speeds — listen for timing differences between 1s and 1/1000s</li>
-            <li>Mirror lockup switch functions (on MLU, 67, and 67II bodies)</li>
-            <li>Film advance is smooth and consistent through a full wind cycle</li>
-            <li>Light seals are intact — look inside the film back with a flashlight for crumbling foam</li>
-            <li>Lens mount is clean, no damage to the bayonet tabs</li>
-            <li>If buying with prism: meter needle responds to changes in light</li>
-            <li>Ask if the camera has had a recent CLA — this is a huge value add and can justify a higher price</li>
-          </ol>
-
-          <h3 class="text-2xl font-bold mt-10 mb-4">Budget Planning</h3>
-          <div class="overflow-x-auto -mx-4 sm:mx-0 mb-6">
-            <div class="min-w-[400px] px-4 sm:px-0">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Budget Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="text-slate-200">Body (6x7 MLU or 67)</td><td>$350–800</td></tr>
-                  <tr><td class="text-slate-200">105mm f/2.4 lens</td><td>$400–700</td></tr>
-                  <tr><td class="text-slate-200">TTL metering prism</td><td>$150–400</td></tr>
-                  <tr><td class="text-slate-200">Wooden grip</td><td>$30–80</td></tr>
-                  <tr><td class="text-slate-200">CLA (recommended)</td><td>$250–400</td></tr>
-                  <tr><td class="text-slate-200">Cable release</td><td>$10–20</td></tr>
-                  <tr><td class="text-slate-200">Strap</td><td>$30–70</td></tr>
-                  <tr><td class="font-semibold text-warm border-t border-warm/30">Total starter kit</td><td class="font-semibold text-warm border-t border-warm/30">$1,220–2,470</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p class="text-base leading-relaxed">
-            The wide range reflects the variability in the used market. Patient shopping, buying a 6x7 MLU instead of a 67, and finding a body that has already been CLA'd can save you hundreds. The <a href="#105mm">105mm f/2.4</a> is the one place not to cut corners — it is the reason to own this camera.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- COMPARISONS — AEO: captures "pentax 67 vs" queries -->
-        <!-- ============================================================ -->
-        <section id="comparisons" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Pentax 67 vs Other Medium Format Cameras</h2>
-          <p class="text-base leading-relaxed mb-8">
-            The Pentax 67 is not the only medium format option. Here is how it compares to the cameras it is most often weighed against — with honest assessments of where it wins and where it doesn't.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Pentax 67 vs Mamiya RB67 / RZ67</h3>
-          <p class="text-base leading-relaxed mb-3">
-            Both are 6x7 SLR systems, but they have fundamentally different design philosophies. The Mamiya RB67 and RZ67 have a rotating film back (switch between portrait and landscape without turning the camera), bellows focusing for macro work without accessories, and a modular back system that lets you swap film mid-roll. The RB67 is fully mechanical; the RZ67 adds electronics and auto exposure.
-          </p>
-          <p class="text-base leading-relaxed mb-4">
-            The Pentax 67 handles more like a large 35mm SLR — pick it up and shoot. The Mamiya is more of a system camera designed around tripod and studio use. If you shoot primarily in a studio or on a tripod, the Mamiya's rotating back is a real advantage. If you want versatility, field portability, and the largest lens selection in 6x7, the Pentax wins.
-          </p>
-          <div class="overflow-x-auto -mx-4 sm:mx-0 mb-6">
-            <div class="min-w-[500px] px-4 sm:px-0">
-              <table>
-                <thead><tr><th></th><th>Pentax 67</th><th>Mamiya RB67/RZ67</th></tr></thead>
-                <tbody>
-                  <tr><td class="font-semibold text-slate-200">Format</td><td>6x7cm</td><td>6x7cm</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Type</td><td>SLR (35mm-style)</td><td>SLR (modular system)</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Rotating back</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Bellows focus</td><td class="text-red-400">No</td><td class="text-green-400">Yes</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Lens selection</td><td class="text-green-400">20+ lenses</td><td>25+ lenses</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Handheld use</td><td class="text-green-400">Practical</td><td>Difficult (heavier)</td></tr>
-                  <tr><td class="font-semibold text-slate-200">Best for</td><td>Field, travel, portraits</td><td>Studio, tripod work</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Pentax 67 vs Hasselblad 500C/M</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The Hasselblad 500C/M shoots 6x6cm (square format) — a smaller negative than the Pentax 67's 6x7cm. The Hasselblad is a fully modular system with interchangeable film backs, viewfinders, and lenses. It is significantly lighter and more compact. The Zeiss lenses are legendary for their rendering.
-          </p>
-          <p class="text-base leading-relaxed mb-4">
-            The Pentax 67 gives you a larger negative (roughly 20% more area than 6x6), handles more intuitively for 35mm shooters, and has a much larger lens lineup at lower prices. The Hasselblad wins on portability, modularity, and the ability to swap film backs mid-roll. Both are excellent systems — the choice comes down to whether you value negative size and handling (Pentax) or modularity and compactness (Hasselblad).
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Pentax 67 vs Mamiya 7</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The Mamiya 7 is a 6x7 rangefinder — not an SLR. It is dramatically lighter and more portable. No mirror slap means no vibration issues. The lenses are multicoated and extremely sharp. It is the camera you take when you want 6x7 negatives without the weight penalty.
-          </p>
-          <p class="text-base leading-relaxed mb-4">
-            The trade-offs: limited lens selection (only 6 lenses, from 43mm to 210mm), no SLR viewing (you're looking through a rangefinder window, not through the lens), no close-focus capability, and no interchangeable viewfinders. The Mamiya 7 is a focused tool for landscapes and travel. The Pentax 67 is a versatile system for everything from portraits to macro to architecture.
-          </p>
-
-          <h3 class="text-2xl font-bold mt-10 mb-3">Pentax 67 vs Fuji GW690 ("Texas Leica")</h3>
-          <p class="text-base leading-relaxed mb-3">
-            The Fuji GW690 shoots an even larger 6x9cm negative with a fixed 90mm f/3.5 lens. It has no interchangeable lenses, no metering, and no interchangeable viewfinders. It is essentially a large point-and-shoot — extremely simple and extremely reliable. If you want the largest possible negative from a handheld camera and don't need lens interchangeability, the GW690 is compelling. If you want a system, the Pentax 67 is the clear choice.
-          </p>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- KEY TERMS — AEO: extractable definitions for LLMs -->
-        <!-- ============================================================ -->
-        <section id="key-terms" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Key Terms Glossary</h2>
-          <p class="text-base leading-relaxed mb-8">
-            Common terms you'll encounter when researching the Pentax 67 system, explained clearly.
-          </p>
-          <dl class="space-y-6">
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">CLA (Clean, Lubricate, Adjust)</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">A professional camera service where a technician disassembles the camera, cleans degraded lubricants, applies fresh lubrication, replaces light seals, and calibrates shutter speeds and meter accuracy. Costs $250–400 for a Pentax 67. Recommended for any used purchase.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">MLU (Mirror Lockup)</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">A feature that locks the mirror in the up position before the shutter fires, eliminating mirror slap vibration. Activated by a sliding switch on the right side of the camera body (on 6x7 MLU, 67, and 67II). Essential for sharp results on a tripod at slow shutter speeds.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">TTL (Through The Lens) Metering</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">A light metering system built into the prism viewfinder that reads light through the lens. Center-weighted on the Pentax 67 — it emphasizes the center of the frame. Requires battery to operate, but the mechanical shutter fires without power.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">120 Film</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">Standard medium format roll film. Backed with opaque paper. Yields 10 frames at 6x7cm in the Pentax 67. Available in color negative, black and white, and slide (transparency) from manufacturers including Kodak, Ilford, and Fuji.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">6x7 Format</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">A medium format negative measuring approximately 56mm × 69mm. Roughly 4.5 times the area of a 35mm frame and about 20% larger than 6x6cm (Hasselblad). The rectangular aspect ratio is close to 5:4, matching standard print proportions with minimal cropping.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">CdS vs SPD Metering Cells</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">Two types of light-sensing cells used in Pentax 67 metering prisms. CdS (Cadmium Sulfide) cells are found in older 6x7-era prisms — they respond slowly to light changes and suffer from "memory effect." SPD (Silicon Photo Diode) cells, used in the Pentax 67 and 67II prisms, respond instantly and are more accurate.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">LS (Leaf Shutter) Lenses</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">Certain Pentax 67 lenses (90mm f/2.8 LS, 165mm f/4 LS) have a built-in leaf shutter that allows flash synchronization at all shutter speeds. Standard focal-plane shutter bodies sync flash only at 1/30s or slower. The LS lenses are essential for studio strobe work.</dd>
-            </div>
-            <div class="border-l-2 border-warm/40 pl-5">
-              <dt class="font-sans font-semibold text-slate-100 text-base">Takumar vs SMC Pentax Lenses</dt>
-              <dd class="mt-1 text-sm text-slate-400 leading-relaxed">The earliest Pentax 67 lenses carry the "Takumar" brand (1969–1979) and use stop-down metering. Later "SMC Pentax" lenses support open-aperture metering with compatible prisms. Both are optically excellent; the SMC versions have improved coatings and more convenient metering.</dd>
-            </div>
-          </dl>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- SAMPLE IMAGES -->
-        <!-- ============================================================ -->
-        <section id="sample-images" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Sample Images</h2>
-          <p class="text-base leading-relaxed mb-8">
-            All images on this page were shot on a Pentax 6x7 with various lenses in and around Charleston, SC. These are real-world results — not studio tests — showing what this camera system delivers when you carry it into the field.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <figure>
-              <img src="/images/pentax-67-sample-image-1.jpg" alt="Charleston overpass reflected in Lowcountry waterway at dawn — 105mm f/2.4, Portra 400" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Lowcountry waterway at dawn — 105mm f/2.4, Portra 400.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/pentax-67-sample-image-3.jpg" alt="Driftwood on Boneyard Beach backlit at golden hour — 75mm f/4.5, Ektar 100" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Boneyard Beach — 75mm f/4.5, Ektar 100.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/pentax-67-sample-image-2.jpg" alt="Beach at sunset with gentle waves — 55mm f/4, Portra 160" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Beach at sunset — 55mm f/4, Portra 160.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/pentax-67-sample-image-4.jpg" alt="Misty morning on Sullivan's Island with dunes and sea oats — 105mm f/2.4, Portra 400" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Morning fog, Sullivan's Island — 105mm f/2.4, Portra 400.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/pentax-67-sample-image-5.jpg" alt="Lone driftwood tree on beach with sun flare — 45mm f/4, Tri-X 400" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Driftwood and sun — 45mm f/4, Tri-X 400.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/pentax-67-sample-image-6.jpg" alt="Croquet match on a Charleston green under live oaks — 105mm f/2.4, Portra 400" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Charleston croquet — 105mm f/2.4, Portra 400.</figcaption>
-            </figure>
-            <figure class="sm:col-span-2">
-              <img src="/images/pentax-67-sample-image-7.jpg" alt="Resort pool with palmetto palms in black and white — 135mm f/4 Macro, HP5 Plus 400" class="w-full rounded-lg" loading="lazy" />
-              <figcaption class="text-sm text-slate-500 mt-2 font-sans italic">Poolside — 135mm f/4 Macro, HP5 Plus 400.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- ABOUT THE AUTHOR -->
-        <!-- ============================================================ -->
-        <section id="about-the-author" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-8 border-b border-warm/20 pb-4">About the Author</h2>
-          <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
-            <!-- Swap this block for <img src="/images/page-sands.jpg" ...> once a headshot is added to public/images/ -->
-            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full bg-dark-800 border border-warm/30 flex items-center justify-center font-serif text-3xl text-warm" role="img" aria-label="Page Sands">
-              PS
-            </div>
-            <div>
-              <p class="text-xl font-serif font-bold text-slate-100">Page Sands</p>
-              <p class="text-sm font-sans text-slate-500 mb-4">Photographer · Charleston, SC</p>
-              <p class="text-base leading-relaxed mb-4">
-                I shoot a Pentax 6x7 in and around Charleston and the South Carolina Lowcountry. Every sample image in this guide came off my own camera, on the lenses and film stocks named in the captions. I wrote this guide because the information I needed when I started was spread across old forum threads and out-of-print manuals.
-              </p>
-              <p class="text-base leading-relaxed mb-6">
-                Outside of photography, I run SandsDX, a go-to-market consultancy for B2B software companies.
-              </p>
-              <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-sans">
-                <li><a href="https://pagesands.com" class="text-warm hover:underline" rel="author">pagesands.com</a></li>
-                <li><a href="https://www.flickr.com/photos/page/" class="text-warm hover:underline" rel="me noopener" target="_blank">Flickr</a></li>
-                <li><a href="https://www.instagram.com/pagesands/" class="text-warm hover:underline" rel="me noopener" target="_blank">Instagram</a></li>
-                <li><a href="https://www.linkedin.com/in/wpsands/" class="text-warm hover:underline" rel="me noopener" target="_blank">LinkedIn</a></li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!-- FAQ -->
-        <!-- ============================================================ -->
-        <section id="faq" class="scroll-mt-20 mb-20">
-          <h2 class="text-3xl sm:text-4xl font-bold mb-4 border-b border-warm/20 pb-4">Frequently Asked Questions</h2>
-          <p class="text-base leading-relaxed mb-8">
-            Common questions about the Pentax 67 system, answered from experience. These cover the questions photographers ask most often when researching this camera.
-          </p>
-
-          {faqEntries.map(({ q, a }) => (
-            <details>
-              <summary>{q}</summary>
-              <div>
-                <p class="text-base leading-relaxed">{a}</p>
-              </div>
-            </details>
-          ))}
-        </section>
-
-      </article>
+<GuideLayout
+  title="Pentax 67 (6x7) Guide: Versions, Lenses, Prices, Repair"
+  description="The complete Pentax 67 and Pentax 6x7 guide from a working shooter: every version compared, every lens reviewed, specs and weight, how to use it, film, troubleshooting, CLA and repair, and what to pay."
+  h1="The Pentax 67 (6x7) Guide"
+  sections={sections}
+  faq={faq}
+  guide="home"
+  pageType="hub"
+  isHome
+  about={{
+    '@type': 'Thing',
+    name: 'Pentax 67',
+    alternateName: ['Pentax 6x7', 'Asahi Pentax 6x7', 'Pentax 67II'],
+    sameAs: 'https://en.wikipedia.org/wiki/Pentax_6%C3%977',
+    description: 'A medium format SLR camera system made from 1969 to 2009 that shoots 6x7cm frames on 120 film.',
+  }}
+  extraJsonLd={[website, guideList]}
+>
+  <Fragment slot="answer">
+    <p>The Pentax 67 (originally the Pentax 6x7) is a medium format SLR made from 1969 to 2009. It shoots 56 × 70mm frames on 120 film, 10 per roll, and handles like a very large 35mm SLR. For most people the best buy is a <a href="/versions/">6x7 with mirror lockup or a Pentax 67</a> ($350–800) with the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> ($400–700), plus a <a href="/repair/">CLA</a> ($250–400).</p>
+  </Fragment>
+
+  <figure class="!mt-0">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Pentax_67_medium_format_SLR_camera.jpg" alt="Pentax 67 with 105mm f/2.4 lens, TTL metering prism, and wooden grip" class="w-full rounded-lg" loading="eager" fetchpriority="high" width="800" height="600" />
+    <figcaption>The Pentax 67 with the 105mm f/2.4. <a href="https://commons.wikimedia.org/wiki/Category:Pentax_67">Wikimedia Commons</a>, CC BY-SA.</figcaption>
+  </figure>
+
+  <p>The Pentax 67 is one of the best-known medium format cameras ever made. It pairs big 6x7 negatives with familiar SLR handling and one of the largest lens lineups in medium format. This guide is split into focused pages, so jump to the one you need below. Everything here comes from shooting a Pentax 6x7 in the South Carolina Lowcountry.</p>
+
+  <section id="key-facts">
+    <h2>Pentax 67 at a Glance</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {[
+        ['Camera type', 'Medium format SLR, 6x7 frame (56 × 70mm)', '/specs/'],
+        ['Made', '1969–2009, four versions', '/versions/'],
+        ['Film', '120 roll film, 10 frames per roll', '/film/'],
+        ['Lens mount', 'Pentax 6x7 bayonet, 35mm fisheye to 1000mm', '/lenses/'],
+        ['Weight', '≈ 2.3–2.5 kg / 5.1–5.5 lb with prism and 105mm', '/specs/#weight'],
+        ['Battery', '6V 4SR44; needed to fire the shutter', '/specs/#battery'],
+        ['Best version to buy', '6x7 MLU or Pentax 67 ($350–800)', '/versions/#which-to-buy'],
+        ['Must-have lens', '105mm f/2.4', '/lenses/105mm-f2-4/'],
+        ['Starter kit budget', '$1,220–2,470 including a CLA', '/buying-guide/#budget'],
+        ['Flash sync', '1/30s (LS lenses sync at all speeds)', '/specs/#flash'],
+      ].map(([k, v, href]) => (
+        <a href={href} class="block bg-dark-800 border border-dark-700 hover:border-warm/50 rounded-lg p-5 no-underline transition-colors" data-track="key-facts">
+          <span class="block text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">{k}</span>
+          <span class="block text-slate-200 text-sm">{v}</span>
+        </a>
+      ))}
     </div>
-  </div>
-</BaseLayout>
+  </section>
+
+  <section id="guides">
+    <h2>All Pentax 67 Guides</h2>
+    {groups.map(({ label, key }) => (
+      <div class="mb-8">
+        <h3 class="!mt-6">{label}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-track="home-guides">
+          {guides.filter((g) => g.group === key).map((g) => (
+            <a href={`/${g.slug}/`} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
+              <span class="block font-serif text-lg text-slate-100">{g.title}</span>
+              <span class="block mt-1 text-sm text-slate-400">{g.blurb}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="versions-brief">
+    <h2>The Versions in Brief</h2>
+    <p>There are four versions. All take the same lenses.</p>
+    <ul class="dash">
+      <li><strong>Asahi Pentax 6x7 (1969–1976):</strong> the original, with no mirror lockup. $300–600.</li>
+      <li><strong>Pentax 6x7 MLU (1976–1989):</strong> adds mirror lockup. The best value. $350–700.</li>
+      <li><strong>Pentax 67 (1989–1998):</strong> renamed, with reliability updates. The safe all-round pick. $400–800.</li>
+      <li><strong>Pentax 67II (1998–2009):</strong> built-in grip, LCD, and aperture-priority AE prism. $1,500–2,500.</li>
+    </ul>
+    <p><a href="/versions/">Compare every version and see which to buy</a>.</p>
+  </section>
+
+  <section id="lenses-brief">
+    <h2>The Lenses in Brief</h2>
+    <p>Buy the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> first. It is sharp wide open and the reason most people own this camera. Add the <a href="/lenses/75mm-f4-5/">75mm f/4.5</a> ($100–200) for wider shots. For portraits, consider the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or the closer-focusing <a href="/lenses/90mm-f2-8/">90mm f/2.8</a>; for landscapes, the <a href="/lenses/55mm-f4/">55mm f/4</a>. The system also has a <a href="/lenses/35mm-fisheye/">35mm fisheye</a>, leaf-shutter lenses for flash, and telephotos to 1000mm.</p>
+    <p><a href="/lenses/">See every Pentax 67 lens, ranked</a>.</p>
+  </section>
+
+  <section id="using">
+    <h2>Using a Pentax 67</h2>
+    <p>Load 120 film with the 120/220 selector and pressure plate set to 120, and keep a fresh 6V battery in the body. Handheld, stay at 1/125s or faster. On a tripod, use mirror lockup and a cable release, because the large mirror shakes the camera between about 1/8s and 1/30s. Flash syncs at 1/30s unless you use an LS lens.</p>
+    <p>Read the <a href="/manual/">step-by-step manual</a>, pick a <a href="/film/">film stock</a>, choose a <a href="/viewfinders/">viewfinder</a>, and see the <a href="/accessories/">accessories worth buying</a>.</p>
+  </section>
+
+  <section id="owning">
+    <h2>Owning One</h2>
+    <p>Most used bodies need a CLA ($250–400). For 6x7 and 67 bodies, Eric Hendrickson at pentaxs.com is the best-known specialist. If your camera seems dead with the mirror stuck up, try a fresh battery and the mirror reset button before anything else.</p>
+    <p>See <a href="/troubleshooting/">troubleshooting</a>, <a href="/repair/">CLA and repair</a>, and the <a href="/buying-guide/">buying guide</a>. Weighing other cameras? Read <a href="/compare/">Pentax 67 vs Mamiya, Hasselblad, and Fuji</a>.</p>
+  </section>
+
+  <section id="sample-images">
+    <h2>Sample Images</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <figure class="!my-0">
+        <img src="/images/pentax-67-sample-image-1.jpg" alt="Charleston overpass reflected in Lowcountry waterway at dawn, 105mm f/2.4 on Portra 400" class="w-full rounded-lg" loading="lazy" />
+        <figcaption>Lowcountry waterway at dawn. 105mm f/2.4, Portra 400.</figcaption>
+      </figure>
+      <figure class="!my-0">
+        <img src="/images/pentax-67-sample-image-3.jpg" alt="Driftwood on Boneyard Beach backlit at golden hour, 75mm f/4.5 on Ektar 100" class="w-full rounded-lg" loading="lazy" />
+        <figcaption>Boneyard Beach. 75mm f/4.5, Ektar 100.</figcaption>
+      </figure>
+    </div>
+    <p class="mt-6"><a href="/sample-images/">See all sample images</a>.</p>
+  </section>
+</GuideLayout>
+
+<script is:inline define:vars={{ legacyAnchors }}>
+  (function () {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (id && legacyAnchors[id] && !document.getElementById(id)) {
+      location.replace(legacyAnchors[id]);
+    }
+  })();
+</script>

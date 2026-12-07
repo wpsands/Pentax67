@@ -1,0 +1,86 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'grips', label: 'Grips' },
+  { id: 'cable-release', label: 'Cable release' },
+  { id: 'hoods-filters', label: 'Hoods and filters' },
+  { id: 'strap', label: 'Strap' },
+  { id: 'light-meter', label: 'Light meter' },
+  { id: 'flash', label: 'Flash' },
+  { id: 'focusing-aids', label: 'Focusing aids' },
+  { id: 'close-up', label: 'Close-up gear' },
+  { id: 'battery', label: 'Spare battery' },
+];
+
+const faq = [
+  { q: 'Do I need a wooden grip for the Pentax 67?', a: 'It is close to essential. The body is a flat-sided box, and the wooden left-hand grip makes it much easier and safer to hold. The Pentax grip also has a cold shoe for a flash.' },
+  { q: 'Can you use a flash with the Pentax 67?', a: 'Yes, at 1/30s or slower with the body shutter. For faster sync, use the 90mm f/2.8 LS or 165mm f/4 LS leaf-shutter lenses.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Accessories: Grip, Cable Release, Hoods, Flash"
+  description="The Pentax 67 accessories worth buying: wooden grip, cable release, lens hoods and bayonet filters, strap, light meter, flash options, focusing aids, extension tubes, and a spare battery."
+  h1="Pentax 67 Accessories Worth Buying"
+  sections={sections}
+  faq={faq}
+  related={['buying-guide', 'manual', 'viewfinders', 'lenses']}
+  guide="accessories"
+>
+  <Fragment slot="answer">
+    <p>Buy a <strong>wooden left-hand grip</strong>, two <strong>cable releases</strong>, a <strong>hood</strong> for each lens, a wide padded <strong>strap</strong>, and a <strong>spare 6V 4SR44 battery</strong>. Add a handheld meter if you use the waist-level finder. That covers almost everyone.</p>
+  </Fragment>
+
+  <section id="grips">
+    <h2>Grips</h2>
+    <p>A wooden left-hand grip is close to mandatory. The body is a flat-sided metal box, and the grip gives your left hand something to wrap around. The original Pentax grip attaches to two lugs on the front of the body, locks with a thumb bolt, and has a cold accessory shoe on top. Third-party wooden grips cost $30–80.</p>
+    <p>For the right hand, several makers produce custom grips (search for Artit grips or @pimp_my_pentax on Instagram). The 67II has a built-in right grip, one of its best features.</p>
+  </section>
+
+  <section id="cable-release">
+    <h2>Cable Release</h2>
+    <p>The shutter release takes a standard threaded cable release. You need one for tripod work with mirror lockup, so you do not touch the camera after the mirror goes up. They cost $10–20 and break or go missing, so buy two.</p>
+  </section>
+
+  <section id="hoods-filters">
+    <h2>Hoods and Filters</h2>
+    <p>Use a hood on every lens. Older Takumar and early SMC coatings flare more than modern glass. Pentax made rigid bayonet hoods for lenses from 45mm to 200mm and later clip-on hoods. A hood is the cheapest way to protect contrast.</p>
+    <p>Most lenses take both standard screw-in filters and Pentax bayonet filters. The fisheye cannot take a front filter.</p>
+  </section>
+
+  <section id="strap">
+    <h2>Strap</h2>
+    <p>The thin strap that comes with many used bodies will dig into your neck within an hour. A wide, padded strap rated for heavy cameras, or a sling strap that puts the weight across your torso, is a large improvement for all-day carry.</p>
+  </section>
+
+  <section id="light-meter">
+    <h2>Light Meter</h2>
+    <p>If you use the waist-level finder, or if your TTL prism has drifted, you need a handheld meter. The Sekonic L-308X is compact and does incident and reflective readings. Phone apps such as Lightmeter (iOS) and Light Meter Free (Android) are good backups. Incident metering is more reliable than reflective in most situations with this camera.</p>
+  </section>
+
+  <section id="flash">
+    <h2>Flash</h2>
+    <p>The body syncs at 1/30s. Mount a small flash on the wooden grip's cold shoe and connect it with a sync cord. For flash at faster speeds, use a leaf-shutter lens: the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> or 165mm f/4 LS.</p>
+  </section>
+
+  <section id="focusing-aids">
+    <h2>Focusing Aids</h2>
+    <ul class="dash">
+      <li><strong>2× eyepiece magnifier:</strong> screws onto the prism eyepiece and flips up out of the way. Good for critical focus.</li>
+      <li><strong>Right-angle finder:</strong> for low angles and copy work.</li>
+      <li><strong>Brighter focusing screen:</strong> helps with slow lenses. Have a technician fit it. See <a href="/viewfinders/#screens">focusing screens</a>.</li>
+      <li><strong>Quick-focus rings:</strong> Pentax made two sizes (A and B) that fit over the focusing barrels of lenses from 35mm to 200mm to make focusing quicker.</li>
+    </ul>
+  </section>
+
+  <section id="close-up">
+    <h2>Close-Up Gear</h2>
+    <p>Pentax made auto extension tubes, a helicoid extension tube, and a bellows unit. Tubes are the cheapest way to get the <a href="/lenses/105mm-f2-4/">105mm</a> past its 1 meter minimum focus. For regular close-up work, see the <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a>.</p>
+  </section>
+
+  <section id="battery">
+    <h2>Spare Battery</h2>
+    <p>The camera needs its 6V 4SR44 battery to fire, and the TTL prism runs from it too. Keep a spare in your bag. In cold weather, keep it in an inside pocket. Pentax also sold a cold-weather battery holder on a cord.</p>
+  </section>
+</GuideLayout>

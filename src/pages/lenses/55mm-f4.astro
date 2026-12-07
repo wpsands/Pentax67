@@ -1,0 +1,49 @@
+---
+import LensLayout from '../../layouts/LensLayout.astro';
+
+const sections = [
+  { id: 'review', label: 'Review' },
+  { id: 'versions', label: 'Versions' },
+  { id: 'samples', label: 'Sample image' },
+];
+
+const faq = [
+  { q: 'Is the Pentax 67 55mm f/4 sharp?', a: 'Yes, across the frame once stopped down to about f/8. Some barrel distortion is visible at the edges, which is normal for a wide angle.' },
+  { q: 'What is the 35mm equivalent of the Pentax 67 55mm?', a: 'About 26mm on 35mm film, a true wide angle.' },
+];
+---
+
+<LensLayout
+  slug="55mm-f4"
+  title="Pentax 67 55mm f/4 Review: The Wide Angle Most Kits Need"
+  description="Review of the SMC Pentax 67 55mm f/4 wide-angle lens: sharpness, distortion, uses for landscapes and architecture, and the older 55mm f/3.5 Takumar."
+  h1="Pentax 67 55mm f/4 Review"
+  sections={sections}
+  faq={faq}
+  specs={[['Maximum aperture', 'f/4']]}
+  image="/images/pentax-67-sample-image-2.jpg"
+  imageAlt="Beach at sunset shot on a Pentax 67 with the 55mm f/4"
+>
+  <Fragment slot="answer">
+    <p>The 55mm f/4 is the system's main wide angle, about 26mm equivalent. It is sharp across the frame at f/8 and suits landscapes, architecture, and interiors. Buy it after the 105mm and 75mm if you shoot wide scenes often.</p>
+  </Fragment>
+
+  <section id="review">
+    <h2>Review</h2>
+    <p>The 55mm f/4 is a true wide angle for 6x7. At f/4 the viewfinder is dimmer than with the faster lenses, and you lose a stop of handheld speed. Stopped down to f/8 it is sharp across the frame and takes in a lot of the scene.</p>
+    <p>Some barrel distortion shows at the edges, which is expected at this focal length. Keep straight lines away from the frame edges or correct them after scanning.</p>
+  </section>
+
+  <section id="versions">
+    <h2>Versions</h2>
+    <p>The earliest wide angle in this range was a 55mm f/3.5 Takumar. It was replaced by a 55mm f/4 in SMC Pentax 6x7 form and later by the SMC Pentax 67 55mm f/4 with an updated optical design. All three work on every body; check for haze and smooth focusing before you buy.</p>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Image</h2>
+    <figure>
+      <img src="/images/pentax-67-sample-image-2.jpg" alt="Beach at sunset with gentle waves, 55mm f/4 on Portra 160" class="w-full rounded-lg" loading="lazy" />
+      <figcaption>Beach at sunset. 55mm f/4, Portra 160.</figcaption>
+    </figure>
+  </section>
+</LensLayout>

@@ -1,0 +1,69 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { siteUrl, authorId } from '../data/site';
+
+const images = [
+  { src: '/images/pentax-67-sample-image-1.jpg', alt: 'Charleston overpass reflected in a Lowcountry waterway at dawn', lens: '105mm f/2.4', lensSlug: '105mm-f2-4', film: 'Portra 400', caption: 'Lowcountry waterway at dawn' },
+  { src: '/images/pentax-67-sample-image-3.jpg', alt: 'Driftwood on Boneyard Beach backlit at golden hour', lens: '75mm f/4.5', lensSlug: '75mm-f4-5', film: 'Ektar 100', caption: 'Boneyard Beach' },
+  { src: '/images/pentax-67-sample-image-2.jpg', alt: 'Beach at sunset with gentle waves', lens: '55mm f/4', lensSlug: '55mm-f4', film: 'Portra 160', caption: 'Beach at sunset' },
+  { src: '/images/pentax-67-sample-image-4.jpg', alt: "Misty morning on Sullivan's Island with dunes and sea oats", lens: '105mm f/2.4', lensSlug: '105mm-f2-4', film: 'Portra 400', caption: "Morning fog, Sullivan's Island" },
+  { src: '/images/pentax-67-sample-image-5.jpg', alt: 'Lone driftwood tree on a beach with sun flare', lens: '45mm f/4', lensSlug: '45mm-f4', film: 'Tri-X 400', caption: 'Driftwood and sun' },
+  { src: '/images/pentax-67-sample-image-6.jpg', alt: 'Croquet match on a Charleston green under live oaks', lens: '105mm f/2.4', lensSlug: '105mm-f2-4', film: 'Portra 400', caption: 'Charleston croquet' },
+  { src: '/images/pentax-67-portrait-sample.jpg', alt: 'Boy standing on a wall, shot from a low angle', lens: '105mm f/2.4', lensSlug: '105mm-f2-4', film: 'HP5 Plus 400', caption: 'Portrait wide open' },
+  { src: '/images/pentax-67-sample-image-7.jpg', alt: 'Resort pool with palmetto palms in black and white', lens: '135mm f/4 Macro', lensSlug: '135mm-f4-macro', film: 'HP5 Plus 400', caption: 'Poolside' },
+];
+
+const gallery = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: 'Pentax 67 sample images',
+  url: `${siteUrl}/sample-images/`,
+  associatedMedia: images.map((i) => ({
+    '@type': 'ImageObject',
+    contentUrl: `${siteUrl}${i.src}`,
+    caption: `${i.caption}. Pentax 6x7, ${i.lens}, ${i.film}.`,
+    creator: { '@id': authorId },
+    creditText: 'Page Sands',
+    copyrightNotice: '© Page Sands',
+  })),
+};
+---
+
+<GuideLayout
+  title="Pentax 67 Sample Images: Real Rolls by Lens and Film Stock"
+  description="Sample images shot on a Pentax 6x7 around Charleston, SC, with the lens and film stock for each frame: 105mm f/2.4, 75mm, 55mm, 45mm, and 135mm Macro on Portra, Ektar, HP5, and Tri-X."
+  h1="Pentax 67 Sample Images"
+  sections={[{ id: 'gallery', label: 'Gallery' }, { id: 'by-lens', label: 'By lens' }]}
+  related={['lenses/105mm-f2-4', 'film', 'lenses', 'about']}
+  guide="sample-images"
+  extraJsonLd={[gallery]}
+  image="/images/pentax-67-sample-image-1.jpg"
+  imageAlt="Lowcountry waterway at dawn shot on a Pentax 67"
+>
+  <Fragment slot="answer">
+    <p>Every image here was shot on a Pentax 6x7 in and around Charleston, SC. Each caption lists the lens and film stock. These are field results, not studio tests.</p>
+  </Fragment>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {images.map((i, idx) => (
+        <figure class={idx === images.length - 1 ? 'sm:col-span-2 !my-0' : '!my-0'}>
+          <img src={i.src} alt={`${i.alt}, ${i.lens} on ${i.film}`} class="w-full rounded-lg" loading={idx < 2 ? 'eager' : 'lazy'} />
+          <figcaption>{i.caption}. <a href={`/lenses/${i.lensSlug}/`}>{i.lens}</a>, {i.film}.</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="by-lens">
+    <h2>By Lens</h2>
+    <ul class="dash">
+      <li><a href="/lenses/105mm-f2-4/">105mm f/2.4</a>: waterway at dawn, Sullivan's Island fog, croquet, portrait</li>
+      <li><a href="/lenses/75mm-f4-5/">75mm f/4.5</a>: Boneyard Beach</li>
+      <li><a href="/lenses/55mm-f4/">55mm f/4</a>: beach at sunset</li>
+      <li><a href="/lenses/45mm-f4/">45mm f/4</a>: driftwood and sun</li>
+      <li><a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a>: poolside</li>
+    </ul>
+  </section>
+</GuideLayout>

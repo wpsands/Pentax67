@@ -1,0 +1,122 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'controls', label: 'Controls' },
+  { id: 'battery', label: 'Battery' },
+  { id: 'loading-film', label: 'Loading film' },
+  { id: 'metering', label: 'Metering' },
+  { id: 'mirror-lockup', label: 'Using mirror lockup' },
+  { id: 'handheld', label: 'Handheld shooting' },
+  { id: 'tripod', label: 'Tripod shooting' },
+  { id: 'focusing', label: 'Focusing' },
+  { id: 'flash', label: 'Flash' },
+  { id: 'cold-weather', label: 'Cold weather' },
+  { id: 'original-manual', label: 'Original manuals' },
+];
+
+const faq = [
+  { q: 'How do you load film in a Pentax 67?', a: 'Open the back with the latch on the lower left. Pull out the left spool knob, insert the fresh roll, and thread the backing paper across the film gate into the take-up spool on the right. Wind until the START arrow lines up with the 120 start mark, close the back, and advance until the counter reads 1. Make sure the 120/220 selector and the pressure plate both match your film.' },
+  { q: 'How do you use mirror lockup on the Pentax 67?', a: 'Set the mirror lockup switch, press the release once to raise the mirror, wait a second or two for vibration to settle, then press again to make the exposure. Use a cable release on a tripod.' },
+  { q: 'Why will my Pentax 67 shutter not fire?', a: 'Common causes: the film has not been advanced, there is no film loaded and the counter is at the start position, the battery is weak, or the mirror is locked up and waiting for the second press. See the troubleshooting guide for the rest.' },
+  { q: 'What is the slowest shutter speed for handholding a Pentax 67?', a: 'Plan on 1/125s or faster with the 105mm. Some people get sharp frames at 1/60s with good technique and mirror lockup.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Manual: How to Use the 6x7 and 67"
+  description="A practical Pentax 67 and 6x7 manual: controls, battery, loading 120 film, metering, mirror lockup, handheld and tripod technique, focusing, flash sync, and where to find the original Pentax manuals."
+  h1="Pentax 67 Manual: How to Use the 6x7 and 67"
+  sections={sections}
+  faq={faq}
+  related={['troubleshooting', 'film', 'viewfinders', 'specs']}
+  guide="manual"
+>
+  <Fragment slot="answer">
+    <p>Put a fresh 6V 4SR44 battery in the body, load 120 film with the 120/220 selector and pressure plate set to 120, and set shutter speed on the dial at the top left. Advance with the lever on the right, then shoot. On a tripod, use mirror lockup and a cable release. Handheld, stay at 1/125s or faster.</p>
+  </Fragment>
+
+  <section id="controls">
+    <h2>Controls</h2>
+    <p>The Pentax 67 is laid out like a large 35mm SLR, with one big difference: the shutter speed dial is on the top left.</p>
+    <ul class="dash">
+      <li><strong>Top left:</strong> shutter speed dial (1s to 1/1000s and B). With the TTL prism fitted, you turn it through the prism's knurled ring.</li>
+      <li><strong>Top right:</strong> shutter release (threaded for a cable release) and the film advance lever.</li>
+      <li><strong>Front right, below the release:</strong> the mirror reset button, used to finish a shutter cycle that stopped partway (usually because of a weak battery).</li>
+      <li><strong>Body side:</strong> mirror lockup switch on bodies made from 1976 on.</li>
+      <li><strong>Left of the mirror box:</strong> lens release.</li>
+      <li><strong>Lower left:</strong> film door latch.</li>
+      <li><strong>Right side and pressure plate:</strong> 120/220 selector. Set both to the film you load.</li>
+      <li><strong>Finder bay:</strong> press the two buttons at the sides to remove the finder.</li>
+    </ul>
+  </section>
+
+  <section id="battery">
+    <h2>Battery</h2>
+    <p>The 6x7 and 67 take one 6V 4SR44 (PX28) battery in the body. It times the shutter and powers the TTL prism, so the camera needs it to shoot. If the battery is weak, the mirror can rise and stay up without completing the exposure. Replace the battery, then press the mirror reset button to finish the cycle. Carry a spare. More in <a href="/specs/#battery">specs</a>.</p>
+  </section>
+
+  <section id="loading-film">
+    <h2>Loading Film</h2>
+    <ol class="steps">
+      <li>Set the 120/220 selector to 120 and check that the pressure plate is in the 120 position.</li>
+      <li>Open the back with the latch on the lower left.</li>
+      <li>Twist and pull out the spool knob on the left, drop in the fresh roll, and push the knob back in. The empty take-up spool goes on the right.</li>
+      <li>Pull the backing paper across the film gate and thread the leader into the slot in the take-up spool.</li>
+      <li>Advance the paper until the START arrow on the backing paper lines up with the start mark for 120 film above the film gate.</li>
+      <li>Close the back and work the advance lever until the counter reads 1. You will feel resistance when the film is tensioned.</li>
+    </ol>
+    <p>Take your time. A misloaded roll costs ten frames. If the counter is not advancing or the lever feels loose, open the back and reload. After the last frame, keep advancing until the backing paper is fully wound, then unload in subdued light.</p>
+  </section>
+
+  <section id="metering">
+    <h2>Metering</h2>
+    <p>The TTL prism is center-weighted. Point the center at the most important tone (skin for portraits, the brightest area you want detail in for landscapes), set the exposure, and recompose. For high-contrast scenes, meter shadows and highlights separately and split the difference, or meter the shadows and let the highlights go when shooting negative film.</p>
+    <p>With the waist-level finder you need a handheld meter. The Sekonic L-308X is compact and reliable, and phone apps such as Lightmeter are good enough for negative film. Incident metering (holding the meter at the subject, pointed at the camera) is usually more reliable than reflective metering because backlight and dark backgrounds do not fool it.</p>
+    <p>Sunny 16 is a useful check: in full sun, f/16 at 1/(film speed). For 400 film that is f/16 at 1/500s, the nearest speed to 1/400s.</p>
+  </section>
+
+  <section id="mirror-lockup">
+    <h2>Using Mirror Lockup</h2>
+    <p>The mirror is large enough to shake the camera, especially between 1/8s and 1/30s. Mirror lockup removes that shake from the exposure.</p>
+    <ol class="steps">
+      <li>Compose and focus.</li>
+      <li>Set the mirror lockup switch.</li>
+      <li>Press the release once. The mirror rises and the viewfinder goes dark.</li>
+      <li>Wait one to two seconds for the vibration to settle.</li>
+      <li>Press the release again (with a cable release on a tripod) to make the exposure.</li>
+    </ol>
+    <p>The original 1969 6x7 has no mirror lockup. See <a href="/versions/#mlu-vs-non-mlu">MLU vs non-MLU</a>.</p>
+  </section>
+
+  <section id="handheld">
+    <h2>Handheld Shooting</h2>
+    <p>With a prism and the 105mm the camera weighs about 2.5 kg (5.5 lb). It is shootable handheld at 1/125s or faster. Some experienced shooters get sharp frames at 1/60s, but do not count on it at first.</p>
+    <p>Brace your elbows against your body. Support the lens from below with your left hand instead of gripping the body. Breathe out slowly and squeeze the release. The camera's mass helps damp small tremors. A wooden grip makes a large difference; see <a href="/accessories/">accessories</a>.</p>
+  </section>
+
+  <section id="tripod">
+    <h2>Tripod Shooting</h2>
+    <p>This is where the Pentax 67 does its best work. With mirror lockup and a cable release on a solid tripod, the resolution is excellent. A light travel tripod will shake under this camera. Use legs and a head rated for at least 7 kg (15 lb). A ball head with an Arca-Swiss plate works well; some landscape shooters prefer a geared head.</p>
+  </section>
+
+  <section id="focusing">
+    <h2>Focusing</h2>
+    <p>The standard screen has a microprism center. It snaps in and out of focus clearly with fast lenses but dims and gets harder to read with lenses slower than about f/4.5. Focus on the plain ground glass around it when the microprism goes dark. A brighter aftermarket screen or the 2× eyepiece magnifier helps. At $2–3 per frame, nailing focus is worth the effort. More in <a href="/viewfinders/#screens">focusing screens</a>.</p>
+  </section>
+
+  <section id="flash">
+    <h2>Flash</h2>
+    <p>The body syncs with flash at 1/30s or slower. That is fine indoors but too slow for daylight fill. The <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> and 165mm f/4 LS leaf-shutter lenses sync at all of their speeds: set the body to 1/8s, set the speed on the lens, and connect the flash to the lens. The Pentax wooden grip has a cold shoe for a flash.</p>
+  </section>
+
+  <section id="cold-weather">
+    <h2>Cold Weather</h2>
+    <p>Batteries lose voltage in the cold, and a weak battery stops the shutter. Keep the camera under your jacket between shots and carry a spare battery in an inside pocket. Pentax sold a cold-weather battery holder that runs the battery on a cord from a warm pocket. Old lubricant also thickens in the cold, which is one more reason to get a <a href="/repair/">CLA</a>.</p>
+  </section>
+
+  <section id="original-manual">
+    <h2>Original Pentax Manuals</h2>
+    <p>Scans of the original Pentax 6x7, 67, and 67II instruction manuals are hosted in free camera-manual libraries such as <a href="https://www.butkus.org/chinon/pentax.htm" rel="noopener" target="_blank">Mike Butkus's Pentax manual library</a>, which has the <a href="https://www.butkus.org/chinon/pentax/pentax_67/pentax_67.htm" rel="noopener" target="_blank">Pentax 67 manual</a>. The original manuals also cover lenses such as the leaf-shutter LS lenses, and they are worth reading for the exact control positions on your body.</p>
+  </section>
+</GuideLayout>

@@ -1,0 +1,67 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'color-negative', label: 'Color negative' },
+  { id: 'black-and-white', label: 'Black and white' },
+  { id: 'slide', label: 'Slide film' },
+  { id: 'cost', label: 'Cost per frame' },
+];
+
+const faq = [
+  { q: 'What is the best film for the Pentax 67?', a: 'Kodak Portra 400 for color and Ilford HP5 Plus 400 for black and white. Both have wide exposure latitude and look excellent on a 6x7 negative.' },
+  { q: 'How many shots do you get on a roll in the Pentax 67?', a: 'Ten frames on 120 film. 220 gives 20 frames (21 on the 1969 original), but 220 film is very hard to find now.' },
+  { q: 'Does the Pentax 67 take 35mm film?', a: 'No. It takes 120 and 220 medium format roll film only.' },
+];
+---
+
+<GuideLayout
+  title="Best Film for the Pentax 67: Color, Black and White, and Slide"
+  description="The best 120 film stocks for the Pentax 67 and 6x7: Portra 400, Portra 160, Ektar 100, Gold 200, HP5, Delta 100, Tri-X, FP4, Provia, Velvia, and Ektachrome. With cost per frame."
+  h1="Best Film for the Pentax 67"
+  sections={sections}
+  faq={faq}
+  related={['manual', 'sample-images', 'lenses', 'accessories']}
+  guide="film"
+>
+  <Fragment slot="answer">
+    <p>Start with <strong>Kodak Portra 400</strong> for color and <strong>Ilford HP5 Plus 400</strong> for black and white. The Pentax 67 shoots 120 film, 10 frames per roll, so each frame costs about $1.50–3.00 with processing. Use Ektar 100 for saturated landscapes and Provia 100F or Velvia 50 for slides.</p>
+  </Fragment>
+
+  <p>The Pentax 67 takes 120 and 220 roll film. 220 is close to extinct, so plan on 120 and 10 frames per roll. Medium format negatives have so much area that even budget stocks look good at 6x7, so pick film for its look and latitude rather than grain.</p>
+
+  <section id="color-negative">
+    <h2>Color Negative</h2>
+    <ul class="plain">
+      <li><strong>Kodak Portra 400:</strong> the default choice. Good skin tones, very wide exposure latitude (overexpose by a stop for the best results), and fine grain. If you only shoot one color stock, make it this one.</li>
+      <li><strong>Kodak Portra 160:</strong> finer grain and lower speed, for bright light and tripod work. Slightly cooler than Portra 400.</li>
+      <li><strong>Kodak Ektar 100:</strong> saturated and very fine grained. Good for landscapes. Less forgiving of overexposure than Portra; expose accurately.</li>
+      <li><strong>Kodak Gold 200:</strong> the budget option. Warmer and a little grainier, and cheaper per roll than Portra, which adds up while you are learning.</li>
+    </ul>
+  </section>
+
+  <section id="black-and-white">
+    <h2>Black and White</h2>
+    <ul class="plain">
+      <li><strong>Ilford HP5 Plus 400:</strong> versatile, pushes well to 800 or 1600. Grain is barely visible at 400 in 6x7.</li>
+      <li><strong>Ilford Delta 100:</strong> fine-grained, high detail. Good for landscapes and architecture on a tripod.</li>
+      <li><strong>Kodak Tri-X 400:</strong> the classic black and white look, with an organic grain structure.</li>
+      <li><strong>Ilford FP4 Plus 125:</strong> very fine grain and a long tonal range. Rewards careful exposure and development.</li>
+    </ul>
+  </section>
+
+  <section id="slide">
+    <h2>Slide Film</h2>
+    <ul class="plain">
+      <li><strong>Fujifilm Provia 100F:</strong> fine grain and accurate color. Slide film has almost no exposure latitude, so meter carefully.</li>
+      <li><strong>Fujifilm Velvia 50:</strong> very saturated. Best for landscapes, and very unforgiving of exposure errors.</li>
+      <li><strong>Kodak Ektachrome E100:</strong> slightly warmer than Provia, with excellent quality.</li>
+    </ul>
+    <div class="callout"><p><strong class="text-warm">On 6x7 slides:</strong> a well-exposed 6x7 transparency on a light table is worth seeing at least once, even if you normally shoot negative film.</p></div>
+  </section>
+
+  <section id="cost">
+    <h2>Cost per Frame</h2>
+    <p>With 10 frames per roll, each frame costs about $1.50–3.00 once you add processing and scanning. That is the main running cost of the system. Slow down, meter carefully, and use <a href="/manual/#mirror-lockup">mirror lockup</a> on a tripod so fewer frames go to waste.</p>
+  </section>
+</GuideLayout>

@@ -1,0 +1,31 @@
+---
+import { guides, lensPages } from '../data/site';
+
+interface Props { slugs: string[] }
+const { slugs } = Astro.props;
+
+const items = slugs
+  .map((s) => {
+    if (s.startsWith('lenses/')) {
+      const l = lensPages.find((x) => `lenses/${x.slug}` === s);
+      return l && { href: `/${s}/`, title: `${l.short} review`, blurb: l.verdict };
+    }
+    const g = guides.find((x) => x.slug === s);
+    return g && { href: `/${g.slug}/`, title: g.title, blurb: g.blurb };
+  })
+  .filter(Boolean) as { href: string; title: string; blurb: string }[];
+---
+
+{items.length > 0 && (
+  <section class="mt-20" aria-labelledby="related-heading" data-track="related">
+    <h2 id="related-heading">Keep reading</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {items.map((i) => (
+        <a href={i.href} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
+          <span class="block font-serif text-lg text-slate-100">{i.title}</span>
+          <span class="block mt-1 text-sm text-slate-400">{i.blurb}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
