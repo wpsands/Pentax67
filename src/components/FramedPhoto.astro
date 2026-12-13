@@ -29,7 +29,7 @@ const srcset = (ext: string) => `${base}-800.${ext} 800w, ${base}-full.${ext} ${
     />
   </picture>
   <figcaption>
-    <span>Pentax 6x7 · {photo.film}</span>
+    <span>{photo.lens ? `${photo.lens} · ${photo.film}` : `Pentax 6x7 · ${photo.film}`}</span>
     <span>{photo.place}</span>
   </figcaption>
 </figure>
