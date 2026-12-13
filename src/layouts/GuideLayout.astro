@@ -98,7 +98,7 @@ const fmt = (d: string) =>
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} type="article" image={image} imageAlt={imageAlt} pageType={pageType} guide={guide}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-8 lg:py-14">
+  <main id="main" class="block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-8 lg:py-14">
     <div class="lg:flex gap-12">
       <TableOfContents sections={allSections} />
 
@@ -116,7 +116,7 @@ const fmt = (d: string) =>
           <p class="edge-label text-safelight mb-2 sm:mb-3">Pentax 67 Guide · 120 film · 6×7</p>
           <h1>{h1}</h1>
           <p class="mt-2 sm:mt-4 text-sm font-sans text-mute">
-            By <a href="/about/" rel="author" class="text-ink-soft hover:text-safelight no-underline">Page Sands</a>, Pentax 6x7 shooter in Charleston, SC · Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
+            By <a href="/about/" rel="author" class="text-ink-soft hover:text-safelight underline decoration-rule underline-offset-[3px]">Page Sands</a>, Pentax 6x7 shooter in Charleston, SC · Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
           </p>
         </header>
 
@@ -145,5 +145,5 @@ const fmt = (d: string) =>
         <AuthorBox />
       </article>
     </div>
-  </div>
+  </main>
 </BaseLayout>

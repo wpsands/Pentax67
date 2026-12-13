@@ -1,14 +1,8 @@
 ---
-// PostHog + Plausible. PostHog captures pageviews, page leaves, autocapture,
-// and Core Web Vitals, plus the custom engagement events below.
+// PostHog captures pageviews, page leaves, autocapture, and Core Web Vitals,
+// plus the custom engagement events below. (The Plausible script was removed on
+// 2026-12-13: its script URL returned 404, so it recorded nothing.)
 ---
-
-<!-- Privacy-friendly analytics by Plausible -->
-<script async src="https://plausible.io/js/pa-6Wlb78sj5KyEyr44zlTjK.js"></script>
-<script is:inline>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init()
-</script>
 
 <!-- PostHog analytics -->
 <script is:inline>
