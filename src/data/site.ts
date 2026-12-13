@@ -2,7 +2,7 @@ export const siteUrl = 'https://pentax67guide.com';
 export const siteName = 'Pentax 67 Guide';
 export const authorId = `${siteUrl}/#page-sands`;
 export const defaultOgImage = '/images/og-pentax-67-guide.jpg';
-export const lastUpdated = '2026-12-07';
+export const lastUpdated = '2026-12-13';
 
 export const author = {
   '@context': 'https://schema.org',
@@ -60,22 +60,26 @@ export interface Lens {
   price?: string;
   verdict: string;
   priority?: number; // purchase priority for the ranked list
+  use: string; // one-line use case for the ranked table
+  weight: string;
+  filter: string;
+  siblings: [string, string]; // slugs of two related lens pages
 }
 
 export const lensPages: Lens[] = [
-  { slug: '105mm-f2-4', name: 'SMC Pentax 67 105mm f/2.4', short: '105mm f/2.4', equiv: '≈ 50mm', type: 'Standard', price: '$400–700', verdict: 'Buy this first.', priority: 1 },
-  { slug: '75mm-f4-5', name: 'SMC Pentax 67 75mm f/4.5', short: '75mm f/4.5', equiv: '≈ 36mm', type: 'Wide-normal', price: '$100–200', verdict: 'The second lens to buy. Absurd value.', priority: 2 },
-  { slug: '165mm-f2-8', name: 'SMC Pentax 67 165mm f/2.8', short: '165mm f/2.8', equiv: '≈ 79mm', type: 'Portrait telephoto', verdict: 'Premium portrait lens.', priority: 3 },
-  { slug: '90mm-f2-8', name: 'SMC Pentax 67 90mm f/2.8 (and 90mm f/2.8 LS)', short: '90mm f/2.8', equiv: '≈ 43mm', type: 'Standard', verdict: 'Closer-focusing alternative to the 105mm. LS version for flash.', priority: 4 },
-  { slug: '55mm-f4', name: 'SMC Pentax 67 55mm f/4', short: '55mm f/4', equiv: '≈ 26mm', type: 'Wide angle', verdict: 'The wide angle most kits need.', priority: 5 },
-  { slug: '135mm-f4-macro', name: 'SMC Pentax 67 135mm f/4 Macro', short: '135mm f/4 Macro', equiv: '≈ 65mm', type: 'Macro', verdict: 'Excellent if close-up work is your thing.', priority: 6 },
-  { slug: '45mm-f4', name: 'SMC Pentax 67 45mm f/4', short: '45mm f/4', equiv: '≈ 22mm', type: 'Ultra-wide', verdict: 'Specialized. Buy only if you need ultra-wide.', priority: 7 },
-  { slug: '200mm-f4', name: 'SMC Pentax 67 200mm f/4', short: '200mm f/4', equiv: '≈ 96mm', type: 'Telephoto', verdict: 'Good if you need reach.', priority: 8 },
-  { slug: '120mm-f3-5-soft', name: 'SMC Pentax 67 Soft 120mm f/3.5', short: '120mm f/3.5 Soft', equiv: '≈ 58mm', type: 'Soft focus', price: '$130–250', verdict: 'A specialty portrait and glow lens.' },
-  { slug: '165mm-f4-ls', name: 'SMC Pentax 67 LS 165mm f/4', short: '165mm f/4 LS', equiv: '≈ 79mm', type: 'Leaf-shutter telephoto', price: '$300–500', verdict: 'The portrait lens for flash at up to 1/500s.' },
-  { slug: '300mm-f4', name: 'SMC Pentax 67 300mm f/4 (and ED [IF])', short: '300mm f/4', equiv: '≈ 144mm', type: 'Telephoto', price: '$100–250 ($850–1,500 for ED [IF])', verdict: 'Cheap long reach; 5 m close focus.' },
-  { slug: '400mm-f4', name: 'Pentax 67 400mm f/4 (Takumar and M* ED [IF])', short: '400mm f/4', equiv: '≈ 192mm', type: 'Telephoto', price: '$250–600 (Takumar)', verdict: 'Specialist tripod telephoto.' },
-  { slug: '35mm-fisheye', name: 'SMC Pentax 67 Fish-Eye 35mm f/4.5', short: '35mm f/4.5 Fisheye', equiv: '≈ 17mm (fisheye)', type: 'Fisheye', verdict: 'A specialty lens. Rent before you buy.' },
+  { slug: '105mm-f2-4', name: 'SMC Pentax 67 105mm f/2.4', short: '105mm f/2.4', equiv: '≈ 50mm', type: 'Standard', price: '$400–700', verdict: 'Buy this first.', priority: 1, use: 'Everyday, portraits', weight: '590 g', filter: '67mm', siblings: ['90mm-f2-8', '165mm-f2-8'] },
+  { slug: '75mm-f4-5', name: 'SMC Pentax 67 75mm f/4.5', short: '75mm f/4.5', equiv: '≈ 36mm', type: 'Wide-normal', price: '$100–200', verdict: 'The second lens to buy. Absurd value.', priority: 2, use: 'Wide-normal, travel', weight: '560 g', filter: '82mm', siblings: ['55mm-f4', '105mm-f2-4'] },
+  { slug: '165mm-f2-8', name: 'SMC Pentax 67 165mm f/2.8', short: '165mm f/2.8', equiv: '≈ 79mm', type: 'Portrait telephoto', verdict: 'Premium portrait lens.', priority: 3, use: 'Head-and-shoulders portraits', weight: '830 g', filter: '67mm', siblings: ['105mm-f2-4', '165mm-f4-ls'] },
+  { slug: '90mm-f2-8', name: 'SMC Pentax 67 90mm f/2.8 (and 90mm f/2.8 LS)', short: '90mm f/2.8', equiv: '≈ 43mm', type: 'Standard', verdict: 'Closer-focusing alternative to the 105mm. LS version for flash.', priority: 4, use: 'Close portraits, flash (LS)', weight: '480 g (LS 610 g)', filter: '67mm', siblings: ['105mm-f2-4', '75mm-f4-5'] },
+  { slug: '55mm-f4', name: 'SMC Pentax 67 55mm f/4', short: '55mm f/4', equiv: '≈ 26mm', type: 'Wide angle', verdict: 'The wide angle most kits need.', priority: 5, use: 'Landscape, architecture', weight: '725 g', filter: '77mm', siblings: ['45mm-f4', '75mm-f4-5'] },
+  { slug: '135mm-f4-macro', name: 'SMC Pentax 67 135mm f/4 Macro', short: '135mm f/4 Macro', equiv: '≈ 65mm', type: 'Macro', verdict: 'Excellent if close-up work is your thing.', priority: 6, use: 'Close-up, tight portraits', weight: '620 g', filter: '67mm', siblings: ['105mm-f2-4', '165mm-f2-8'] },
+  { slug: '45mm-f4', name: 'SMC Pentax 67 45mm f/4', short: '45mm f/4', equiv: '≈ 22mm', type: 'Ultra-wide', verdict: 'Specialized. Buy only if you need ultra-wide.', priority: 7, use: 'Ultra-wide landscape', weight: '485 g', filter: '82mm', siblings: ['55mm-f4', '35mm-fisheye'] },
+  { slug: '200mm-f4', name: 'SMC Pentax 67 200mm f/4', short: '200mm f/4', equiv: '≈ 96mm', type: 'Telephoto', verdict: 'Good if you need reach.', priority: 8, use: 'Compressed landscape, reach', weight: '795 g', filter: '77mm', siblings: ['165mm-f2-8', '300mm-f4'] },
+  { slug: '120mm-f3-5-soft', name: 'SMC Pentax 67 Soft 120mm f/3.5', short: '120mm f/3.5 Soft', equiv: '≈ 58mm', type: 'Soft focus', price: '$130–250', verdict: 'A specialty portrait and glow lens.', use: 'Soft-focus portraits', weight: '520 g', filter: '77mm', siblings: ['105mm-f2-4', '165mm-f2-8'] },
+  { slug: '165mm-f4-ls', name: 'SMC Pentax 67 LS 165mm f/4', short: '165mm f/4 LS', equiv: '≈ 79mm', type: 'Leaf-shutter telephoto', price: '$300–500', verdict: 'The portrait lens for flash at up to 1/500s.', use: 'Portraits with flash', weight: '780 g', filter: '77mm', siblings: ['165mm-f2-8', '90mm-f2-8'] },
+  { slug: '300mm-f4', name: 'SMC Pentax 67 300mm f/4 (and ED [IF])', short: '300mm f/4', equiv: '≈ 144mm', type: 'Telephoto', price: '$100–250 ($850–1,500 for ED [IF])', verdict: 'Cheap long reach; 5 m close focus.', use: 'Long telephoto', weight: '≈ 1,430 g', filter: '82mm', siblings: ['200mm-f4', '400mm-f4'] },
+  { slug: '400mm-f4', name: 'Pentax 67 400mm f/4 (Takumar and M* ED [IF])', short: '400mm f/4', equiv: '≈ 192mm', type: 'Telephoto', price: '$250–600 (Takumar)', verdict: 'Specialist tripod telephoto.', use: 'Wildlife, distant subjects', weight: '2,570 g (Takumar)', filter: '77mm rear (Takumar)', siblings: ['300mm-f4', '200mm-f4'] },
+  { slug: '35mm-fisheye', name: 'SMC Pentax 67 Fish-Eye 35mm f/4.5', short: '35mm f/4.5 Fisheye', equiv: '≈ 17mm (fisheye)', type: 'Fisheye', verdict: 'A specialty lens. Rent before you buy.', use: 'Fisheye, creative', weight: '900 g', filter: 'Built-in', siblings: ['45mm-f4', '55mm-f4'] },
 ];
 
 export const lensBySlug = (slug: string) => lensPages.find((l) => l.slug === slug);

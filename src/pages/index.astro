@@ -4,6 +4,7 @@ import { guides, siteUrl, siteName, authorId } from '../data/site';
 
 const sections = [
   { id: 'key-facts', label: 'Key facts' },
+  { id: 'price', label: 'Price' },
   { id: 'guides', label: 'All guides' },
   { id: 'versions-brief', label: 'Versions in brief' },
   { id: 'lenses-brief', label: 'Lenses in brief' },
@@ -15,6 +16,7 @@ const sections = [
 const faq = [
   { q: 'Is the Pentax 67 worth it in 2026?', a: 'Yes, if you want large negatives with SLR handling. For about $1,000 in body and lens you get 6x7 negatives and one of the best lens lineups in medium format. The trade-offs are weight, 10 frames per roll, and a CLA on most used bodies.' },
   { q: 'What is the difference between the Pentax 6x7 and 67?', a: 'Mostly the name. The camera was renamed from 6x7 to 67 around 1989–1990 with cosmetic changes and reliability fixes to the film transport. A 6x7 with mirror lockup works the same way as a Pentax 67.' },
+  { q: 'How much does a Pentax 67 cost?', a: 'A used body costs $350–800 for a 6x7 with mirror lockup or a Pentax 67, and $1,500–2,500 for a 67II. Add $400–700 for the 105mm f/2.4, $150–400 for a TTL prism, and $250–400 for a CLA. A full starter kit with grip, strap, and cable release runs about $1,220–2,470.' },
   { q: 'How much does a Pentax 67 weigh?', a: 'About 1.3 kg (2.9 lb) for the body, and 2.3–2.5 kg (5.1–5.5 lb) with a prism and the 105mm f/2.4.' },
   { q: 'What battery does the Pentax 67 use?', a: 'One 6V 4SR44 (PX28) battery in the body. It times the shutter and powers the TTL prism, so the camera needs it to shoot. The 67II takes two CR123A batteries and also needs them to operate.' },
   { q: 'What is the best Pentax 67 lens?', a: 'The SMC Pentax 67 105mm f/2.4. It is sharp wide open with smooth backgrounds, and it is the lens most people buy the camera for.' },
@@ -62,8 +64,8 @@ const legacyAnchors: Record<string, string> = {
 ---
 
 <GuideLayout
-  title="Pentax 67 (6x7) Guide: Versions, Lenses, Prices, Repair"
-  description="The complete Pentax 67 and Pentax 6x7 guide from a working shooter: every version compared, every lens reviewed, specs and weight, how to use it, film, troubleshooting, CLA and repair, and what to pay."
+  title="Pentax 67 Guide (2026): Which to Buy, Lenses, Prices"
+  description="The Pentax 67 guide from a working shooter. Best body to buy ($350 to $800), the 105mm f/2.4, every lens ranked, CLA costs, and what to pay."
   h1="The Pentax 67 (6x7) Guide"
   sections={sections}
   faq={faq}
@@ -82,6 +84,19 @@ const legacyAnchors: Record<string, string> = {
   <Fragment slot="answer">
     <p>The Pentax 67 (originally the Pentax 6x7) is a medium format SLR made from 1969 to 2009. It shoots 56 × 70mm frames on 120 film, 10 per roll, and handles like a very large 35mm SLR. For most people the best buy is a <a href="/versions/">6x7 with mirror lockup or a Pentax 67</a> ($350–800) with the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> ($400–700), plus a <a href="/repair/">CLA</a> ($250–400).</p>
   </Fragment>
+
+  <nav aria-label="Start here" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8" data-track="home-start-here">
+    {[
+      ['Which body to buy', '6x7 vs 67 vs 67II, with prices', '/versions/#which-to-buy'],
+      ['Best lenses, ranked', 'Prices, weights, what to buy first', '/lenses/'],
+      ['What it costs', 'Body, lens, and CLA budget', '#price'],
+    ].map(([label, sub, href]) => (
+      <a href={href} class="block p-4 rounded-lg bg-dark-800 border border-warm/40 hover:border-warm no-underline transition-colors">
+        <span class="block font-sans font-semibold text-slate-100">{label} →</span>
+        <span class="block mt-1 text-xs text-slate-400">{sub}</span>
+      </a>
+    ))}
+  </nav>
 
   <figure class="!mt-0">
     <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Pentax_67_medium_format_SLR_camera.jpg" alt="Pentax 67 with 105mm f/2.4 lens, TTL metering prism, and wooden grip" class="w-full rounded-lg" loading="eager" fetchpriority="high" width="800" height="600" />
@@ -111,6 +126,25 @@ const legacyAnchors: Record<string, string> = {
         </a>
       ))}
     </div>
+  </section>
+
+  <section id="price">
+    <h2>Pentax 67 Price: What to Pay in 2026</h2>
+    <p>Used prices for the body only, in working condition:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Typical used price</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/versions/#asahi-pentax-6x7">Asahi Pentax 6x7</a> (no mirror lockup)</td><td>$300–600</td></tr>
+          <tr><td><a href="/versions/#6x7-mlu">Pentax 6x7 MLU</a> (best value)</td><td>$350–700</td></tr>
+          <tr><td><a href="/versions/#pentax-67">Pentax 67</a></td><td>$400–800</td></tr>
+          <tr><td><a href="/versions/#pentax-67ii">Pentax 67II</a></td><td>$1,500–2,500</td></tr>
+          <tr><td><a href="/lenses/105mm-f2-4/">105mm f/2.4</a> lens</td><td>$400–700</td></tr>
+          <tr><td><a href="/repair/">CLA</a> on a used body</td><td>$250–400</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A realistic starter kit (6x7 MLU or 67, 105mm f/2.4, TTL prism, grip, strap, cable release, and a CLA) runs $1,220–2,470. The <a href="/buying-guide/">buying guide</a> covers where to buy and what to check before you pay.</p>
   </section>
 
   <section id="guides">

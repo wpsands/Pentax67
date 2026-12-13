@@ -27,8 +27,9 @@ const specRows: [string, string][] = [
   ['Fits', 'Every Pentax 6x7, 67, and 67II body'],
 ];
 
-const others = lensPages.filter((l) => l.slug !== slug).slice(0, 3).map((l) => `lenses/${l.slug}`);
-const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections];
+const siblings = lens.siblings.map((s) => lensBySlug(s)!).filter(Boolean);
+const others = ['lenses', ...lens.siblings.map((s) => `lenses/${s}`)];
+const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections, { id: 'compare-lenses', label: 'Compare all lenses' }];
 ---
 
 <GuideLayout
@@ -38,7 +39,7 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections];
   sections={allSections}
   crumbs={[{ name: 'Lenses', path: '/lenses/' }]}
   faq={faq}
-  related={related ?? ['lenses', ...others]}
+  related={related ?? others}
   image={image}
   imageAlt={imageAlt}
   pageType="lens"
@@ -46,6 +47,10 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections];
   about={{ '@type': 'Thing', name: lens.name, description: `${lens.type} lens for the Pentax 67 medium format system.` }}
 >
   <Fragment slot="answer"><slot name="answer" /></Fragment>
+
+  <p class="text-sm font-sans text-slate-400" data-track="lens-hub-intro">
+    One of {lensPages.length} lens reviews in the <a href="/lenses/">Pentax 67 lens guide</a>. Often compared with the <a href={`/lenses/${siblings[0].slug}/`}>{siblings[0].short}</a> and the <a href={`/lenses/${siblings[1].slug}/`}>{siblings[1].short}</a>.
+  </p>
 
   <section id="specs">
     <h2>Specs at a Glance</h2>
@@ -62,4 +67,17 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections];
   </section>
 
   <slot />
+
+  <section id="compare-lenses" data-track="lens-compare-footer">
+    <h2>Compare All Pentax 67 Lenses</h2>
+    <p>See how the {lens.short} stacks up against the rest of the system in the <a href="/lenses/">ranked Pentax 67 lens guide</a>, with used prices, weights, and filter sizes for every lens.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {siblings.map((s) => (
+        <a href={`/lenses/${s.slug}/`} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
+          <span class="block font-serif text-lg text-slate-100">{s.short}</span>
+          <span class="block mt-1 text-sm text-slate-400">{s.use}. {s.verdict}</span>
+        </a>
+      ))}
+    </div>
+  </section>
 </GuideLayout>

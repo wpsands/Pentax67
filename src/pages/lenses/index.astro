@@ -3,9 +3,9 @@ import GuideLayout from '../../layouts/GuideLayout.astro';
 import { lensPages, siteUrl } from '../../data/site';
 
 const sections = [
-  { id: 'ranked', label: 'Lenses ranked' },
+  { id: 'ranked', label: 'Best lenses, ranked' },
   { id: 'which-first', label: 'Which to buy first' },
-  { id: 'full-lineup', label: 'Full lineup' },
+  { id: 'full-lineup', label: 'Pentax 6x7 lens list' },
   { id: 'leaf-shutter', label: 'Leaf shutter (LS) lenses' },
   { id: 'takumar-vs-smc', label: 'Takumar vs SMC' },
   { id: 'digital', label: 'On digital cameras' },
@@ -26,10 +26,12 @@ const itemList = {
   '@type': 'ItemList',
   name: 'Pentax 67 lenses ranked by purchase priority',
   numberOfItems: ranked.length,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
   itemListElement: ranked.map((l, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: l.name,
+    description: `${l.use}. ${l.verdict}`,
     url: `${siteUrl}/lenses/${l.slug}/`,
   })),
 };
@@ -52,22 +54,31 @@ const itemList = {
   <p>The Pentax 67 has one of the largest lens lineups in medium format: primes from a 35mm fisheye to a 1000mm mirror lens, two zooms, shift and soft-focus lenses, macros, and two leaf-shutter lenses for flash. The optical quality is high across the range, and the common lenses are cheap compared with Hasselblad or Mamiya 7 glass.</p>
 
   <section id="ranked">
-    <h2>Pentax 67 Lenses Ranked</h2>
-    <p>Ranked by what most people should buy first. Equivalent focal lengths use a crop factor of about 0.48 (the diagonal of a 56 × 70mm frame compared with 35mm).</p>
-    <div class="table-wrap">
+    <h2>Best Pentax 67 Lenses</h2>
+    <p>Ranked by what most people should buy first. Equivalent focal lengths use a crop factor of about 0.48 (the diagonal of a 56 × 70mm frame compared with 35mm). Tap a lens for the full review.</p>
+    <div class="table-wrap" data-track="lens-ranked-table">
       <table>
-        <thead><tr><th>#</th><th>Lens</th><th>35mm equiv.</th><th>Verdict</th></tr></thead>
+        <thead><tr><th>#</th><th>Lens</th><th>Best for</th><th>Used price</th><th>Weight</th><th>Filter</th></tr></thead>
         <tbody>
           {ranked.map((l, i) => (
             <tr>
               <td>{i + 1}</td>
-              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a></td>
-              <td>{l.equiv}</td>
-              <td>{l.verdict}</td>
+              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-slate-500">{l.equiv}</span></td>
+              <td>{l.use}</td>
+              <td>{l.price ?? 'Varies'}</td>
+              <td>{l.weight}</td>
+              <td>{l.filter}</td>
             </tr>
           ))}
           {lensPages.filter((l) => !l.priority).map((l) => (
-            <tr><td>–</td><td><a href={`/lenses/${l.slug}/`}>{l.short}</a></td><td>{l.equiv}</td><td>{l.verdict}</td></tr>
+            <tr>
+              <td>–</td>
+              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-slate-500">{l.equiv}</span></td>
+              <td>{l.use}</td>
+              <td>{l.price ?? 'Varies'}</td>
+              <td>{l.weight}</td>
+              <td>{l.filter}</td>
+            </tr>
           ))}
         </tbody>
       </table>
@@ -77,8 +88,8 @@ const itemList = {
   <section id="which-first">
     <h2>Which Lenses to Buy First</h2>
     <ol class="steps">
-      <li><strong>The 105mm f/2.4.</strong> This lens defines the system. <a href="/lenses/105mm-f2-4/">Full review</a>.</li>
-      <li><strong>The 75mm f/4.5</strong> for wider work. At $100–200 it is the best value in medium format glass. <a href="/lenses/75mm-f4-5/">Full review</a>.</li>
+      <li><strong>The 105mm f/2.4 ($400–700).</strong> This lens defines the system. <a href="/lenses/105mm-f2-4/">Full review</a>.</li>
+      <li><strong>The 75mm f/4.5 ($100–200)</strong> for wider work. It is the best value in medium format glass. <a href="/lenses/75mm-f4-5/">Full review</a>.</li>
       <li><strong>For portraits,</strong> the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or the closer-focusing <a href="/lenses/90mm-f2-8/">90mm f/2.8</a>.</li>
       <li><strong>For landscapes and architecture,</strong> the <a href="/lenses/55mm-f4/">55mm f/4</a>.</li>
       <li><strong>Everything else is specialized.</strong> Buy it when your work calls for it.</li>
@@ -86,7 +97,7 @@ const itemList = {
   </section>
 
   <section id="full-lineup">
-    <h2>The Full Pentax 67 Lens Lineup</h2>
+    <h2>Pentax 6x7 Lens List: Every Focal Length</h2>
     <p>Most lenses exist in an early Takumar 6x7 or SMC Pentax 6x7 version and a later SMC Pentax 67 version. The table lists the focal lengths and maximum apertures that were made.</p>
     <div class="table-wrap">
       <table>
