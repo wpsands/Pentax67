@@ -21,9 +21,9 @@ const items = slugs
     <h2 id="related-heading">Keep reading</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {items.map((i) => (
-        <a href={i.href} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
-          <span class="block font-serif text-lg text-slate-100">{i.title}</span>
-          <span class="block mt-1 text-sm text-slate-400">{i.blurb}</span>
+        <a href={i.href} class="block p-5 rounded-lg bg-card border border-rule hover:border-ink no-underline transition-colors">
+          <span class="block font-serif text-lg text-ink">{i.title}</span>
+          <span class="block mt-1 text-sm text-mute">{i.blurb}</span>
         </a>
       ))}
     </div>

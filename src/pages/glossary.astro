@@ -37,9 +37,9 @@ const definedTermSet = {
     <h2>Terms</h2>
     <dl class="space-y-6">
       {terms.map((t) => (
-        <div id={t.id} class="border-l-2 border-warm/40 pl-5 scroll-mt-32">
-          <dt class="font-sans font-semibold text-slate-100 text-base">{t.term}</dt>
-          <dd class="mt-1 text-sm text-slate-400 leading-relaxed">{t.def} <a href={t.link}>More</a>.</dd>
+        <div id={t.id} class="border-l-2 border-safelight/40 pl-5 scroll-mt-32">
+          <dt class="font-sans font-semibold text-ink text-base">{t.term}</dt>
+          <dd class="mt-1 text-sm text-mute leading-relaxed">{t.def} <a href={t.link}>More</a>.</dd>
         </div>
       ))}
     </dl>

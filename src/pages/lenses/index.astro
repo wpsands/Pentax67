@@ -63,9 +63,9 @@ const itemList = {
           {ranked.map((l, i) => (
             <tr>
               <td>{i + 1}</td>
-              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-slate-500">{l.equiv}</span></td>
+              <td><span class="cell"><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-mute">{l.equiv}</span></span></td>
               <td>{l.use}</td>
-              <td>{l.price ?? 'Varies'}</td>
+              <td>{l.price ? <span class="price">{l.price}</span> : 'Varies'}</td>
               <td>{l.weight}</td>
               <td>{l.filter}</td>
             </tr>
@@ -73,9 +73,9 @@ const itemList = {
           {lensPages.filter((l) => !l.priority).map((l) => (
             <tr>
               <td>–</td>
-              <td><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-slate-500">{l.equiv}</span></td>
+              <td><span class="cell"><a href={`/lenses/${l.slug}/`}>{l.short}</a><span class="block text-xs text-mute">{l.equiv}</span></span></td>
               <td>{l.use}</td>
-              <td>{l.price ?? 'Varies'}</td>
+              <td>{l.price ? <span class="price">{l.price}</span> : 'Varies'}</td>
               <td>{l.weight}</td>
               <td>{l.filter}</td>
             </tr>
@@ -103,14 +103,14 @@ const itemList = {
       <table>
         <thead><tr><th>Group</th><th>Lenses</th></tr></thead>
         <tbody>
-          <tr><td class="font-semibold text-slate-200">Fisheye</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Wide angle</td><td><a href="/lenses/45mm-f4/">45mm f/4</a>, 55mm f/3.5 (Takumar), <a href="/lenses/55mm-f4/">55mm f/4</a>, 75mm f/2.8 AL, <a href="/lenses/75mm-f4-5/">75mm f/4.5</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Standard</td><td><a href="/lenses/90mm-f2-8/">90mm f/2.8</a>, <a href="/lenses/105mm-f2-4/">105mm f/2.4</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Telephoto</td><td>150mm f/2.8 (Takumar), <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, <a href="/lenses/200mm-f4/">200mm f/4</a>, <a href="/lenses/300mm-f4/">300mm f/4</a>, <a href="/lenses/400mm-f4/">400mm f/4</a>, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, 1000mm f/8 mirror</td></tr>
-          <tr><td class="font-semibold text-slate-200">Zoom</td><td>55–100mm f/4.5, 90–180mm f/5.6</td></tr>
-          <tr><td class="font-semibold text-slate-200">Leaf shutter</td><td><a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>, <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Macro and special</td><td>75mm f/4.5 Shift, 100mm f/4 Macro, <a href="/lenses/120mm-f3-5-soft/">120mm f/3.5 Soft</a>, <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td></tr>
-          <tr><td class="font-semibold text-slate-200">Converters</td><td>1.4× and 2× rear converters (the 1.4× does not fit the 165mm f/4 LS and the 2× disables its leaf shutter; neither suits the 500mm and longer lenses)</td></tr>
+          <tr><td class="font-semibold text-ink">Fisheye</td><td><a href="/lenses/35mm-fisheye/">35mm f/4.5</a></td></tr>
+          <tr><td class="font-semibold text-ink">Wide angle</td><td><a href="/lenses/45mm-f4/">45mm f/4</a>, 55mm f/3.5 (Takumar), <a href="/lenses/55mm-f4/">55mm f/4</a>, 75mm f/2.8 AL, <a href="/lenses/75mm-f4-5/">75mm f/4.5</a></td></tr>
+          <tr><td class="font-semibold text-ink">Standard</td><td><a href="/lenses/90mm-f2-8/">90mm f/2.8</a>, <a href="/lenses/105mm-f2-4/">105mm f/2.4</a></td></tr>
+          <tr><td class="font-semibold text-ink">Telephoto</td><td>150mm f/2.8 (Takumar), <a href="/lenses/165mm-f2-8/">165mm f/2.8</a>, <a href="/lenses/200mm-f4/">200mm f/4</a>, <a href="/lenses/300mm-f4/">300mm f/4</a>, <a href="/lenses/400mm-f4/">400mm f/4</a>, 500mm f/5.6, 600mm f/4, 800mm f/4 and f/6.7, 1000mm f/8 mirror</td></tr>
+          <tr><td class="font-semibold text-ink">Zoom</td><td>55–100mm f/4.5, 90–180mm f/5.6</td></tr>
+          <tr><td class="font-semibold text-ink">Leaf shutter</td><td><a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a>, <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a></td></tr>
+          <tr><td class="font-semibold text-ink">Macro and special</td><td>75mm f/4.5 Shift, 100mm f/4 Macro, <a href="/lenses/120mm-f3-5-soft/">120mm f/3.5 Soft</a>, <a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td></tr>
+          <tr><td class="font-semibold text-ink">Converters</td><td>1.4× and 2× rear converters (the 1.4× does not fit the 165mm f/4 LS and the 2× disables its leaf shutter; neither suits the 500mm and longer lenses)</td></tr>
         </tbody>
       </table>
     </div>

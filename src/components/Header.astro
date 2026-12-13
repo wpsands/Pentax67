@@ -13,11 +13,12 @@ const groups: { label: string; key: string }[] = [
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-dark-950/95 backdrop-blur-sm border-b border-warm/20" data-track="header">
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule" data-track="header">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-14 gap-6">
-      <a href={`${base}/`} class="font-serif text-lg text-slate-100 hover:text-warm no-underline shrink-0">
+      <a href={`${base}/`} class="flex items-baseline gap-2 font-serif text-lg font-semibold text-ink hover:text-safelight no-underline shrink-0">
         Pentax 67 Guide
+        <span class="edge-label text-safelight hidden sm:inline" aria-hidden="true">6×7</span>
       </a>
       <nav class="hidden lg:flex items-center gap-5 text-sm font-sans" aria-label="Main">
         {primary.map((slug) => {
@@ -25,18 +26,18 @@ const groups: { label: string; key: string }[] = [
           return (
             <a
               href={`${base}/${slug}/`}
-              class={`no-underline ${current === slug ? 'text-warm' : 'text-slate-400 hover:text-warm'}`}
+              class={`no-underline ${current === slug ? 'text-safelight' : 'text-mute hover:text-safelight'}`}
               aria-current={current === slug ? 'page' : undefined}
             >
               {g.nav}
             </a>
           );
         })}
-        <button id="menu-toggle-desktop" class="text-slate-400 hover:text-warm" aria-controls="site-menu" aria-expanded="false">All guides</button>
+        <button id="menu-toggle-desktop" class="text-mute hover:text-safelight" aria-controls="site-menu" aria-expanded="false">All guides</button>
       </nav>
       <button
         id="menu-toggle"
-        class="lg:hidden flex items-center gap-2 text-sm font-sans text-slate-300 hover:text-warm transition-colors"
+        class="lg:hidden flex items-center gap-2 text-sm font-sans text-ink-soft hover:text-safelight transition-colors"
         aria-controls="site-menu"
         aria-expanded="false"
       >
@@ -48,15 +49,15 @@ const groups: { label: string; key: string }[] = [
     </div>
   </div>
 
-  <div id="site-menu" class="hidden border-t border-dark-700 bg-dark-900 max-h-[80vh] overflow-y-auto" data-track="site-menu">
+  <div id="site-menu" class="hidden border-t border-rule bg-paper-deep max-h-[80vh] overflow-y-auto" data-track="site-menu">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-5 gap-6 text-sm font-sans">
       {groups.map(({ label, key }) => (
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-warm mb-2">{label}</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-safelight mb-2">{label}</p>
           <ul class="space-y-1">
-            {key === 'camera' && <li><a href={`${base}/`} class="text-slate-300 hover:text-warm no-underline">Guide home</a></li>}
+            {key === 'camera' && <li><a href={`${base}/`} class="text-ink-soft hover:text-safelight no-underline">Guide home</a></li>}
             {guides.filter((g) => g.group === key).map((g) => (
-              <li><a href={`${base}/${g.slug}/`} class="text-slate-300 hover:text-warm no-underline">{g.nav}</a></li>
+              <li><a href={`${base}/${g.slug}/`} class="text-ink-soft hover:text-safelight no-underline">{g.nav}</a></li>
             ))}
           </ul>
         </div>

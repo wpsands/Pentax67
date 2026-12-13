@@ -1,6 +1,8 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
 import { guides, siteUrl, siteName, authorId } from '../data/site';
+import { photos } from '../data/photos';
 
 const sections = [
   { id: 'key-facts', label: 'Key facts' },
@@ -85,23 +87,20 @@ const legacyAnchors: Record<string, string> = {
     <p>The Pentax 67 (originally the Pentax 6x7) is a medium format SLR made from 1969 to 2009. It shoots 56 × 70mm frames on 120 film, 10 per roll, and handles like a very large 35mm SLR. For most people the best buy is a <a href="/versions/">6x7 with mirror lockup or a Pentax 67</a> ($350–800) with the <a href="/lenses/105mm-f2-4/">105mm f/2.4</a> ($400–700), plus a <a href="/repair/">CLA</a> ($250–400).</p>
   </Fragment>
 
-  <nav aria-label="Start here" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8" data-track="home-start-here">
+  <nav aria-label="Start here" class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-8" data-track="home-start-here">
     {[
       ['Which body to buy', '6x7 vs 67 vs 67II, with prices', '/versions/#which-to-buy'],
       ['Best lenses, ranked', 'Prices, weights, what to buy first', '/lenses/'],
       ['What it costs', 'Body, lens, and CLA budget', '#price'],
     ].map(([label, sub, href]) => (
-      <a href={href} class="block p-4 rounded-lg bg-dark-800 border border-warm/40 hover:border-warm no-underline transition-colors">
-        <span class="block font-sans font-semibold text-slate-100">{label} →</span>
-        <span class="block mt-1 text-xs text-slate-400">{sub}</span>
+      <a href={href} class="block px-4 py-2.5 sm:p-4 rounded bg-card border border-safelight/40 hover:border-safelight no-underline transition-colors">
+        <span class="block font-sans font-semibold text-ink">{label} →</span>
+        <span class="hidden sm:block mt-1 text-xs text-mute">{sub}</span>
       </a>
     ))}
   </nav>
 
-  <figure class="!mt-0">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Pentax_67_medium_format_SLR_camera.jpg" alt="Pentax 67 with 105mm f/2.4 lens, TTL metering prism, and wooden grip" class="w-full rounded-lg" loading="eager" fetchpriority="high" width="800" height="600" />
-    <figcaption>The Pentax 67 with the 105mm f/2.4. <a href="https://commons.wikimedia.org/wiki/Category:Pentax_67">Wikimedia Commons</a>, CC BY-SA.</figcaption>
-  </figure>
+  <FramedPhoto photo={photos.shemCreek} eager class="!mt-0" />
 
   <p>The Pentax 67 is one of the best-known medium format cameras ever made. It pairs big 6x7 negatives with familiar SLR handling and one of the largest lens lineups in medium format. This guide is split into focused pages, so jump to the one you need below. Everything here comes from shooting a Pentax 6x7 in the South Carolina Lowcountry.</p>
 
@@ -120,9 +119,9 @@ const legacyAnchors: Record<string, string> = {
         ['Starter kit budget', '$1,220–2,470 including a CLA', '/buying-guide/#budget'],
         ['Flash sync', '1/30s (LS lenses sync at all speeds)', '/specs/#flash'],
       ].map(([k, v, href]) => (
-        <a href={href} class="block bg-dark-800 border border-dark-700 hover:border-warm/50 rounded-lg p-5 no-underline transition-colors" data-track="key-facts">
-          <span class="block text-xs font-sans font-semibold uppercase tracking-wider text-warm mb-1">{k}</span>
-          <span class="block text-slate-200 text-sm">{v}</span>
+        <a href={href} class="block bg-card border border-rule hover:border-ink rounded-lg p-5 no-underline transition-colors" data-track="key-facts">
+          <span class="block text-xs font-sans font-semibold uppercase tracking-wider text-safelight mb-1">{k}</span>
+          <span class="block text-ink text-sm">{v}</span>
         </a>
       ))}
     </div>
@@ -135,12 +134,12 @@ const legacyAnchors: Record<string, string> = {
       <table>
         <thead><tr><th>Item</th><th>Typical used price</th></tr></thead>
         <tbody>
-          <tr><td><a href="/versions/#asahi-pentax-6x7">Asahi Pentax 6x7</a> (no mirror lockup)</td><td>$300–600</td></tr>
-          <tr><td><a href="/versions/#6x7-mlu">Pentax 6x7 MLU</a> (best value)</td><td>$350–700</td></tr>
-          <tr><td><a href="/versions/#pentax-67">Pentax 67</a></td><td>$400–800</td></tr>
-          <tr><td><a href="/versions/#pentax-67ii">Pentax 67II</a></td><td>$1,500–2,500</td></tr>
-          <tr><td><a href="/lenses/105mm-f2-4/">105mm f/2.4</a> lens</td><td>$400–700</td></tr>
-          <tr><td><a href="/repair/">CLA</a> on a used body</td><td>$250–400</td></tr>
+          <tr><td><a href="/versions/#asahi-pentax-6x7">Asahi Pentax 6x7</a> (no mirror lockup)</td><td><span class="price">$300–600</span></td></tr>
+          <tr><td><a href="/versions/#6x7-mlu">Pentax 6x7 MLU</a> (best value)</td><td><span class="price">$350–700</span></td></tr>
+          <tr><td><a href="/versions/#pentax-67">Pentax 67</a></td><td><span class="price">$400–800</span></td></tr>
+          <tr><td><a href="/versions/#pentax-67ii">Pentax 67II</a></td><td><span class="price">$1,500–2,500</span></td></tr>
+          <tr><td><a href="/lenses/105mm-f2-4/">105mm f/2.4</a> lens</td><td><span class="price">$400–700</span></td></tr>
+          <tr><td><a href="/repair/">CLA</a> on a used body</td><td><span class="price">$250–400</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -154,9 +153,9 @@ const legacyAnchors: Record<string, string> = {
         <h3 class="!mt-6">{label}</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-track="home-guides">
           {guides.filter((g) => g.group === key).map((g) => (
-            <a href={`/${g.slug}/`} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
-              <span class="block font-serif text-lg text-slate-100">{g.title}</span>
-              <span class="block mt-1 text-sm text-slate-400">{g.blurb}</span>
+            <a href={`/${g.slug}/`} class="block p-5 rounded-lg bg-card border border-rule hover:border-ink no-underline transition-colors">
+              <span class="block font-serif text-lg text-ink">{g.title}</span>
+              <span class="block mt-1 text-sm text-mute">{g.blurb}</span>
             </a>
           ))}
         </div>

@@ -48,7 +48,7 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections, {
 >
   <Fragment slot="answer"><slot name="answer" /></Fragment>
 
-  <p class="text-sm font-sans text-slate-400" data-track="lens-hub-intro">
+  <p class="text-sm font-sans text-mute" data-track="lens-hub-intro">
     One of {lensPages.length} lens reviews in the <a href="/lenses/">Pentax 67 lens guide</a>. Often compared with the <a href={`/lenses/${siblings[0].slug}/`}>{siblings[0].short}</a> and the <a href={`/lenses/${siblings[1].slug}/`}>{siblings[1].short}</a>.
   </p>
 
@@ -58,12 +58,12 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections, {
       <table>
         <tbody>
           {specRows.map(([k, v]) => (
-            <tr><td class="font-semibold text-slate-200 w-48">{k}</td><td>{v}</td></tr>
+            <tr><td class="font-semibold text-ink w-48">{k}</td><td>{v}</td></tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="verdict">Verdict: {lens.verdict}</p>
+    <p class="verdict">{lens.verdict}</p>
   </section>
 
   <slot />
@@ -73,9 +73,9 @@ const allSections = [{ id: 'specs', label: 'Specs at a glance' }, ...sections, {
     <p>See how the {lens.short} stacks up against the rest of the system in the <a href="/lenses/">ranked Pentax 67 lens guide</a>, with used prices, weights, and filter sizes for every lens.</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {siblings.map((s) => (
-        <a href={`/lenses/${s.slug}/`} class="block p-5 rounded-lg bg-dark-800 border border-dark-700 hover:border-warm/50 no-underline transition-colors">
-          <span class="block font-serif text-lg text-slate-100">{s.short}</span>
-          <span class="block mt-1 text-sm text-slate-400">{s.use}. {s.verdict}</span>
+        <a href={`/lenses/${s.slug}/`} class="block p-5 rounded-lg bg-card border border-rule hover:border-ink no-underline transition-colors">
+          <span class="block font-serif text-lg text-ink">{s.short}</span>
+          <span class="block mt-1 text-sm text-mute">{s.use}. {s.verdict}</span>
         </a>
       ))}
     </div>

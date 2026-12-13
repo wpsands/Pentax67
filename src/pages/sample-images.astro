@@ -1,6 +1,8 @@
 ---
 import GuideLayout from '../layouts/GuideLayout.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
 import { siteUrl, authorId } from '../data/site';
+import { gallery as moreFrames } from '../data/photos';
 
 const images = [
   { src: '/images/pentax-67-sample-image-1.jpg', alt: 'Charleston overpass reflected in a Lowcountry waterway at dawn', lens: '105mm f/2.4', lensSlug: '105mm-f2-4', film: 'Portra 400', caption: 'Lowcountry waterway at dawn' },
@@ -18,14 +20,24 @@ const gallery = {
   '@type': 'ImageGallery',
   name: 'Pentax 67 sample images',
   url: `${siteUrl}/sample-images/`,
-  associatedMedia: images.map((i) => ({
-    '@type': 'ImageObject',
-    contentUrl: `${siteUrl}${i.src}`,
-    caption: `${i.caption}. Pentax 6x7, ${i.lens}, ${i.film}.`,
-    creator: { '@id': authorId },
-    creditText: 'Page Sands',
-    copyrightNotice: '© Page Sands',
-  })),
+  associatedMedia: [
+    ...images.map((i) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${siteUrl}${i.src}`,
+      caption: `${i.caption}. Pentax 6x7, ${i.lens}, ${i.film}.`,
+      creator: { '@id': authorId },
+      creditText: 'Page Sands',
+      copyrightNotice: '© Page Sands',
+    })),
+    ...moreFrames.map((p) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${siteUrl}/images/photos/p67-${p.slug}.jpg`,
+      caption: `${p.place}. Pentax 6x7, ${p.film}.`,
+      creator: { '@id': authorId },
+      creditText: 'Page Sands',
+      copyrightNotice: '© Page Sands',
+    })),
+  ],
 };
 ---
 
@@ -33,7 +45,7 @@ const gallery = {
   title="Pentax 67 Sample Images: Real Rolls by Lens and Film Stock"
   description="Sample images shot on a Pentax 6x7 around Charleston, SC, with the lens and film stock for each frame: 105mm f/2.4, 75mm, 55mm, 45mm, and 135mm Macro on Portra, Ektar, HP5, and Tri-X."
   h1="Pentax 67 Sample Images"
-  sections={[{ id: 'gallery', label: 'Gallery' }, { id: 'by-lens', label: 'By lens' }]}
+  sections={[{ id: 'gallery', label: 'Gallery' }, { id: 'more-frames', label: 'More frames' }, { id: 'by-lens', label: 'By lens' }]}
   related={['lenses/105mm-f2-4', 'film', 'lenses', 'about']}
   guide="sample-images"
   extraJsonLd={[gallery]}
@@ -48,10 +60,20 @@ const gallery = {
     <h2>Gallery</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {images.map((i, idx) => (
-        <figure class={idx === images.length - 1 ? 'sm:col-span-2 !my-0' : '!my-0'}>
-          <img src={i.src} alt={`${i.alt}, ${i.lens} on ${i.film}`} class="w-full rounded-lg" loading={idx < 2 ? 'eager' : 'lazy'} />
-          <figcaption>{i.caption}. <a href={`/lenses/${i.lensSlug}/`}>{i.lens}</a>, {i.film}.</figcaption>
+        <figure class={idx === images.length - 1 ? 'frame sm:col-span-2 !my-0' : 'frame !my-0'}>
+          <img src={i.src} alt={`${i.alt}, ${i.lens} on ${i.film}`} loading={idx < 2 ? 'eager' : 'lazy'} />
+          <figcaption><span><a href={`/lenses/${i.lensSlug}/`}>{i.lens}</a> · {i.film}</span><span>{i.caption}</span></figcaption>
         </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="more-frames">
+    <h2>More Frames From the Pentax 6x7</h2>
+    <p>More rolls from around Charleston and the Lowcountry, plus one from the French Broad River in North Carolina. Each frame links to the full-size version on <a href="https://www.flickr.com/photos/page/">Flickr</a>.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {moreFrames.map((p) => (
+        <a href={p.flickr} class="block no-underline"><FramedPhoto photo={p} class="!my-0" sizes="(min-width: 640px) 384px, 100vw" /></a>
       ))}
     </div>
   </section>

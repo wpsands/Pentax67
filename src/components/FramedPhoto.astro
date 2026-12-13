@@ -1,0 +1,35 @@
+---
+// A photo framed like a 6x7 negative on a contact sheet, with an edge-print caption.
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photo: Photo;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const { photo, eager = false, sizes = '(min-width: 1024px) 768px, 100vw', class: cls = '' } = Astro.props;
+const base = `/images/photos/p67-${photo.slug}`;
+const srcset = (ext: string) => `${base}-800.${ext} 800w, ${base}-full.${ext} ${photo.w}w`;
+---
+
+<figure class:list={['frame', cls]} data-track="framed-photo">
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={`${base}.jpg`}
+      alt={photo.alt}
+      width={photo.w}
+      height={photo.h}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </picture>
+  <figcaption>
+    <span>Pentax 6x7 · {photo.film}</span>
+    <span>{photo.place}</span>
+  </figcaption>
+</figure>

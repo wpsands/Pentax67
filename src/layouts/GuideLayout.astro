@@ -98,30 +98,31 @@ const fmt = (d: string) =>
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} type="article" image={image} imageAlt={imageAlt} pageType={pageType} guide={guide}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-8 lg:py-14">
     <div class="lg:flex gap-12">
       <TableOfContents sections={allSections} />
 
       <article class="guide flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0" data-track="article">
-        <nav aria-label="Breadcrumb" class:list={['text-xs font-sans text-slate-500 mb-6', { hidden: isHome }]} data-track="breadcrumb">
+        <nav aria-label="Breadcrumb" class:list={['text-xs font-sans text-mute mb-6', { hidden: isHome }]} data-track="breadcrumb">
           <ol class="flex flex-wrap gap-x-2">
             {breadcrumb.slice(0, -1).map((c) => (
-              <li><a href={c.path} class="text-slate-400 hover:text-warm no-underline">{c.name}</a> <span aria-hidden="true">/</span></li>
+              <li><a href={c.path} class="text-mute hover:text-safelight no-underline">{c.name}</a> <span aria-hidden="true">/</span></li>
             ))}
-            <li aria-current="page" class="text-slate-500">{breadcrumb.at(-1)!.name}</li>
+            <li aria-current="page" class="text-mute">{breadcrumb.at(-1)!.name}</li>
           </ol>
         </nav>
 
-        <header class="mb-8">
-          <h1 class="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">{h1}</h1>
-          <p class="mt-4 text-sm font-sans text-slate-500">
-            By <a href="/about/" rel="author" class="text-slate-300 hover:text-warm no-underline">Page Sands</a>, Pentax 6x7 shooter in Charleston, SC · Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
+        <header class="mb-5 sm:mb-8">
+          <p class="edge-label text-safelight mb-2 sm:mb-3">Pentax 67 Guide · 120 film · 6×7</p>
+          <h1>{h1}</h1>
+          <p class="mt-2 sm:mt-4 text-sm font-sans text-mute">
+            By <a href="/about/" rel="author" class="text-ink-soft hover:text-safelight no-underline">Page Sands</a>, Pentax 6x7 shooter in Charleston, SC · Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
           </p>
         </header>
 
         {Astro.slots.has('answer') && (
           <div class="quick-answer" role="note" aria-label="Quick answer" data-track="quick-answer">
-            <p class="!text-xs font-sans font-semibold uppercase tracking-wider !text-warm !mb-2">Quick answer</p>
+            <p class="!text-xs font-sans font-semibold uppercase tracking-wider !text-safelight !mb-2">Quick answer</p>
             <slot name="answer" />
           </div>
         )}

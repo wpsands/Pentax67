@@ -9,14 +9,14 @@ const { sections } = Astro.props;
 <!-- Desktop sidebar -->
 <aside id="toc-sidebar" class="hidden lg:block" data-track="toc">
   <nav class="sticky top-20 w-56 shrink-0" aria-label="On this page">
-    <p class="font-sans text-xs font-semibold uppercase tracking-wider text-warm mb-4">On this page</p>
-    <ul class="space-y-1 text-sm font-sans border-l border-dark-700">
+    <p class="font-sans text-xs font-semibold uppercase tracking-wider text-safelight mb-4">On this page</p>
+    <ul class="space-y-1 text-sm font-sans border-l border-rule">
       {sections.map(({ id, label }) => (
         <li>
           <a
             href={`#${id}`}
             data-toc-link={id}
-            class="block pl-4 py-1 text-slate-500 hover:text-warm border-l-2 border-transparent hover:border-warm transition-colors no-underline"
+            class="block pl-4 py-1 text-mute hover:text-safelight border-l-2 border-transparent hover:border-safelight transition-colors no-underline"
           >
             {label}
           </a>
@@ -27,21 +27,21 @@ const { sections } = Astro.props;
 </aside>
 
 <!-- Mobile: sticky "On this page" bar under the header -->
-<div class="lg:hidden sticky top-14 z-40 -mx-4 sm:-mx-6 mb-6 bg-dark-950/95 backdrop-blur-sm border-b border-dark-700" data-track="toc-mobile">
+<div class="lg:hidden sticky top-14 z-40 -mx-4 sm:-mx-6 mb-6 bg-paper/95 backdrop-blur-sm border-b border-rule" data-track="toc-mobile">
   <button
     id="toc-mobile-toggle"
-    class="w-full flex items-center justify-between px-4 sm:px-6 py-3 text-sm font-sans text-slate-300"
+    class="w-full flex items-center justify-between px-4 sm:px-6 py-3 text-sm font-sans text-ink-soft"
     aria-controls="toc-mobile-list"
     aria-expanded="false"
   >
-    <span>On this page: <span id="toc-current" class="text-warm">{sections[0]?.label}</span></span>
+    <span>On this page: <span id="toc-current" class="text-safelight">{sections[0]?.label}</span></span>
     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
     </svg>
   </button>
   <ul id="toc-mobile-list" class="hidden px-4 sm:px-6 pb-4 space-y-1 text-sm font-sans max-h-[60vh] overflow-y-auto">
     {sections.map(({ id, label }) => (
-      <li><a href={`#${id}`} class="block py-2 text-slate-400 hover:text-warm no-underline toc-mobile-link">{label}</a></li>
+      <li><a href={`#${id}`} class="block py-2 text-mute hover:text-safelight no-underline toc-mobile-link">{label}</a></li>
     ))}
   </ul>
 </div>
@@ -72,9 +72,9 @@ const { sections } = Astro.props;
         if (!entry.isIntersecting) return;
         const link = document.querySelector<HTMLElement>(`[data-toc-link="${entry.target.id}"]`);
         tocLinks.forEach((l) => {
-          l.classList.remove('!text-warm', '!border-warm');
+          l.classList.remove('!text-safelight', '!border-safelight');
         });
-        link?.classList.add('!text-warm', '!border-warm');
+        link?.classList.add('!text-safelight', '!border-safelight');
         if (current && link) current.textContent = link.textContent?.trim() ?? '';
       });
     },
