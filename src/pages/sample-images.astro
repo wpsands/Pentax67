@@ -15,6 +15,11 @@ const images = [
   { src: '/images/pentax-67-sample-image-7.jpg', alt: 'Resort pool with palmetto palms in black and white', lens: '135mm f/4 Macro', lensSlug: '135mm-f4-macro', film: 'HP5 Plus 400', caption: 'Poolside' },
 ];
 
+const byFilm = [...new Set([...images, ...moreFrames].map((i) => i.film))].sort().map((film) => ({
+  film,
+  shots: [...images.filter((i) => i.film === film).map((i) => i.caption), ...moreFrames.filter((p) => p.film === film).map((p) => p.place)],
+}));
+
 const gallery = {
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
@@ -45,19 +50,20 @@ const gallery = {
   title="Pentax 67 Sample Images: Real Rolls by Lens and Film Stock"
   description="Sample images shot on a Pentax 6x7 around Charleston, SC, with the lens and film stock for each frame: 105mm f/2.4, 75mm, 55mm, 45mm, and 135mm Macro on Portra, Ektar, HP5, and Tri-X."
   h1="Pentax 67 Sample Images"
-  sections={[{ id: 'gallery', label: 'Gallery' }, { id: 'more-frames', label: 'More frames' }, { id: 'by-lens', label: 'By lens' }]}
+  sections={[{ id: 'gallery', label: 'Gallery' }, { id: 'more-frames', label: 'More frames' }, { id: 'by-lens', label: 'By lens' }, { id: 'by-film', label: 'By film' }, { id: 'reading', label: 'Judging photos online' }]}
   related={['lenses/105mm-f2-4', 'film', 'lenses', 'about']}
   guide="sample-images"
+  dateModified="2026-12-26"
   extraJsonLd={[gallery]}
   image="/images/pentax-67-sample-image-1.jpg"
   imageAlt="Lowcountry waterway at dawn shot on a Pentax 67"
 >
   <Fragment slot="answer">
-    <p>Every image here was shot on a Pentax 6x7 in and around Charleston, SC. Each caption lists the lens and film stock. These are field results, not studio tests.</p>
+    <p>These {images.length + moreFrames.length} Pentax 67 photos were all taken by Page Sands on a Pentax 6x7, mostly around Charleston, SC. The main gallery lists the lens and film for every picture. They are field results, not studio tests.</p>
   </Fragment>
 
   <section id="gallery">
-    <h2>Gallery</h2>
+    <h2>Pentax 67 Photos by Lens and Film</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {images.map((i, idx) => (
         <figure class={idx === images.length - 1 ? 'frame sm:col-span-2 !my-0' : 'frame !my-0'}>
@@ -87,5 +93,19 @@ const gallery = {
       <li><a href="/lenses/45mm-f4/">45mm f/4</a>: driftwood and sun</li>
       <li><a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a>: poolside</li>
     </ul>
+    <p>Not sure which lens to start with? See the <a href="/lenses/">ranked Pentax 67 lens guide</a>.</p>
+  </section>
+
+  <section id="by-film">
+    <h2>By Film</h2>
+    <ul class="dash">
+      {byFilm.map((f) => <li><strong>{f.film}:</strong> {f.shots.join('; ')}</li>)}
+    </ul>
+    <p>See <a href="/film/">which film suits the Pentax 67</a>.</p>
+  </section>
+
+  <section id="reading">
+    <h2>What You Can and Cannot Judge From Photos Online</h2>
+    <p>Pictures on a screen are good for judging framing, how backgrounds blur, and the general look of a film. They are poor for judging sharpness, because they are much smaller than the scan. Color also depends on the scanner and the editing as much as on the film. See <a href="/scanning/">how to scan 6x7 negatives</a>.</p>
   </section>
 </GuideLayout>

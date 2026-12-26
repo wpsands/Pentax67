@@ -7,10 +7,10 @@ const dist = new URL('../dist/', import.meta.url).pathname;
 const site = 'https://pentax67guide.com';
 
 const order = [
-  '', 'versions', 'specs', 'viewfinders', 'lenses',
+  '', 'versions', 'specs', 'viewfinders', 'waist-level-finder', 'lenses',
   'lenses/105mm-f2-4', 'lenses/75mm-f4-5', 'lenses/90mm-f2-8', 'lenses/165mm-f2-8', 'lenses/55mm-f4',
   'lenses/45mm-f4', 'lenses/135mm-f4-macro', 'lenses/200mm-f4', 'lenses/35mm-fisheye',
-  'manual', 'film', 'accessories', 'troubleshooting', 'repair', 'buying-guide', 'compare', 'glossary', 'sample-images', 'about',
+  'manual', 'mirror-lockup', 'film', 'accessories', 'battery', 'troubleshooting', 'repair', 'buying-guide', 'compare', 'glossary', 'sample-images', 'about',
 ];
 
 const walk = (dir) =>

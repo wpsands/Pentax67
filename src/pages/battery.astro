@@ -1,0 +1,108 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'which-battery', label: 'Which battery to buy' },
+  { id: 'silver-vs-alkaline', label: 'Silver oxide vs alkaline' },
+  { id: 'replace', label: 'How to replace it' },
+  { id: 'test', label: 'How to test it' },
+  { id: 'battery-life', label: 'How long it lasts' },
+  { id: 'dead-battery', label: 'What a dead battery looks like' },
+  { id: 'cold', label: 'Cold weather' },
+];
+
+const faq = [
+  { q: 'What battery does the Pentax 67 take?', a: 'One 6V battery. Pentax lists two types: silver oxide (4SR44, 544, or PX28) and alkaline (4LR44 or A544). The 67II is different and takes two 3V CR123A batteries.' },
+  { q: 'Does the Pentax 6x7 use the same battery as the Pentax 67?', a: 'Yes. The 6x7, 6x7 MLU, and 67 all take one 6V 4SR44 or 4LR44.' },
+  { q: 'Can you use a 4LR44 in a Pentax 67?', a: 'Yes. Pentax lists the 4LR44 alkaline as a correct battery. Expect about half the life of a silver oxide 4SR44.' },
+  { q: 'Will a Pentax 67 work without a battery?', a: 'No. The shutter is electronically controlled. If you press the release without a good battery, the mirror stops partway up.' },
+  { q: 'Does the TTL prism need its own battery?', a: 'No. It runs from the battery in the camera body, so the body battery will not last as long when you use the meter.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Battery: 4SR44 or 4LR44, How to Change and Test It"
+  description="The Pentax 67 and 6x7 take one 6V battery: 4SR44 (PX28) silver oxide or 4LR44 alkaline. Which to buy, how to replace and test it, and how long it lasts."
+  h1="Pentax 67 Battery Guide"
+  sections={sections}
+  faq={faq}
+  related={['troubleshooting', 'mirror-lockup', 'manual', 'specs']}
+  guide="battery"
+  datePublished="2026-12-26"
+  dateModified="2026-12-26"
+>
+  <Fragment slot="answer">
+    <p>The Pentax 67 and 6x7 take <strong>one 6V 4SR44 silver oxide battery</strong>, also sold as PX28 or 544. A <strong>4LR44 alkaline</strong> (A544) also works but lasts about half as long. The camera will not fire without a good battery. The 67II takes two CR123A batteries instead.</p>
+  </Fragment>
+
+  <section id="which-battery">
+    <h2>Which Battery Does the Pentax 67 Take?</h2>
+    <p>The same battery is sold under several names, which is where most of the confusion comes from. Match the number on the package to this table.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Camera</th><th>Battery</th><th>Also sold as</th></tr></thead>
+        <tbody>
+          <tr><td>6x7, 6x7 MLU, 67</td><td>One 6V 4SR44 silver oxide (best choice)</td><td>544, PX28</td></tr>
+          <tr><td>6x7, 6x7 MLU, 67</td><td>One 6V 4LR44 alkaline (works)</td><td>A544</td></tr>
+          <tr><td>67II</td><td>Two 3V CR123A</td><td>CR123</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The <a href="/viewfinders/#ttl-prism">TTL metering prism</a> has no battery of its own. It runs from the battery in the body.</p>
+  </section>
+
+  <section id="silver-vs-alkaline">
+    <h2>4SR44 vs 4LR44: Silver Oxide or Alkaline?</h2>
+    <p>Buy the silver oxide 4SR44 if you can. The Pentax 67 manual says to expect about one year from silver oxide and about six months from alkaline, with average use at normal temperatures. The alkaline 4LR44 is fine as a spare or when it is all the shop has.</p>
+  </section>
+
+  <section id="replace">
+    <h2>How to Replace the Battery</h2>
+    <p>Change the battery with the mirror in its normal down position. Pentax warns that fitting a new battery while the mirror is partway up shortens its life.</p>
+    <ol class="steps">
+      <li>Lift the crank on the bottom of the camera, turn it counterclockwise, and take out the battery case.</li>
+      <li>Put the new battery in the case. Match the + and − marks on the battery with the marks in the chamber.</li>
+      <li>Put the case back and turn the crank until the red dots line up.</li>
+    </ol>
+    <p>These steps come from the Pentax 67 manual. Take the battery out if you are storing the camera for a long time, because an old battery can damage the contacts.</p>
+  </section>
+
+  <section id="test">
+    <h2>How to Test the Battery</h2>
+    <p>On the Pentax 67, press the battery check button on the back of the camera. The lamp next to the shutter speed dial, which is also the speed index, should light. If it does not, replace the battery.</p>
+    <p>The shutter may still fire for a while after the lamp stops lighting, but the speeds may be wrong. Do not press the button more than you need to, because each check uses power.</p>
+  </section>
+
+  <section id="battery-life">
+    <h2>How Long Does a Pentax 67 Battery Last?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Use</th><th>Pentax's figure</th></tr></thead>
+        <tbody>
+          <tr><td>Silver oxide, average use</td><td>About 1 year</td></tr>
+          <tr><td>Alkaline, average use</td><td>About 6 months</td></tr>
+          <tr><td>Shutter held open on Bulb</td><td>About 5 hours in total from a new 4SR44</td></tr>
+          <tr><td>Mirror held up with mirror lockup</td><td>About 5 hours in total from a new 4SR44</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Three things run it down faster: the TTL meter, long exposures, and leaving the <a href="/mirror-lockup/">mirror locked up</a>. For long night exposures, start with a new battery and carry another. If a fresh battery dies within days, have the camera checked. See <a href="/repair/">CLA and repair</a>.</p>
+  </section>
+
+  <section id="dead-battery">
+    <h2>What a Dead Battery Looks Like</h2>
+    <p>The mirror stops partway up and the viewfinder goes black. It looks like a serious fault, but it is often only the battery. On the 67, reset the camera like this:</p>
+    <ol class="steps">
+      <li>Press the reset button on the front of the body, below the shutter release, with a pointed object.</li>
+      <li>Press the shutter release once. The mirror goes back down. You will usually lose that frame.</li>
+      <li>Replace the battery.</li>
+    </ol>
+    <p>If the battery is too weak to finish step 2, fit the new one first and then repeat the reset. If the mirror sticks again with a fresh battery, see <a href="/troubleshooting/#mirror-stuck-up">Pentax 67 mirror stuck up</a>.</p>
+  </section>
+
+  <section id="cold">
+    <h2>Cold Weather</h2>
+    <p>Batteries can lose power below 0°C (32°F), often only until they warm up. Keep a spare in an inside pocket and swap them. Pentax also made a remote battery cord for the 67 that lets you keep the battery under your clothing while you shoot.</p>
+    <p class="text-sm text-mute">Source: Pentax 67 Operating Manual, Asahi Optical Co. A scan is available from <a href="https://www.butkus.org/chinon/pentax/pentax_67/pentax_67.htm" rel="noopener" target="_blank">Mike Butkus's manual library</a>.</p>
+  </section>
+</GuideLayout>

@@ -2,9 +2,18 @@
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import { lensPages, siteUrl } from '../../data/site';
 
+const frames = [
+  { src: '/images/pentax-67-sample-image-4.jpg', alt: "Misty morning on Sullivan's Island with dunes and sea oats", lens: '105mm f/2.4', slug: '105mm-f2-4', film: 'Portra 400' },
+  { src: '/images/pentax-67-sample-image-3.jpg', alt: 'Driftwood on Boneyard Beach backlit at golden hour', lens: '75mm f/4.5', slug: '75mm-f4-5', film: 'Ektar 100' },
+  { src: '/images/pentax-67-sample-image-2.jpg', alt: 'Beach at sunset with gentle waves', lens: '55mm f/4', slug: '55mm-f4', film: 'Portra 160' },
+  { src: '/images/pentax-67-sample-image-5.jpg', alt: 'Lone driftwood tree on a beach with sun flare', lens: '45mm f/4', slug: '45mm-f4', film: 'Tri-X 400' },
+];
+
 const sections = [
   { id: 'ranked', label: 'Best lenses, ranked' },
   { id: 'which-first', label: 'Which to buy first' },
+  { id: 'by-use', label: 'Best lens by use' },
+  { id: 'photos', label: 'Photos by lens' },
   { id: 'full-lineup', label: 'Pentax 6x7 lens list' },
   { id: 'leaf-shutter', label: 'Leaf shutter (LS) lenses' },
   { id: 'takumar-vs-smc', label: 'Takumar vs SMC' },
@@ -45,6 +54,7 @@ const itemList = {
   faq={faq}
   related={['lenses/105mm-f2-4', 'lenses/90mm-f2-8', 'accessories', 'buying-guide']}
   guide="lenses"
+  dateModified="2026-12-26"
   extraJsonLd={[itemList]}
 >
   <Fragment slot="answer">
@@ -89,11 +99,42 @@ const itemList = {
     <h2>Which Lenses to Buy First</h2>
     <ol class="steps">
       <li><strong>The 105mm f/2.4 ($400–700).</strong> This lens defines the system. <a href="/lenses/105mm-f2-4/">Full review</a>.</li>
-      <li><strong>The 75mm f/4.5 ($100–200)</strong> for wider work. It is the best value in medium format glass. <a href="/lenses/75mm-f4-5/">Full review</a>.</li>
+      <li><strong>The 75mm f/4.5 ($100–200)</strong> for wider work. It is the best value in the Pentax 67 lineup. <a href="/lenses/75mm-f4-5/">Full review</a>.</li>
       <li><strong>For portraits,</strong> the <a href="/lenses/165mm-f2-8/">165mm f/2.8</a> or the closer-focusing <a href="/lenses/90mm-f2-8/">90mm f/2.8</a>.</li>
       <li><strong>For landscapes and architecture,</strong> the <a href="/lenses/55mm-f4/">55mm f/4</a>.</li>
       <li><strong>Everything else is specialized.</strong> Buy it when your work calls for it.</li>
     </ol>
+  </section>
+
+  <section id="by-use">
+    <h2>Best Pentax 67 Lens for Each Kind of Picture</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>You shoot</th><th>Buy</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>A bit of everything</td><td><a href="/lenses/105mm-f2-4/">105mm f/2.4</a></td><td>Normal view and the fastest lens in the system</td></tr>
+          <tr><td>Portraits</td><td><a href="/lenses/165mm-f2-8/">165mm f/2.8</a></td><td>Longer view for head and shoulders</td></tr>
+          <tr><td>Portraits with flash outdoors</td><td><a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a></td><td>Flash sync from 1/60s to 1/500s</td></tr>
+          <tr><td>Landscapes</td><td><a href="/lenses/55mm-f4/">55mm f/4</a></td><td>Wide, about 26mm in 35mm terms</td></tr>
+          <tr><td>Travel on a budget</td><td><a href="/lenses/75mm-f4-5/">75mm f/4.5</a></td><td>$100–200 used and 560 g</td></tr>
+          <tr><td>Close-ups</td><td><a href="/lenses/135mm-f4-macro/">135mm f/4 Macro</a></td><td>Made for close focus</td></tr>
+          <tr><td>Distant subjects</td><td><a href="/lenses/200mm-f4/">200mm f/4</a></td><td>Longer reach at 795 g</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2>What the Lenses Look Like on Film</h2>
+    <p>Four Pentax 6x7 frames by Page Sands, from standard to ultra-wide. More are in the <a href="/sample-images/">Pentax 67 photo gallery</a>.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {frames.map((f) => (
+        <figure class="frame !my-0">
+          <img src={f.src} alt={`${f.alt}, Pentax 67 ${f.lens} on ${f.film}`} loading="lazy" />
+          <figcaption><span><a href={`/lenses/${f.slug}/`}>{f.lens}</a></span><span>{f.film}</span></figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 
   <section id="full-lineup">
