@@ -1,0 +1,114 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'two-types', label: 'Folding vs rigid hood' },
+  { id: 'vs-prism', label: 'Waist level vs prism' },
+  { id: 'how-to', label: 'How to fit and use it' },
+  { id: 'verticals', label: 'The problem with verticals' },
+  { id: 'metering', label: 'Metering without a prism' },
+  { id: 'buying', label: 'What to check before you buy' },
+  { id: 'who', label: 'Who should buy one' },
+];
+
+const faq = [
+  { q: 'Does the waist-level finder fit the 6x7, 67, and 67II?', a: 'Yes. The Pentax folding hood fits all of them. The AE prism is the finder that only fits the 67II.' },
+  { q: 'Does the Pentax 67 waist-level finder have a light meter?', a: 'No. Use a handheld meter or a phone app.' },
+  { q: 'Is the image reversed in the waist-level finder?', a: 'Yes, left to right. It is the right way up. The prisms show the scene the right way around.' },
+  { q: 'Does the waist-level finder show the whole frame?', a: 'Yes. Pentax lists 100% for both waist-level hoods and about 90% for the prisms.' },
+  { q: 'Can you shoot vertical photos with it?', a: 'It is awkward, because you have to turn the whole camera on its side and look into the finder from the side. Use a prism if you shoot many verticals.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Waist Level Finder: Is It Better Than the Prism?"
+  description="The Pentax 67 waist level finder shows 100% of the frame and saves weight, but it has no meter and makes verticals awkward. Folding vs rigid hood and what to check."
+  h1="Pentax 67 Waist-Level Finder"
+  sections={sections}
+  faq={faq}
+  related={['viewfinders', 'accessories', 'manual', 'versions']}
+  guide="waist-level-finder"
+  datePublished="2026-12-26"
+  dateModified="2026-12-26"
+>
+  <Fragment slot="answer">
+    <p>The Pentax 67 waist-level finder is lighter than a prism and shows <strong>100% of the frame</strong> instead of about 90%. It has <strong>no meter</strong>, the image is reversed left to right, and vertical shots are awkward. It suits tripod work, low angles, and horizontal pictures. Used ones sell for about $50–150, and they fit the 6x7, 67, and 67II.</p>
+  </Fragment>
+
+  <section id="two-types">
+    <h2>Folding Hood vs Rigid Hood</h2>
+    <p>Pentax made two waist-level finders. Sellers use "waist-level finder" for both, so check the photos.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Folding Focusing Hood</th><th>Rigid Magnifying Hood</th></tr></thead>
+        <tbody>
+          <tr><td>Also called</td><td>Waist-level finder</td><td>Chimney finder</td></tr>
+          <tr><td>Frame shown</td><td>100%</td><td>100%</td></tr>
+          <tr><td>Image</td><td>Reversed left to right</td><td>Reversed left to right</td></tr>
+          <tr><td>Magnifier</td><td>Flips down over the center of the screen</td><td>Built in, always in place</td></tr>
+          <tr><td>Stray light</td><td>Some gets in</td><td>Blocks more</td></tr>
+          <tr><td>Packing</td><td>Folds nearly flat</td><td>Does not fold</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pick the folding hood to save weight and space. Pick the rigid hood if careful focusing on a tripod matters more.</p>
+  </section>
+
+  <section id="vs-prism">
+    <h2>Waist-Level Finder vs Prism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Folding waist-level finder</th><th>TTL prism</th></tr></thead>
+        <tbody>
+          <tr><td>Frame shown</td><td>100%</td><td>About 90%</td></tr>
+          <tr><td>Meter</td><td>None</td><td>Yes, runs from the body battery</td></tr>
+          <tr><td>View</td><td>From above, reversed left to right</td><td>Eye level, correct way around</td></tr>
+          <tr><td>Verticals</td><td>Awkward</td><td>Easy</td></tr>
+          <tr><td>Weight</td><td>Much lighter</td><td>Adds about 520 g (1.1 lb) to a 67 body</td></tr>
+          <tr><td>Used price</td><td><span class="price">$50–150</span></td><td><span class="price">$150–400</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The TTL prism weight comes from the Pentax manual: 1.29 kg for the body alone and 1.81 kg with the prism. See <a href="/viewfinders/">every Pentax 67 finder compared</a>.</p>
+  </section>
+
+  <section id="how-to">
+    <h2>How to Fit and Use It</h2>
+    <ol class="steps">
+      <li>Press the lock pins on both sides of the current finder and lift it straight up.</li>
+      <li>Hold the hood by its sides and press it into place until both sides click. Wiggle it gently to check that it is locked.</li>
+      <li>Open the hood and look straight down at the focusing screen.</li>
+      <li>Compose with the magnifier out of the way so you can see the whole frame.</li>
+      <li>Flip the magnifier down, bring your eye close, and focus.</li>
+    </ol>
+    <p>Do not change finders during a long exposure. Light can come in through the open finder and fog the film.</p>
+    <p>The left-to-right reversal feels wrong at first: when something moves left, it moves right on the screen. Still subjects are the easiest place to learn.</p>
+  </section>
+
+  <section id="verticals">
+    <h2>The Problem With Verticals</h2>
+    <p>The Pentax 67 frame is horizontal and the back does not rotate. To shoot a vertical you turn the camera on its side, and then you have to look into the waist-level finder from the side. It can be done on a tripod, but it is slow. If you shoot a lot of portraits in vertical format, keep a prism. Cameras with a rotating back avoid this; see <a href="/compare/mamiya-rb67/">Pentax 67 vs Mamiya RB67</a>.</p>
+  </section>
+
+  <section id="metering">
+    <h2>Metering Without a Prism</h2>
+    <p>You need a separate meter. A handheld meter such as the Sekonic L-308X works well, and a phone app is good enough for negative film. The camera still needs its <a href="/battery/">battery</a>, because the shutter is electronic. More in <a href="/manual/#metering">how to meter</a>.</p>
+  </section>
+
+  <section id="buying">
+    <h2>What to Check Before You Buy</h2>
+    <ul class="dash">
+      <li>Is it the folding hood or the rigid one? Ask for photos of it open and closed.</li>
+      <li>Do all four panels open, stand up, and fold flat?</li>
+      <li>Is the magnifier there, and is it clear and free of deep scratches?</li>
+      <li>Does it lock on both sides of the camera?</li>
+      <li>Is it made by Pentax? 3D-printed copies are also sold.</li>
+    </ul>
+  </section>
+
+  <section id="who">
+    <h2>Who Should Buy One?</h2>
+    <div class="callout"><p><strong class="text-safelight">Recommendation:</strong> Buy a waist-level finder if you shoot mostly horizontal pictures on a tripod, like low angles, and already use a handheld meter. If this will be your only finder and you shoot handheld or vertical, buy a prism first.</p></div>
+    <p class="text-sm text-mute">Source for coverage, weight, and fitting: Pentax 67 Operating Manual, Asahi Optical Co. A scan is available from <a href="https://www.butkus.org/chinon/pentax/pentax_67/pentax_67.htm" rel="noopener" target="_blank">Mike Butkus's manual library</a>.</p>
+  </section>
+</GuideLayout>

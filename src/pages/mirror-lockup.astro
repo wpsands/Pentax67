@@ -1,0 +1,106 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+const sections = [
+  { id: 'which-bodies', label: 'Which bodies have it' },
+  { id: 'how-to', label: 'How to use it' },
+  { id: 'when', label: 'When it helps' },
+  { id: 'battery-drain', label: 'Battery drain' },
+  { id: 'ls-lenses', label: 'Leaf-shutter lenses' },
+  { id: 'without-mlu', label: 'Shooting without it' },
+  { id: 'buying', label: 'Is MLU worth paying for?' },
+];
+
+const faq = [
+  { q: 'What does MLU mean on a Pentax 67?', a: 'Mirror lockup, sometimes written mirror-up or MU. It lets you raise the mirror before the exposure so its movement does not shake the camera.' },
+  { q: 'Does every Pentax 6x7 have mirror lockup?', a: 'No. The original 1969 to 1976 body does not. Bodies made from 1976 on do, including the later 6x7, the 67, and the 67II.' },
+  { q: 'How can I tell if a Pentax 6x7 has mirror lockup?', a: 'Look at the front of the mirror box, on the side with the depth-of-field preview lever. An MLU body has a second, sliding lever there. Ask for a photo of that side before you buy.' },
+  { q: 'Does the mirror come down after the shot?', a: 'Yes. After the shutter fires, the mirror returns on its own. Raise it again for the next frame.' },
+  { q: 'Does mirror lockup drain the Pentax 67 battery?', a: 'Yes. The camera uses power the whole time the mirror is up. Pentax gives about five hours in total from a new 4SR44.' },
+];
+---
+
+<GuideLayout
+  title="Pentax 67 Mirror Lockup (MLU): How to Use It and Who Needs It"
+  description="How Pentax 67 mirror lockup works, which 6x7 bodies have it, how to use it step by step, which shutter speeds it helps, and whether MLU is worth paying for."
+  h1="Pentax 67 Mirror Lockup (MLU)"
+  sections={sections}
+  faq={faq}
+  related={['versions', 'battery', 'manual', 'accessories']}
+  guide="mirror-lockup"
+  datePublished="2026-12-26"
+  dateModified="2026-12-26"
+>
+  <Fragment slot="answer">
+    <p>Mirror lockup (MLU) raises the mirror before the exposure so it cannot shake the camera. <strong>Every body made from 1976 on has it</strong>; the original 1969 6x7 does not. Wind the film, focus, slide the lever up, wait a second or two, and fire with a cable release. It helps most on a tripod at speeds slower than 1/60s.</p>
+  </Fragment>
+
+  <section id="which-bodies">
+    <h2>Which Pentax 67 Bodies Have Mirror Lockup?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Body</th><th>Years</th><th>Mirror lockup</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/versions/#asahi-pentax-6x7">Asahi Pentax 6x7</a></td><td>1969–1976</td><td>No</td></tr>
+          <tr><td><a href="/versions/#6x7-mlu">Pentax 6x7 MLU</a></td><td>1976–1989</td><td>Yes</td></tr>
+          <tr><td><a href="/versions/#pentax-67">Pentax 67</a></td><td>1989–1998</td><td>Yes</td></tr>
+          <tr><td><a href="/versions/#pentax-67ii">Pentax 67II</a></td><td>1998–2009</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The "6X7" badge does not tell you which one you have, because bodies with and without the lever both wear it. Look for the sliding lever on the front of the mirror box, beside the depth-of-field preview lever.</p>
+  </section>
+
+  <section id="how-to">
+    <h2>How to Use Mirror Lockup</h2>
+    <p>These steps are for the 6x7 MLU and the 67.</p>
+    <ol class="steps">
+      <li>Put the camera on a tripod and attach a cable release.</li>
+      <li>Wind the film. Mirror lockup does not work until you do.</li>
+      <li>Compose, focus, and set the exposure.</li>
+      <li>Slide the mirror lockup lever up. The viewfinder goes dark.</li>
+      <li>Wait one or two seconds for the camera to settle.</li>
+      <li>Press the cable release once. The shutter fires and the mirror comes back down.</li>
+    </ol>
+    <p>If you change your mind before firing, slide the lever back down.</p>
+  </section>
+
+  <section id="when">
+    <h2>When Does Mirror Lockup Help?</h2>
+    <p>The Pentax manual warns that blur can happen at speeds slower than 1/60s even on a tripod. It also names bellows, extension tubes, and lenses longer than 300mm as cases where blur is likely.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Shutter speed on a tripod</th><th>Use mirror lockup?</th></tr></thead>
+        <tbody>
+          <tr><td>1/125s or faster</td><td>Usually not needed with normal lenses</td></tr>
+          <tr><td>1/60s</td><td>A good habit, and worth it with long lenses</td></tr>
+          <tr><td>1/30s to 1/8s</td><td>Yes. Mirror shake does the most harm here</td></tr>
+          <tr><td>1/4s to 1s</td><td>Yes</td></tr>
+          <tr><td>Longer than 1s</td><td>Helps less, because the shake is a small part of the exposure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mirror lockup only removes the shake from the mirror. The large shutter still moves the camera a little, so a solid <a href="/manual/#tripod">tripod</a> matters too.</p>
+  </section>
+
+  <section id="battery-drain">
+    <h2>Mirror Lockup and the Battery</h2>
+    <p>The camera uses power for as long as the mirror is up. Pentax measured about five hours in total from a new 4SR44. A few seconds per shot costs very little. Leaving the mirror up in your bag can empty the battery. See the <a href="/battery/">Pentax 67 battery guide</a>.</p>
+  </section>
+
+  <section id="ls-lenses">
+    <h2>Do Not Use It With a Leaf Shutter</h2>
+    <p>Do not use mirror lockup with the <a href="/lenses/90mm-f2-8/#ls">90mm f/2.8 LS</a> or <a href="/lenses/165mm-f4-ls/">165mm f/4 LS</a> in leaf-shutter mode. It ruins the exposure on the 90mm LS and can jam the camera with the 165mm LS. Both lenses are fine with mirror lockup when you use the camera's own shutter.</p>
+  </section>
+
+  <section id="without-mlu">
+    <h2>What If Your 6x7 Has No Mirror Lockup?</h2>
+    <p>You can still make sharp pictures. Shoot at 1/125s or faster, using faster film or a wider aperture to get there. If you need a small aperture on a tripod, go well past one second, for example with a neutral density filter, and avoid 1/8s to 1/30s.</p>
+  </section>
+
+  <section id="buying">
+    <h2>Is an MLU Body Worth Paying For?</h2>
+    <div class="callout"><p><strong class="text-safelight">Recommendation:</strong> Yes, for most people. An original 6x7 sells for $300–600 and an MLU body for $350–700, so the difference is often small. If you shoot landscapes or anything else on a tripod, buy the MLU. If you only shoot handheld at 1/125s or faster, a cheap original can work. See <a href="/versions/#which-to-buy">which version to buy</a>.</p></div>
+    <p class="text-sm text-mute">Source for blur and battery figures: Pentax 67 Operating Manual, Asahi Optical Co. A scan is available from <a href="https://www.butkus.org/chinon/pentax/pentax_67/pentax_67.htm" rel="noopener" target="_blank">Mike Butkus's manual library</a>.</p>
+  </section>
+</GuideLayout>

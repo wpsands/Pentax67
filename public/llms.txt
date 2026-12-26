@@ -24,6 +24,7 @@ Full text of every page: https://pentax67guide.com/llms-full.txt
 - [Versions compared](https://pentax67guide.com/versions/): 6x7 vs 6x7 MLU vs 67 vs 67II, MLU vs non-MLU, how to identify each, which to buy
 - [Specs and weight](https://pentax67guide.com/specs/): weight with lens and prism, battery, flash sync, mount, frame size
 - [Viewfinders](https://pentax67guide.com/viewfinders/): waist-level, chimney, plain prism, TTL prism (CdS vs later), AE prism, focusing screens
+- [Waist-level finder](https://pentax67guide.com/waist-level-finder/): folding vs rigid hood, compared with the prism, what to check
 - [Lenses ranked](https://pentax67guide.com/lenses/): the full lineup, what to buy first, leaf-shutter lenses, adapting to digital
 - [105mm f/2.4 review](https://pentax67guide.com/lenses/105mm-f2-4/)
 - [75mm f/4.5 review](https://pentax67guide.com/lenses/75mm-f4-5/)
@@ -35,8 +36,10 @@ Full text of every page: https://pentax67guide.com/llms-full.txt
 - [200mm f/4 review](https://pentax67guide.com/lenses/200mm-f4/)
 - [35mm f/4.5 fisheye](https://pentax67guide.com/lenses/35mm-fisheye/)
 - [Manual: how to use it](https://pentax67guide.com/manual/): controls, loading film, metering, mirror lockup, focusing, flash
+- [Mirror lockup](https://pentax67guide.com/mirror-lockup/): which bodies have it, how to use it, when it helps
 - [Film](https://pentax67guide.com/film/): color, black and white, and slide stocks for 6x7
 - [Accessories](https://pentax67guide.com/accessories/): grip, cable release, hoods, strap, meter, flash
+- [Battery](https://pentax67guide.com/battery/): 4SR44 vs 4LR44, changing and testing it, battery life
 - [Troubleshooting](https://pentax67guide.com/troubleshooting/): mirror stuck up, shutter won't fire, light leaks, meter, frame spacing
 - [CLA and repair](https://pentax67guide.com/repair/): what a CLA includes, costs, who to use
 - [Buying guide](https://pentax67guide.com/buying-guide/): prices, where to buy, pre-purchase checklist
